@@ -269,6 +269,42 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
 .legal{margin-top:2.5rem;display:grid;gap:.9rem;color:var(--muted-2);font-size:.95rem}
 .legal p{max-width:none}.legal b{color:var(--muted)}
 
+
+/* storybrand additions */
+.feel{margin:3rem auto 0;max-width:46rem;display:grid;gap:1rem}
+.feel__in{font-family:var(--display);font-size:var(--s1);line-height:1.35;letter-spacing:-.015em;color:var(--paper);margin-inline:auto}
+.feel__why{color:var(--muted);font-size:1.15rem;margin-inline:auto}.feel__why span{color:var(--jade);font-weight:700}
+.guide{display:grid;gap:2rem;align-items:start}
+@media (min-width:760px){.guide{grid-template-columns:1fr 1fr;gap:3rem}}
+.auth{list-style:none;padding:0;display:grid;gap:.8rem}
+.auth li{padding:1.1rem 1.2rem 1.1rem 3.2rem;position:relative;border-radius:14px;background:var(--surface);border:1px solid var(--line-soft)}
+.auth li::before{content:"✓";position:absolute;left:1.1rem;top:1.05rem;width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;background:oklch(82% 0.155 158 / .15);color:var(--jade);font-weight:700;font-size:.85rem}
+.auth b{font-family:var(--display);font-weight:600;display:block;letter-spacing:-.01em}
+.auth span{color:var(--muted);font-size:1.02rem}
+.steps3{text-align:left}
+@media (min-width:760px){.steps.steps3{grid-template-columns:repeat(3,1fr)}}
+.stakes{display:grid;gap:1.2rem;margin-top:3rem;text-align:left}
+@media (min-width:700px){.stakes{grid-template-columns:1fr 1fr}}
+.stake{padding:2rem;border-radius:calc(var(--r) + 2px);border:1px solid var(--line-soft);background:var(--surface)}
+.stake h3{font-size:var(--s1);margin-bottom:1.1rem}
+.stake ul{list-style:none;padding:0;display:grid;gap:.85rem}
+.stake li{position:relative;padding-left:2rem;font-size:1.1rem}
+.stake--no{opacity:.9}.stake--no h3{color:var(--muted)}
+.stake--no li{color:var(--muted)}.stake--no li::before{content:"✕";position:absolute;left:0;color:oklch(70% 0.12 30);font-weight:700}
+.stake--yes{border-color:oklch(82% 0.155 158 / .45);background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:0 0 80px -40px var(--jade-glow)}
+.stake--yes li::before{content:"✓";position:absolute;left:0;color:var(--jade);font-weight:700}
+.free{display:grid;gap:2.5rem;align-items:center;padding:clamp(2rem,4vw,3rem);border-radius:calc(var(--r) + 6px);border:1px solid oklch(82% 0.155 158 / .35);background:radial-gradient(70% 120% at 0% 0%,oklch(30% 0.06 162 / .7),transparent 60%),var(--surface)}
+@media (min-width:760px){.free{grid-template-columns:.7fr 1.3fr}}
+.free h2{font-size:var(--s2);margin:.9rem 0 1rem}
+.free p{color:var(--muted)}.free p b{color:var(--paper)}
+.free__sheet{position:relative;max-width:230px;margin-inline:auto;width:100%;aspect-ratio:8.5/11;border-radius:10px;background:oklch(97% 0.008 160);padding:18px;transform:rotate(-5deg);box-shadow:0 30px 60px -28px oklch(0% 0 0 / .85);transition:transform .6s var(--ease)}
+.free:hover .free__sheet{transform:rotate(-1deg) translateY(-6px)}
+.free__sheet .hd{height:14px;width:65%;border-radius:4px;background:oklch(35% 0.05 168);margin-top:16px}
+.free__sheet .bar{height:8px;border-radius:4px;background:oklch(85% 0.02 160);margin:9px 0}
+.free__sheet .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.free__sheet .tri i{font-style:normal;font-family:var(--display);font-weight:700;font-size:10px;color:oklch(30% 0.06 165);background:oklch(82% 0.13 158 / .45);border-radius:6px;padding:10px 2px;text-align:center}
+.free__tag{position:absolute;top:-12px;right:-12px;background:var(--jade);color:var(--jade-ink);font-family:var(--display);font-weight:700;font-size:.85rem;padding:.35rem .7rem;border-radius:999px;box-shadow:0 8px 24px -8px var(--jade-glow)}
+
 /* static / reduced motion */
 .static [data-reveal]{opacity:1;transform:none;transition:none}
 .static .hero h1 .w{opacity:1;transform:none;filter:none;animation:none}
@@ -296,12 +332,12 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     </a>
     <ul>
       <li><a href="#why">Why it matters</a></li>
+      <li><a href="#plan">The plan</a></li>
       <li><a href="#lab">What we measure</a></li>
-      <li><a href="#program">The program</a></li>
       <li><a href="#plans">Plans</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#free">Free guide</a></li>
     </ul>
-    <a class="btn btn--jade" href="#plans">See the plans</a>
+    <a class="btn btn--jade" href="#plans">Get your Blueprint</a>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </nav>
@@ -315,10 +351,10 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     <div>
       <span class="eyebrow" data-reveal>Your GLP-1 Blueprint</span>
       <h1 id="h1">Lose the weight. <em>Keep the muscle,</em> the energy and the results.</h1>
-      <p class="lede" data-reveal style="--i:4">GLP-1 medication does one job. How it goes depends on everything around it: what you eat when you eat less, how you keep your strength, and what happens when you stop. Your Blueprint is a plan built around your own labs, body and life, alongside your own clinician.</p>
+      <p class="lede" data-reveal style="--i:4">GLP-1 medication does one job. Your Blueprint covers the rest: a plan built from your own labs, body and life, so you finish stronger, with results that last. Always alongside your own clinician.</p>
       <div class="ctas" data-reveal style="--i:5">
-        <a class="btn btn--jade" href="#plans">Choose your plan →</a>
-        <a class="btn btn--ghost" href="#program">See what's included</a>
+        <a class="btn btn--jade" href="#plans">Get your Blueprint →</a>
+        <a class="btn btn--ghost" href="#free">Get the free guide</a>
       </div>
       <ul class="chips" data-reveal style="--i:6">
         <li>Works with your clinician</li>
@@ -338,7 +374,6 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     </aside>
   </div>
 </section>
-
 <section id="why">
   <div class="wrap center">
     <span class="eyebrow" data-reveal>Why it matters</span>
@@ -348,6 +383,11 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
       <article class="card" data-reveal style="--i:1"><span class="k">Strength</span><h3>Muscle can go with the fat</h3><p>When you eat much less, your body can draw on muscle too. Less muscle can mean less strength, a slower metabolism and a harder time keeping weight off.</p></article>
       <article class="card" data-reveal style="--i:2"><span class="k">Nutrition</span><h3>Gaps show up before you feel them</h3><p>Smaller meals can leave you short on protein, fluids, fiber and key nutrients. Common side effects like constipation, fatigue and dizziness are often part of that picture.</p></article>
       <article class="card" data-reveal style="--i:3"><span class="k">The after</span><h3>Stopping is part of the plan</h3><p>Many people regain weight after stopping. Building habits and strength during treatment, and knowing your baseline, gives you and your clinician a better plan for that day.</p></article>
+    </div>
+
+    <div class="feel" data-reveal>
+      <p class="feel__in">If you are quietly worried you will end up weaker, worn out, or right back where you started, you are not alone.</p>
+      <p class="feel__why">You shouldn't have to guess with your own body. A standard dose ramp is built for the average person. <span>You are not average.</span></p>
     </div>
 
     <div class="chartbox" data-reveal>
@@ -385,13 +425,21 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     </div>
   </div>
 </section>
-
-<section id="lab" class="lab">
+<section id="guide" class="how">
   <div class="wrap">
-    <span class="eyebrow" data-reveal>What we measure</span>
-    <h2 class="h2" data-reveal style="--i:1">Four lab lenses. One map of your biology.</h2>
-    <p class="lede" data-reveal style="--i:2">Your Blueprint starts with a lab array that does not rely on one sample or one kind of test. It brings four lenses together, so your biochemistry, nutrients and genetics are read in relation to each other.</p>
-
+    <div class="guide">
+      <div>
+        <span class="eyebrow" data-reveal>Your guide</span>
+        <h2 class="h2" data-reveal style="--i:1">We know starting GLP-1 can feel like a leap.</h2>
+        <p class="lede" data-reveal style="--i:2">You want the results without trading away your strength or your health to get them. We built the Blueprint so you never have to guess: it starts with your own biology and gives you a clear plan to follow, together with your clinician.</p>
+      </div>
+      <ul class="auth">
+        <li data-reveal style="--i:1"><b>Your own biology, measured</b><span>150+ biomarkers and 10 genetic markers from an at-home kit.</span></li>
+        <li data-reveal style="--i:2"><b>A certified laboratory</b><span>Samples processed by a CLIA-certified lab.</span></li>
+        <li data-reveal style="--i:3"><b>Proven foundations</b><span>Built on established protein, hydration, fiber and strength principles.</span></li>
+        <li data-reveal style="--i:4"><b>With your clinician, never around them</b><span>Every medication decision stays with your provider.</span></li>
+      </ul>
+    </div>
     <div class="stats">
       <div class="stat" data-reveal style="--i:1"><div class="num" data-count="150" data-suffix="+">0</div><b>biomarkers</b><span>across 18 functional areas</span></div>
       <div class="stat" data-reveal style="--i:2"><div class="num" data-count="10">0</div><b>genetic markers (SNPs)</b><span>read in context, not as destiny</span></div>
@@ -399,54 +447,27 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
       <div class="stat" data-reveal style="--i:4"><div class="num" data-count="0" data-start="9">0</div><b>lab visits</b><span>everything collected at home</span></div>
     </div>
 
-    <div class="lenses">
-      <article class="lens" data-reveal style="--i:1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 01</span><h3>Organic acids</h3><p>Context for cellular energy, nutrient sufficiency, oxidative stress, detox, neurotransmitter metabolism and gut microbes.</p><span class="spec">Urine</span></article>
-      <article class="lens" data-reveal style="--i:2"><svg viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" rx="10" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/><path d="M30 60 L45 40 L60 55 L72 32" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 02</span><h3>Urine elements</h3><p>Nutrient and potentially toxic elements, showing how your body handles minerals and exposures.</p><span class="spec">Urine</span></article>
-      <article class="lens" data-reveal style="--i:3"><svg viewBox="0 0 100 100"><path d="M50 12 C 70 40, 80 55, 80 66 A30 30 0 0 1 20 66 C 20 55, 30 40, 50 12 Z" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 03</span><h3>Blood spot fatty acids</h3><p>Omega-3, omega-6 and omega-9, saturated and monounsaturated fats, plus balance indices.</p><span class="spec">Finger prick</span></article>
-      <article class="lens" data-reveal style="--i:4"><svg viewBox="0 0 100 100"><path d="M35 10 C 65 30, 35 50, 65 70 S 35 90, 35 90 M65 10 C 35 30, 65 50, 35 70 S 65 90, 65 90" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 04</span><h3>Targeted genetics</h3><p>10 SNPs read alongside your current biomarkers, never in isolation.</p><span class="spec">Cheek swab</span></article>
-    </div>
-
-    <div class="map">
-      <div class="orbit" data-reveal>
-        <svg viewBox="0 0 600 600" id="orbit" aria-label="The 18 functional areas measured, arranged around your baseline"></svg>
-      </div>
-      <div data-reveal style="--i:2">
-        <div class="detail" id="detail" aria-live="polite">
-          <span class="kicker">Tap any area</span>
-          <h3>18 functional areas</h3>
-          <p>The 150+ biomarkers are grouped into connected areas. Each adds a different piece of the picture. Areas outlined in green are especially relevant on GLP-1.</p>
-        </div>
-        <div class="areas" id="areas"></div>
-        <p class="areas-key"><b>Green outline</b> = especially relevant when eating less on GLP-1</p>
-      </div>
-    </div>
-
-    <div class="report">
-      <div class="sheets" aria-hidden="true" data-reveal>
-        <div class="sheet"><div class="hd"></div><div class="bar" style="width:80%"></div><div class="row"><div class="meter" style="--m:62%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:30%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:75%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:50%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:18%"></div><div class="bar"></div></div></div>
-        <div class="sheet"><div class="hd" style="width:45%"></div><div class="bar" style="width:70%"></div><div style="display:flex;gap:14px;margin:16px 0"><div class="dot"></div><div class="dot" style="border-right-color:oklch(82% 0.13 158);border-bottom-color:oklch(88% 0.02 160)"></div><div class="dot"></div><div class="dot" style="border-top-color:oklch(88% 0.02 160)"></div></div><div class="row"><div class="meter" style="--m:66%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:44%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:58%"></div><div class="bar"></div></div><div class="bar" style="width:90%;margin-top:16px"></div><div class="bar" style="width:60%"></div></div>
-        <div class="sheet"><div class="hd" style="width:55%"></div><div class="bar" style="width:85%"></div><div class="row"><div class="meter" style="--m:70%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:25%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:55%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:82%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:47%"></div><div class="bar"></div></div></div>
-      </div>
-      <div data-reveal style="--i:2">
-        <span class="eyebrow">Inside your results</span>
-        <h3>A report you can actually read.</h3>
-        <p>Your full lab results come with a plain-language summary, so you walk into your next appointment informed, not overwhelmed.</p>
-        <ul>
-          <li>Full laboratory results</li>
-          <li>Five Functional Imbalance Scores</li>
-          <li>Interpretation guide and a seven-module course</li>
-          <li>Permanent access to a moderated participant group</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
-<section id="program">
+<section id="plan">
+  <div class="wrap center">
+    <span class="eyebrow" data-reveal>The plan</span>
+    <h2 class="h2" data-reveal style="--i:1">Three steps to your Blueprint.</h2>
+    <div class="steps steps3">
+      <div class="step" data-reveal style="--i:1"><span class="num">1</span><h3>Get your labs</h3><p>Your at-home kit ships within 5 business days: a cheek swab, a finger prick and a urine sample. No lab visit. On Essentials, start at step 2.</p></div>
+      <div class="step" data-reveal style="--i:2"><span class="num">2</span><h3>Get your Blueprint</h3><p>Personal targets for protein, fluids, fiber and strength, plus a plan for the day you taper off.</p></div>
+      <div class="step" data-reveal style="--i:3"><span class="num">3</span><h3>Bring it to your clinician</h3><p>Every medication decision stays with your provider, now with far better information.</p></div>
+    </div>
+    <div class="ctas" data-reveal style="justify-content:center;--i:4"><a class="btn btn--jade" href="#plans">Get your Blueprint →</a></div>
+  </div>
+</section>
+
+<section id="program" class="how">
   <div class="wrap">
     <div class="story">
       <div class="story__aside">
-        <span class="eyebrow" data-reveal>The program</span>
+        <span class="eyebrow" data-reveal>What is in your Blueprint</span>
         <h2 class="h2" data-reveal style="--i:1">Four parts. One Blueprint built around you.</h2>
         <p class="lede" data-reveal style="--i:2">Each part answers a question most GLP-1 programs leave open.</p>
         <nav class="track" id="track" aria-label="Program parts">
@@ -490,8 +511,55 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     </div>
   </div>
 </section>
+<section id="lab" class="lab">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>The proof: what we measure</span>
+    <h2 class="h2" data-reveal style="--i:1">Four lab lenses. One map of your biology.</h2>
+    <p class="lede" data-reveal style="--i:2">Your Blueprint starts with a lab array that does not rely on one sample or one kind of test. It brings four lenses together, so your biochemistry, nutrients and genetics are read in relation to each other.</p>
 
-<section id="plans" class="how">
+    <div class="lenses">
+      <article class="lens" data-reveal style="--i:1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 01</span><h3>Organic acids</h3><p>Context for cellular energy, nutrient sufficiency, oxidative stress, detox, neurotransmitter metabolism and gut microbes.</p><span class="spec">Urine</span></article>
+      <article class="lens" data-reveal style="--i:2"><svg viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" rx="10" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/><path d="M30 60 L45 40 L60 55 L72 32" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 02</span><h3>Urine elements</h3><p>Nutrient and potentially toxic elements, showing how your body handles minerals and exposures.</p><span class="spec">Urine</span></article>
+      <article class="lens" data-reveal style="--i:3"><svg viewBox="0 0 100 100"><path d="M50 12 C 70 40, 80 55, 80 66 A30 30 0 0 1 20 66 C 20 55, 30 40, 50 12 Z" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 03</span><h3>Blood spot fatty acids</h3><p>Omega-3, omega-6 and omega-9, saturated and monounsaturated fats, plus balance indices.</p><span class="spec">Finger prick</span></article>
+      <article class="lens" data-reveal style="--i:4"><svg viewBox="0 0 100 100"><path d="M35 10 C 65 30, 35 50, 65 70 S 35 90, 35 90 M65 10 C 35 30, 65 50, 35 70 S 65 90, 65 90" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3"/></svg><span class="ix">LENS 04</span><h3>Targeted genetics</h3><p>10 SNPs read alongside your current biomarkers, never in isolation.</p><span class="spec">Cheek swab</span></article>
+    </div>
+
+    <div class="map">
+      <div class="orbit" data-reveal>
+        <svg viewBox="0 0 600 600" id="orbit" aria-label="The 18 functional areas measured, arranged around your baseline"></svg>
+      </div>
+      <div data-reveal style="--i:2">
+        <div class="detail" id="detail" aria-live="polite">
+          <span class="kicker">Tap any area</span>
+          <h3>18 functional areas</h3>
+          <p>The 150+ biomarkers are grouped into connected areas. Each adds a different piece of the picture. Areas outlined in green are especially relevant on GLP-1.</p>
+        </div>
+        <div class="areas" id="areas"></div>
+        <p class="areas-key"><b>Green outline</b> = especially relevant when eating less on GLP-1</p>
+      </div>
+    </div>
+
+    <div class="report">
+      <div class="sheets" aria-hidden="true" data-reveal>
+        <div class="sheet"><div class="hd"></div><div class="bar" style="width:80%"></div><div class="row"><div class="meter" style="--m:62%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:30%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:75%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:50%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:18%"></div><div class="bar"></div></div></div>
+        <div class="sheet"><div class="hd" style="width:45%"></div><div class="bar" style="width:70%"></div><div style="display:flex;gap:14px;margin:16px 0"><div class="dot"></div><div class="dot" style="border-right-color:oklch(82% 0.13 158);border-bottom-color:oklch(88% 0.02 160)"></div><div class="dot"></div><div class="dot" style="border-top-color:oklch(88% 0.02 160)"></div></div><div class="row"><div class="meter" style="--m:66%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:44%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:58%"></div><div class="bar"></div></div><div class="bar" style="width:90%;margin-top:16px"></div><div class="bar" style="width:60%"></div></div>
+        <div class="sheet"><div class="hd" style="width:55%"></div><div class="bar" style="width:85%"></div><div class="row"><div class="meter" style="--m:70%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:25%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:55%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:82%"></div><div class="bar"></div></div><div class="row"><div class="meter" style="--m:47%"></div><div class="bar"></div></div></div>
+      </div>
+      <div data-reveal style="--i:2">
+        <span class="eyebrow">Inside your results</span>
+        <h3>A report you can actually read.</h3>
+        <p>Your full lab results come with a plain-language summary, so you walk into your next appointment informed, not overwhelmed.</p>
+        <ul>
+          <li>Full laboratory results</li>
+          <li>Five Functional Imbalance Scores</li>
+          <li>Interpretation guide and a seven-module course</li>
+          <li>Permanent access to a moderated participant group</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="plans">
   <div class="wrap center">
     <span class="eyebrow" data-reveal>Plans</span>
     <h2 class="h2" data-reveal style="--i:1">Two ways to build your Blueprint.</h2>
@@ -514,7 +582,7 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
           <li>12-week habit plan<em>One habit at a time, at your pace</em></li>
           <li>Clinician visit checklist<em>Questions to bring to your next appointment</em></li>
         </ul>
-        <a class="btn btn--ghost" href="#">Start Essentials →</a>
+        <a class="btn btn--ghost" href="#">Get your Blueprint: Essentials →</a>
       </article>
       <article class="plan plan--rich" id="plan-pre" data-reveal style="--i:2">
         <span class="glow" aria-hidden="true"></span>
@@ -532,28 +600,57 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
           <li>Off-ramp planning notes for your clinician</li>
           <li>Optional practitioner session<em>No pressure, no upsells</em></li>
         </ul>
-        <a class="btn btn--jade" href="#">Get Precision →</a>
+        <a class="btn btn--jade" href="#">Get your Blueprint: Precision →</a>
         <p class="fine">Ships internationally. Not a prescription and not medical advice.</p>
       </article>
     </div>
     <p class="note">Already have GLP-1 care? Both plans work with any provider. Need a provider? Ask us about partner clinics.</p>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow" data-reveal>How it works</span>
-    <h2 class="h2" data-reveal style="--i:1">From sign-up to a plan you can use.</h2>
-    <div class="steps">
-      <div class="step" data-reveal style="--i:1"><span class="num">1</span><h3>Choose your plan</h3><p>Essentials unlocks your guides and strength starter right away.</p></div>
-      <div class="step" data-reveal style="--i:2"><span class="num">2</span><h3>Collect at home</h3><p>On Precision, your kit ships within 5 business days, with video instructions and a prepaid return label.</p></div>
-      <div class="step" data-reveal style="--i:3"><span class="num">3</span><h3>Get your protocols</h3><p>Your results and personal targets for protein, fluids, fiber and strength.</p></div>
-      <div class="step" data-reveal style="--i:4"><span class="num">4</span><h3>Bring it to your clinician</h3><p>Every medication decision stays with your provider, now with better information.</p></div>
+<section id="stakes" class="how">
+  <div class="wrap center">
+    <span class="eyebrow" data-reveal>What is at stake</span>
+    <h2 class="h2" data-reveal style="--i:1">The scale is only half the story.</h2>
+    <div class="stakes">
+      <div class="stake stake--no" data-reveal style="--i:1">
+        <h3>Without a plan</h3>
+        <ul><li>Strength that slips away with the weight</li><li>Low energy and side effects you can't explain</li><li>Weight that comes back when the medication stops</li></ul>
+      </div>
+      <div class="stake stake--yes" data-reveal style="--i:2">
+        <h3>With your Blueprint</h3>
+        <ul><li>Stronger at the end than when you started</li><li>Energy for the people and things you love</li><li>Habits and a plan that hold after the medication</li></ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="clinics" class="how">
+<section id="free">
+  <div class="wrap">
+    <div class="free" data-reveal>
+      <div class="free__sheet" aria-hidden="true"><span class="free__tag">FREE</span><div class="hd"></div><div class="bar" style="width:80%"></div><div class="tri"><i>Protein</i><i>Hydration</i><i>Fiber</i></div><div class="bar"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:60%"></div></div>
+      <div>
+        <span class="eyebrow">Not ready yet?</span>
+        <h2>Start with the free guide.</h2>
+        <p><b>Start Here: The Three Non-Negotiables.</b> How protein, hydration and fiber work together on a GLP-1 medication. One page, large print, ready to print or bring to your next appointment.</p>
+        <div class="ctas"><a class="btn btn--jade" href="https://bit.ly/fea-glp1-start-here" target="_blank" rel="noopener">Download the free guide →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap center">
+    <span class="eyebrow" data-reveal>Our promise</span>
+    <h2 class="h2" data-reveal style="--i:1">Health marketing has a trust problem. Here is how we handle it.</h2>
+    <div class="promise">
+      <div data-reveal style="--i:1"><b>No fake experts</b><span>No paid actors, no AI-generated doctors or patients, no made-up credentials.</span></div>
+      <div data-reveal style="--i:2"><b>No before-and-after photos</b><span>Results vary. We will not show you someone else's body as a promise about yours.</span></div>
+      <div data-reveal style="--i:3"><b>No false approvals</b><span>We do not sell medication and never imply a product is FDA-approved when it is not.</span></div>
+      <div data-reveal style="--i:4"><b>No data selling</b><span>Your results are yours. The lab does not keep your DNA, and we never sell your information.</span></div>
+    </div>
+  </div>
+</section>
+<section id="clinics">
   <div class="wrap">
     <div class="cbox" data-reveal>
       <div>
@@ -570,20 +667,6 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
     </div>
   </div>
 </section>
-
-<section>
-  <div class="wrap center">
-    <span class="eyebrow" data-reveal>Our promise</span>
-    <h2 class="h2" data-reveal style="--i:1">Health marketing has a trust problem. Here is how we handle it.</h2>
-    <div class="promise">
-      <div data-reveal style="--i:1"><b>No fake experts</b><span>No paid actors, no AI-generated doctors or patients, no made-up credentials.</span></div>
-      <div data-reveal style="--i:2"><b>No before-and-after photos</b><span>Results vary. We will not show you someone else's body as a promise about yours.</span></div>
-      <div data-reveal style="--i:3"><b>No false approvals</b><span>We do not sell medication and never imply a product is FDA-approved when it is not.</span></div>
-      <div data-reveal style="--i:4"><b>No data selling</b><span>Your results are yours. The lab does not keep your DNA, and we never sell your information.</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="faq" class="how">
   <div class="wrap center">
     <span class="eyebrow" data-reveal>Questions</span>
@@ -599,13 +682,21 @@ footer{background:var(--ink-deep);border-top:1px solid var(--line-soft);padding-
   </div>
 </section>
 
+
+
+
+
+
+
+
+
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fcta">
-      <h2>Get a GLP-1 plan built for you, not for the average.</h2>
-      <a class="btn btn--jade" href="#plans">Get your Blueprint →</a>
+      <h2>Finish GLP-1 stronger than you started.</h2>
+      <div class="ctas" style="margin:0"><a class="btn btn--jade" href="#plans">Get your Blueprint →</a><a class="btn btn--ghost" href="#free">Get the free guide</a></div>
     </div>
     <div class="legal">
       <p><b>Important information.</b> GLP-1 Blueprint and its lab testing, guides and protocols are wellness, education and laboratory testing services. They are not a medication, a prescription or a pharmacy, and they do not diagnose, treat, cure or prevent any disease. Results vary from person to person. Charts on this page are illustrations, not study data.</p>
