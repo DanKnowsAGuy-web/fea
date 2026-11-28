@@ -159,7 +159,7 @@ footer.bot b { color: var(--paper); }
   .wrap { max-width: none; padding: 0; }
   header.top { background: transparent; }
   header.top .wrap { padding: 0 0 14px; }
-  main.wrap { padding-top: 22px; }
+  main.wrap { padding-top: 0; padding-bottom: 0; }
   h1 { font-size: 1.9rem; }
   h2 { margin-top: 28px; break-after: avoid; }
   h3 { break-after: avoid; }
