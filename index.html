@@ -49,8 +49,8 @@ h1{font:650 clamp(34px,6vw,54px)/1.06 Sora,sans-serif;letter-spacing:-.02em;marg
 .opt b{display:block;font:600 17px/1.25 Sora,sans-serif}
 .opt span{display:block;color:var(--muted);font-size:15px;line-height:1.35;margin-top:2px}
 .opt.join{border-style:dashed}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:15.5px;line-height:1.25;transition:border-color .15s,background .15s}
 .chip:hover{border-color:var(--clay)}
 .chip.sel{border-color:var(--clay);background:var(--clay-lt)}
 label.fl{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
@@ -151,22 +151,38 @@ footer a{color:var(--muted)}
   };
   // each option: [chip label, sentence added to the text]
   var P={
-    cost:{t:'Costs are too high',d:'Energy, operations or overhead eating your margin',open:'My biggest bottleneck is costs that are too high.',q:[
-      {q:'Where is most of the money going?',o:[['Energy and utilities','Most of it goes to energy and utilities.'],['Operations and overhead','Most of it goes to operations and overhead.'],['Supplies and materials','Most of it goes to supplies and materials.'],['Not sure yet','I’m not sure yet where most of it goes.']]},
-      {q:'How big is the operation?',o:[['One location','We have one location.'],['2 to 10 locations','We have 2 to 10 locations.'],['More than 10','We have more than 10 locations.']]}]},
+    cost:{t:'Costs are too high',d:'Expenses eating your margin',open:'My biggest bottleneck is costs that are too high.',q:[
+      {q:'Where is most of the money going?',o:[
+        ['Payroll and labor','Most of it goes to payroll and labor.'],
+        ['Rent and facilities','Most of it goes to rent and facilities.'],
+        ['Energy and utilities','Most of it goes to energy and utilities.'],
+        ['Inventory and suppliers','Most of it goes to inventory and suppliers.'],
+        ['Insurance','Most of it goes to insurance.'],
+        ['Taxes','Too much goes to taxes.'],
+        ['Software and subscriptions','Most of it goes to software and subscriptions.'],
+        ['Marketing that doesn’t pay off','Too much goes to marketing that doesn’t pay off.'],
+        ['Shipping and logistics','Most of it goes to shipping and logistics.'],
+        ['Debt and interest','Most of it goes to debt and interest.'],
+        ['Equipment and maintenance','Most of it goes to equipment and maintenance.'],
+        ['Not sure yet','I’m not sure yet where most of it goes.']]},
+      {q:'How big is the business?',o:[
+        ['Just me','It’s just me.'],['Under 10 people','We have under 10 people.'],['10 to 50 people','We have 10 to 50 people.'],['50 to 250 people','We have 50 to 250 people.'],['Over 250 people','We have over 250 people.']]}]},
     cap:{t:'I need capital',d:'Financing or funding for growth or a project',open:'My biggest bottleneck is capital.',q:[
-      {q:'What is the capital for?',o:[['Growth or expansion','It’s for growth or expansion.'],['A specific project','It’s for a specific project.'],['Equipment','It’s for equipment.'],['Buying a business','It’s to buy a business.']]},
-      {q:'Roughly how much?',o:[['Under $250K','Roughly under $250K.'],['$250K to $1M','Roughly $250K to $1M.'],['$1M to $10M','Roughly $1M to $10M.'],['Over $10M','Roughly over $10M.']]}]},
-    cust:{t:'I need more customers',d:'Leads, sales, distribution or partners to sell through',open:'My biggest bottleneck is getting customers.',q:[
-      {q:'Where does it break down?',o:[['Not enough leads','We don’t have enough leads.'],['Leads don’t close','Our leads don’t close.'],['Need distribution','We need distribution partners.'],['The offer needs work','Our offer needs work.']]},
-      {q:'How do you sell today?',o:[['Referrals','Today we sell mostly through referrals.'],['Online','Today we sell mostly online.'],['A sales team','Today we sell through a sales team.'],['Not selling yet','We aren’t selling yet.']]}]},
-    ppl:{t:'I need the right people',d:'An operator, expert or partner to execute',open:'My biggest bottleneck is people.',q:[
-      {q:'Who is missing?',o:[['An operator','I need an operator to run things.'],['Sales help','I need sales help.'],['A technical expert','I need a technical expert.'],['A strategic partner','I need a strategic partner.']]},
+      {q:'What is the capital for?',o:[
+        ['Growth or expansion','It’s for growth or expansion.'],['Working capital','It’s working capital to cover cash flow.'],['A specific project','It’s for a specific project.'],['Equipment','It’s for equipment.'],['Real estate','It’s for real estate.'],['Inventory','It’s for inventory.'],['Buying a business','It’s to buy a business.'],['Refinancing debt','It’s to refinance debt.'],['Starting a business','It’s to start a business.']]},
+      {q:'Roughly how much?',o:[['Under $100K','Roughly under $100K.'],['$100K to $500K','Roughly $100K to $500K.'],['$500K to $2M','Roughly $500K to $2M.'],['$2M to $10M','Roughly $2M to $10M.'],['Over $10M','Roughly over $10M.']]}]},
+    cust:{t:'I need more customers',d:'Leads, sales, marketing or distribution',open:'My biggest bottleneck is getting customers.',q:[
+      {q:'Where does it break down?',o:[
+        ['Not enough leads','We don’t have enough leads.'],['Leads don’t close','Our leads don’t close.'],['No clear marketing plan','We don’t have a clear marketing plan.'],['Website doesn’t convert','Our website doesn’t convert.'],['Customers don’t come back','Customers don’t come back.'],['Pricing is off','Our pricing is off.'],['Need distribution','We need distribution partners.'],['The offer needs work','Our offer needs work.'],['Nobody knows we exist','Nobody knows we exist yet.']]},
+      {q:'How do you sell today?',o:[['Referrals','Today we sell mostly through referrals.'],['Website and online','Today we sell mostly online.'],['Social media','Today we sell mostly through social media.'],['Paid ads','Today we sell mostly through paid ads.'],['A sales team','Today we sell through a sales team.'],['Events and trade shows','Today we sell mostly at events and trade shows.'],['Retail or wholesale','Today we sell through retail or wholesale.'],['Not selling yet','We aren’t selling yet.']]}]},
+    ppl:{t:'I need the right people',d:'Hires, advisors, partners or pros to execute',open:'My biggest bottleneck is people.',q:[
+      {q:'Who is missing?',o:[
+        ['An operator or GM','I need an operator or general manager to run things.'],['Salespeople','I need salespeople.'],['Marketing help','I need marketing help.'],['Bookkeeper or CFO','I need a bookkeeper, accountant or CFO.'],['An attorney','I need a good attorney.'],['Tech or developer','I need a tech person or developer.'],['An assistant','I need an assistant to take things off my plate.'],['Skilled trades','I need skilled tradespeople.'],['Contractors or vendors','I need reliable contractors or vendors.'],['A mentor or advisor','I need a mentor or advisor.'],['A business partner','I need a business partner.'],['Not sure who','I’m not sure who I need yet.']]},
       {q:'How soon?',o:[['Right now','I need them right now.'],['Within 3 months','I need them within 3 months.'],['Planning ahead','I’m planning ahead.']]}]},
     other:{t:'Something else',d:'Tell me in your own words',open:'My biggest bottleneck doesn’t fit a category.',q:[]},
     join:{t:'I want to join your network',d:'You solve problems like these and want introductions',open:'I’d like to join your network.',cls:'join',q:[
-      {q:'What do you bring?',o:[['A product or service','I bring a product or service.'],['Buyer introductions','I can make introductions to buyers.'],['Capital','I bring capital.'],['Expertise','I bring expertise or consulting.']]},
-      {q:'Who do you serve best?',o:[['Small businesses','I serve small businesses best.'],['Mid-size companies','I serve mid-size companies best.'],['Large enterprises','I serve large enterprises best.'],['Government','I serve government and municipalities best.']]}]}
+      {q:'What do you bring?',o:[['A product or service','I bring a product or service.'],['Buyer introductions','I can make introductions to buyers.'],['Capital','I bring capital.'],['Expertise','I bring expertise or consulting.'],['A professional service','I offer a professional service like legal, accounting or insurance.']]},
+      {q:'Who do you serve best?',o:[['Small businesses','I serve small businesses best.'],['Mid-size companies','I serve mid-size companies best.'],['Large enterprises','I serve large enterprises best.'],['Government','I serve government and municipalities best.'],['Nonprofits and churches','I serve nonprofits and churches best.']]}]}
   };
   var order=['cost','cap','cust','ppl','other','join'];
   var st={p:null,a:[],step:1};
