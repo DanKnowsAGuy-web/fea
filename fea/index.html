@@ -12,7 +12,32 @@
 <link rel="stylesheet" href="../fea.css">
 <style>
   a.card .tag { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
-  .series-note { color:var(--muted); margin:-4px 0 16px; }
+  .cats { margin-top: 34px; display: grid; gap: 14px; }
+  details.cat { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow-lift); }
+  details.cat[open] { border-color: oklch(82% 0.155 158 / 0.45); }
+  details.cat summary { list-style: none; cursor: pointer; display: flex; gap: 18px; align-items: center; padding: 20px 22px; }
+  details.cat summary::-webkit-details-marker { display: none; }
+  .cat-ico { flex: none; width: 60px; height: 60px; padding: 12px; border-radius: 16px; color: var(--jade); background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  .cat-ico svg, .mini-ico svg { width: 100%; height: 100%; display: block; }
+  .cat-text { flex: 1; min-width: 0; }
+  .cat-text b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; display: block; }
+  .cat-text span { color: var(--muted); display: block; margin-top: 3px; }
+  .cat-text .count { font-family: var(--font-display); font-size: 0.82rem; font-weight: 500; color: var(--jade); margin-top: 6px; }
+  .chev { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--jade); transition: transform .2s; }
+  details.cat[open] .chev { transform: rotate(180deg); }
+  .cat-body { padding: 0 22px 18px; }
+  .cat-body .series-note { color: var(--muted); margin: 0 0 12px; }
+  .cat-body a.card { background: var(--surface-2); margin-bottom: 10px; box-shadow: none; }
+  .cat-body a.card.mini { display: flex; gap: 14px; align-items: center; padding: 14px 18px; }
+  .mini-ico { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 12px; color: var(--jade); background: oklch(82% 0.155 158 / 0.12); }
+  @media (max-width: 560px) {
+    details.cat summary { gap: 14px; padding: 16px; align-items: flex-start; }
+    .cat-ico { width: 48px; height: 48px; padding: 10px; border-radius: 14px; }
+    .chev { width: 30px; height: 30px; margin-top: 8px; }
+    .cat-text b { font-size: 1.15rem; }
+    .cat-body { padding: 0 14px 14px; }
+  }
+  .cat-body a.all { display: inline-block; margin-top: 4px; font-family: var(--font-display); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -23,25 +48,45 @@
 <main class="wrap">
   <div class="eyebrow">Guides</div>
   <h1>Clear answers, easy to read</h1>
-  <p class="lede">Plain-language guides on health, nutrition and everyday wellness. Tap any guide to open it.</p>
+  <p class="lede">Plain-language guides on health, nutrition and everyday wellness. Tap a topic to see its guides.</p>
 
-  <h2>GLP-1 Nutrition Series</h2>
-  <p class="series-note">For anyone on a GLP-1 medication. Start with the first guide, then add one at a time.</p>
-  <a class="card" href="https://bit.ly/fea-glp1-start-here"><b>Start Here: The Three Non-Negotiables</b><span>How protein, hydration, and fiber work together on a GLP-1 medication.</span><span class="tag">PDF · 1 page</span></a>
-  <a class="card" href="https://bit.ly/fea-glp1-protein"><b>Guide 1: Protein</b><span>Protecting your muscle with leucine-targeted eating.</span><span class="tag">PDF · 4 pages</span></a>
-  <a class="card" href="https://bit.ly/fea-glp1-hydration"><b>Guide 2: Hydration</b><span>A simple daily schedule, plus two home-made electrolyte drinks.</span><span class="tag">PDF · 4 pages</span></a>
-  <a class="card" href="https://bit.ly/fea-glp1-fiber"><b>Guide 3: Fiber</b><span>Protein preserves the muscle. Fiber protects everything else.</span><span class="tag">PDF · 10 pages</span></a>
+  <div class="cats">
+    <details class="cat">
+      <summary><span class="cat-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14 c-8-6-18 0-16 12 c1.5 9 8 16 16 16 c8 0 14.5-7 16-16 c2-12-8-18-16-12 z"/><path d="M24 14 c0-4 2-7 6-9"/></svg></span><span class="cat-text"><b>GLP-1 Nutrition</b><span>Protein, hydration and fiber for anyone on a GLP-1 medication.</span><span class="count">4 guides</span></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6l5 5 5-5"/></svg></span></summary>
+      <div class="cat-body">
+        <p class="series-note">Start with the first guide, then add one at a time.</p>
+        <a class="card" href="https://bit.ly/fea-glp1-start-here"><b>Start Here: The Three Non-Negotiables</b><span>How protein, hydration, and fiber work together on a GLP-1 medication.</span><span class="tag">PDF · 1 page</span></a>
+        <a class="card" href="https://bit.ly/fea-glp1-protein"><b>Guide 1: Protein</b><span>Protecting your muscle with leucine-targeted eating.</span><span class="tag">PDF · 4 pages</span></a>
+        <a class="card" href="https://bit.ly/fea-glp1-hydration"><b>Guide 2: Hydration</b><span>A simple daily schedule, plus two home-made electrolyte drinks.</span><span class="tag">PDF · 4 pages</span></a>
+        <a class="card" href="https://bit.ly/fea-glp1-fiber"><b>Guide 3: Fiber</b><span>Protein preserves the muscle. Fiber protects everything else.</span><span class="tag">PDF · 10 pages</span></a>
+      </div>
+    </details>
+    <details class="cat">
+      <summary><span class="cat-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6 v8 c0 4 -8 4 -8 12 c0 6 5 9 10 9 h10 c5 0 6 4 4 7 l-2 2"/><path d="M18 20 h12 c4 0 6 3 6 6 s-2 5 -6 5 h-8"/></svg></span><span class="cat-text"><b>Digestive Health</b><span>Calming the gut and rebuilding fiber step by step.</span><span class="count">1 guide</span></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6l5 5 5-5"/></svg></span></summary>
+      <div class="cat-body">
+        <a class="card" href="https://bit.ly/fea-diverticulitis"><b>Low FODMAP Strategy for Diverticular Disease</b><span>A step-by-step plan for calming symptoms and rebuilding fiber. Works alongside the GLP-1 guides, except for some of the fiber recommendations.</span><span class="tag">PDF · 4 pages</span></a>
+      </div>
+    </details>
+    <details class="cat">
+      <summary><span class="cat-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8 h24 l-3 32 h-18 z"/><path d="M14 20 c4 -2 8 2 12 0 s6 -2 8 0"/></svg></span><span class="cat-text"><b>Water Quality</b><span>What home filters really remove, based on independent lab tests.</span><span class="count">1 guide</span></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6l5 5 5-5"/></svg></span></summary>
+      <div class="cat-body">
+        <a class="card" href="../water-filters/"><b>Gravity Water Filters: What the Lab Tests Show</b><span>Independent test results on 18 filters, and why filters remove chemicals and germs differently.</span><span class="tag">Web page</span></a>
+      </div>
+    </details>
+    <details class="cat">
+      <summary><span class="cat-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 C10 18 22 8 40 8 C40 28 30 38 14 38 z"/><path d="M10 38 L28 20"/></svg></span><span class="cat-text"><b>Environmental Protocol</b><span>Water, air, light, sound and radio frequencies, with recommended tools and books.</span><span class="count">5 modules</span></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6l5 5 5-5"/></svg></span></summary>
+      <div class="cat-body">
+        <a class="card mini" href="environment/water/"><span class="mini-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 C24 5 11 20 11 29 a13 13 0 0 0 26 0 C37 20 24 5 24 5 z"/><path d="M18 30 a6 6 0 0 0 6 6"/></svg></span><span><b>Water</b><span>Test, filter and remineralize your water.</span></span></a>
+        <a class="card mini" href="environment/air/"><span class="mini-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><span><b>Air</b><span>Fresh air, clean indoor air, nose breathing.</span></span></a>
+        <a class="card mini" href="environment/light/"><span class="mini-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></svg></span><span><b>Light</b><span>Morning sun, dark nights, less artificial light.</span></span></a>
+        <a class="card mini" href="environment/sound/"><span class="mini-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19 h7 l9 -8 v26 l-9 -8 h-7 z"/><path d="M30 18 a8 8 0 0 1 0 12"/><path d="M35 13 a15 15 0 0 1 0 22"/></svg></span><span><b>Sound</b><span>Less noise, more calming sound.</span></span></a>
+        <a class="card mini" href="environment/emf/"><span class="mini-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="3"/><path d="M24 33 v10"/><path d="M17 23 a10 10 0 0 1 14 0"/><path d="M12 18 a17 17 0 0 1 24 0"/><path d="M7 13 a24 24 0 0 1 34 0"/></svg></span><span><b>Radio Frequencies and EMF</b><span>Electric, magnetic and wireless fields at home.</span></span></a>
+        <a class="all" href="environment/">Open the Environmental Protocol &rarr;</a>
+      </div>
+    </details>
+  </div>
 
-  <h2>Digestive Health</h2>
-  <a class="card" href="https://bit.ly/fea-diverticulitis"><b>Low FODMAP Strategy for Diverticular Disease</b><span>A step-by-step plan for calming symptoms and rebuilding fiber. Works alongside the GLP-1 guides, except for some of the fiber recommendations.</span><span class="tag">PDF · 4 pages</span></a>
-
-  <h2>Water Quality</h2>
-  <a class="card" href="../water-filters/"><b>Gravity Water Filters: What the Lab Tests Show</b><span>Independent test results on 18 filters, and why filters remove chemicals and germs differently.</span><span class="tag">Web page</span></a>
-
-  <h2>Environmental Protocol</h2>
-  <a class="card" href="environment/"><b>Water, Air, Light, Sound and Radio Frequencies</b><span>Five everyday inputs that shape your health, each with a short summary and our recommended tools, products and books.</span><span class="tag">Web pages · 5 modules</span></a>
-
-  <p class="note">These guides are for education only and are not medical advice. Talk with your clinician before changing your diet, fluids, or supplements.</p>
+  <p class="note" style="margin-top:28px">These guides are for education only and are not medical advice. Talk with your clinician before changing your diet, fluids, or supplements.</p>
 </main>
 <footer class="bot"><div class="wrap"><b>Fitness Experts Alliance</b> · Clinical Director Daniel E. Gutierrez · <a href="mailto:dan@danknowsaguy.org">dan@danknowsaguy.org</a> · danknowsaguy.org/fea</div></footer>
 </body>
