@@ -22,6 +22,17 @@
   ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
   ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
   .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
   .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
   .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
   .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
@@ -36,7 +47,7 @@
 <main class="wrap">
   <p class="crumb"><a href="../">&larr; Environmental Protocol</a></p>
   <div class="eyebrow">Environmental Protocol</div>
-  <h1>Air</h1>
+  <div class="title-row"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><h1>Air</h1></div>
   <div class="summary">
     <p>We breathe around 20,000 times a day, so air quality quietly shapes every system in the body. The module&#x27;s principles are fresh, moving air that is free of pollutants. Outdoors, the main sources are traffic, power plants and industry. Indoors, the air is often worse: new carpet and furniture, cleaning products, air fresheners, scented candles, mold, radon and poorly kept heating and cooling systems all add up.</p>
     <p>The fixes are mostly free. Open the windows in the cool of the morning and evening to swap out the air, change your HVAC filter every few months, and use a HEPA filter. Swap chemical cleaners for vinegar, baking soda and similar basics, and skip air fresheners. Test your home for radon and mold. Breathe through your nose, slowly, and spend time among trees and plants. Check your local air quality before outdoor exercise.</p>
@@ -54,20 +65,20 @@
   </ul></div>
   <h2>Products</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/B003TJH3LI" target="_blank" rel="noopener">Pulse oximeter (Santamedical SM-110)</a><span class="why">Checks blood oxygen</span></li>
-    <li><a href="https://enviroklenz.com/ek-mobile-package/" target="_blank" rel="noopener">EnviroKlenz air purifier</a></li>
-    <li><a href="https://www.amazon.com/dp/B016YSY8XQ" target="_blank" rel="noopener">Mold test kit for home</a></li>
-    <li><a href="https://www.amazon.com/dp/B00002N83E" target="_blank" rel="noopener">Radon test kit (First Alert RD1)</a></li>
-    <li><a href="https://www.amazon.com/dp/B0013BKDO8" target="_blank" rel="noopener">Indoor humidity monitor (AcuRite)</a><span class="why">Hygrometer</span></li>
-    <li><a href="https://www.amazon.com/dp/B08DNJ8L55" target="_blank" rel="noopener">Air quality monitor (Temtop LKC-1000S+)</a><span class="pick-badge" title="Replacement chosen by FEA">&#9733; FEA pick</span><span class="why">Formaldehyde, VOCs, PM2.5 and PM10</span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B003TJH3LI" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/51qdnF7F1SL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B003TJH3LI" target="_blank" rel="noopener">Pulse oximeter (Santamedical SM-110)</a><span class="why">Checks blood oxygen</span></span></li>
+    <li class="has-img"><span class="thumb none" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><span class="res-text"><a href="https://enviroklenz.com/ek-mobile-package/" target="_blank" rel="noopener">EnviroKlenz air purifier</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B016YSY8XQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/81RZ6NA1ohL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B016YSY8XQ" target="_blank" rel="noopener">Mold test kit for home</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00002N83E" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/812F3Hhfd-L._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00002N83E" target="_blank" rel="noopener">Radon test kit (First Alert RD1)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B0013BKDO8" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71TfNCZtpML._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B0013BKDO8" target="_blank" rel="noopener">Indoor humidity monitor (AcuRite)</a><span class="why">Hygrometer</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B08DNJ8L55" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61CqVreMlgL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B08DNJ8L55" target="_blank" rel="noopener">Air quality monitor (Temtop LKC-1000S+)</a><span class="pick-badge" title="Replacement chosen by FEA">&#9733; FEA pick</span><span class="why">Formaldehyde, VOCs, PM2.5 and PM10</span></span></li>
   </ul></div>
   <h2>Recommended reading</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/B00RLU286G" target="_blank" rel="noopener">The Oxygen Advantage, Patrick McKeown</a></li>
-    <li><a href="https://www.amazon.com/dp/149631011X" target="_blank" rel="noopener">West&#x27;s Respiratory Physiology, John West</a></li>
-    <li><a href="https://www.amazon.com/dp/0471292400" target="_blank" rel="noopener">Chemical Exposures: Low Levels and High Stakes, Ashford and Miller</a></li>
-    <li><a href="https://www.amazon.com/dp/0984182705" target="_blank" rel="noopener">Wind Turbine Syndrome, Nina Pierpont</a></li>
-    <li><a href="https://www.amazon.com/dp/1905299834" target="_blank" rel="noopener">The Wind Farm Scam, John Etherington</a></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00RLU286G" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71dwLD6mBML._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00RLU286G" target="_blank" rel="noopener">The Oxygen Advantage, Patrick McKeown</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/149631011X" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/149631011X.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/149631011X" target="_blank" rel="noopener">West&#x27;s Respiratory Physiology, John West</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0471292400" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0471292400.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0471292400" target="_blank" rel="noopener">Chemical Exposures: Low Levels and High Stakes, Ashford and Miller</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0984182705" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0984182705.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0984182705" target="_blank" rel="noopener">Wind Turbine Syndrome, Nina Pierpont</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/1905299834" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/1905299834.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/1905299834" target="_blank" rel="noopener">The Wind Farm Scam, John Etherington</a></span></li>
   </ul></div>
   <div class="pager"><a href="../water/">&larr; Water</a><a href="../light/">Light &rarr;</a></div>
   <div class="credit">Adapted from the <b>Balance Protocol</b> environmental modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries are written by Fitness Experts Alliance. Product links are plain links with no affiliate codes, and FEA earns nothing from them.</div>

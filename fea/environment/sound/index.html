@@ -22,6 +22,17 @@
   ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
   ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
   .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
   .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
   .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
   .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
@@ -36,17 +47,20 @@
 <main class="wrap">
   <p class="crumb"><a href="../">&larr; Environmental Protocol</a></p>
   <div class="eyebrow">Environmental Protocol</div>
-  <h1>Sound</h1>
+  <div class="title-row"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19 h7 l9 -8 v26 l-9 -8 h-7 z"/><path d="M30 18 a8 8 0 0 1 0 12"/><path d="M35 13 a15 15 0 0 1 0 22"/></svg></span><h1>Sound</h1></div>
   <div class="summary">
     <p>Sound is vibration, and the whole body feels it, not just the ears. Constant noise from traffic, cities and construction keeps stress hormones up. The World Health Organization advises keeping bedroom noise under about 30 decibels, and long exposure to levels like a busy street (50 decibels and up) is linked to high blood pressure and poor sleep. Low, rumbling noise from machinery and large equipment can be especially draining because it travels far and passes through walls.</p>
     <p>The module&#x27;s approach is to lower the noise and add healing sound. Measure the noise in your bedroom and workspace with a decibel meter, then quiet what you can. Use sound on purpose: calm music, humming and chanting, singing bowls and slow breathing all help shift the brain into a relaxed state. The module also covers music tuned to 432 Hz and other &quot;healing frequencies&quot; as tools you can try.</p>
   </div>
   <h2>Tools</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/B00P1D84N6" target="_blank" rel="noopener">Decibel meter (BAFX)</a><span class="why">Measures noise levels</span></li>
     <li><a href="https://www.tequnique.com/432hz" target="_blank" rel="noopener">432 Hz audio converter</a></li>
     <li><a href="https://www.432player.com" target="_blank" rel="noopener">432 Player</a><span class="why">Plays your music at 432 Hz</span></li>
     <li><a href="https://www.psychologytoday.com/blog/heart-and-soul-healing/201303/dr-herbert-benson-s-relaxation-response" target="_blank" rel="noopener">Dr. Herbert Benson&#x27;s Relaxation Response</a><span class="why">Psychology Today</span></li>
+  </ul></div>
+  <h2>Products</h2>
+  <div class="panel res-panel"><ul class="res">
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00P1D84N6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71EtxhtAPML._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00P1D84N6" target="_blank" rel="noopener">Decibel meter (BAFX)</a><span class="why">Measures noise levels</span></span></li>
   </ul></div>
   <h2>Videos</h2>
   <div class="panel res-panel"><ul class="res">
@@ -54,9 +68,9 @@
   </ul></div>
   <h2>Recommended reading</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/1570629552" target="_blank" rel="noopener">The Healing Power of Sound, Mitchell Gaynor</a></li>
-    <li><a href="https://www.amazon.com/dp/0452298555" target="_blank" rel="noopener">Healing at the Speed of Sound, Don Campbell and Alex Doman</a></li>
-    <li><a href="https://www.amazon.com/dp/1604070951" target="_blank" rel="noopener">Tibetan Sound Healing, Tenzin Wangyal Rinpoche</a></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/1570629552" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/1570629552.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/1570629552" target="_blank" rel="noopener">The Healing Power of Sound, Mitchell Gaynor</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0452298555" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0452298555.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0452298555" target="_blank" rel="noopener">Healing at the Speed of Sound, Don Campbell and Alex Doman</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/1604070951" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/1604070951.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/1604070951" target="_blank" rel="noopener">Tibetan Sound Healing, Tenzin Wangyal Rinpoche</a></span></li>
   </ul></div>
   <div class="pager"><a href="../light/">&larr; Light</a><a href="../emf/">Radio Frequencies and EMF &rarr;</a></div>
   <div class="credit">Adapted from the <b>Balance Protocol</b> environmental modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries are written by Fitness Experts Alliance. Product links are plain links with no affiliate codes, and FEA earns nothing from them.</div>

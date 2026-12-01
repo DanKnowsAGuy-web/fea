@@ -22,6 +22,17 @@
   ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
   ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
   .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
   .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
   .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
   .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
@@ -36,7 +47,7 @@
 <main class="wrap">
   <p class="crumb"><a href="../">&larr; Environmental Protocol</a></p>
   <div class="eyebrow">Environmental Protocol</div>
-  <h1>Light</h1>
+  <div class="title-row"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></svg></span><h1>Light</h1></div>
   <div class="summary">
     <p>Light is more than a way to see. Every cell in the body runs on an internal clock, and light is what sets it. Bright morning light tells the body to wake, burn energy and make serotonin. Darkness at night tells it to rest, repair and make melatonin. Sunlight also lets the skin make vitamin D, and its red and infrared light supports energy production in cells. Modern life flips this: dim days spent indoors and bright screens and LED bulbs late into the night.</p>
     <p>The module&#x27;s daily rhythm: get outside soon after you wake, open the curtains, and get sensible sun during the day without burning. After sunset, dim the lights, use warm or red bulbs and night lights, put a blue-light filter on your screens, and wear amber glasses if you use devices late. Keep the bedroom truly dark. Apps can tell you when the sun is strong enough to make vitamin D where you live.</p>
@@ -54,24 +65,24 @@
   </ul></div>
   <h2>Products</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/B07L33FRHL" target="_blank" rel="noopener">Spectrometer light meter (Sekonic C-800)</a><span class="why">Professional grade</span></li>
-    <li><a href="https://www.amazon.com/dp/B009WSJNCW" target="_blank" rel="noopener">LightDims LED light covers</a><span class="why">Dims bright indicator lights</span></li>
-    <li><a href="https://www.amazon.com/dp/B07BQ1L7DN" target="_blank" rel="noopener">Red plug-in night lights (GREENIC, 4 pack)</a></li>
-    <li><a href="https://www.amazon.com/dp/B0075DNRUA" target="_blank" rel="noopener">Red clip-on reading light (On-Stage LED202R)</a></li>
-    <li><a href="https://www.amazon.com/dp/B01GSFTX08" target="_blank" rel="noopener">Amber blue-light blocking glasses</a><span class="why">For evenings</span></li>
-    <li><a href="https://www.amazon.com/dp/B0H5JPRB7V" target="_blank" rel="noopener">Clear incandescent bulbs (60 W A19, 6 pack)</a><span class="pick-badge" title="Replacement chosen by FEA">&#9733; FEA pick</span><span class="why">General purpose daytime bulbs. The module favors filament bulbs over LED and CFL</span></li>
-    <li><a href="https://www.amazon.com/dp/B00G2JD6M2" target="_blank" rel="noopener">Red night-time bulbs (25 W A19, 12 pack)</a></li>
-    <li><a href="https://www.amazon.com/dp/B00N4JE9U6" target="_blank" rel="noopener">Near-infrared bulb (RubyLux NIR-A 250 W)</a></li>
-    <li><a href="https://www.amazon.com/dp/B01BLWVA36" target="_blank" rel="noopener">TV light filter (driftTV)</a><span class="why">Removes blue light from the TV</span></li>
-    <li><a href="https://www.amazon.com/dp/B004QECAU4" target="_blank" rel="noopener">Handheld red and infrared light (TENDLITE)</a></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B07L33FRHL" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71J9Hrh0ZuL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B07L33FRHL" target="_blank" rel="noopener">Spectrometer light meter (Sekonic C-800)</a><span class="why">Professional grade</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B009WSJNCW" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61wrVUt3Q9L._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B009WSJNCW" target="_blank" rel="noopener">LightDims LED light covers</a><span class="why">Dims bright indicator lights</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B07BQ1L7DN" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61+BgOdopRL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B07BQ1L7DN" target="_blank" rel="noopener">Red plug-in night lights (GREENIC, 4 pack)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B0075DNRUA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/51OMFu0P-jL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B0075DNRUA" target="_blank" rel="noopener">Red clip-on reading light (On-Stage LED202R)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B01GSFTX08" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/51DT5KUxEoS._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B01GSFTX08" target="_blank" rel="noopener">Amber blue-light blocking glasses</a><span class="why">For evenings</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B0H5JPRB7V" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61DNTAxolvL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B0H5JPRB7V" target="_blank" rel="noopener">Clear incandescent bulbs (60 W A19, 6 pack)</a><span class="pick-badge" title="Replacement chosen by FEA">&#9733; FEA pick</span><span class="why">General purpose daytime bulbs. The module favors filament bulbs over LED and CFL</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00G2JD6M2" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71clSilUdkL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00G2JD6M2" target="_blank" rel="noopener">Red night-time bulbs (25 W A19, 12 pack)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00N4JE9U6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71JcMDS8k5L._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00N4JE9U6" target="_blank" rel="noopener">Near-infrared bulb (RubyLux NIR-A 250 W)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B01BLWVA36" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/41p1QMQBlGL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B01BLWVA36" target="_blank" rel="noopener">TV light filter (driftTV)</a><span class="why">Removes blue light from the TV</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B004QECAU4" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/81LrGieydaL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B004QECAU4" target="_blank" rel="noopener">Handheld red and infrared light (TENDLITE)</a></span></li>
   </ul></div>
   <h2>Recommended reading</h2>
   <div class="panel res-panel"><ul class="res">
-    <li><a href="https://www.amazon.com/dp/0452296889" target="_blank" rel="noopener">The Vitamin D Solution, Michael Holick</a></li>
-    <li><a href="https://www.amazon.com/dp/1879181010" target="_blank" rel="noopener">Light: Medicine of the Future, Jacob Liberman</a></li>
-    <li><a href="https://www.amazon.com/dp/0960426825" target="_blank" rel="noopener">Sunlight, Zane Kime</a></li>
-    <li><a href="https://www.amazon.com/dp/1899171975" target="_blank" rel="noopener">The Healing Sun, Richard Hobday</a></li>
-    <li><a href="https://www.amazon.com/dp/0007163657" target="_blank" rel="noopener">Eating the Sun, Oliver Morton</a></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0452296889" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0452296889.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0452296889" target="_blank" rel="noopener">The Vitamin D Solution, Michael Holick</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/1879181010" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/1879181010.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/1879181010" target="_blank" rel="noopener">Light: Medicine of the Future, Jacob Liberman</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0960426825" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0960426825.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0960426825" target="_blank" rel="noopener">Sunlight, Zane Kime</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/1899171975" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/1899171975.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/1899171975" target="_blank" rel="noopener">The Healing Sun, Richard Hobday</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0007163657" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0007163657.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0007163657" target="_blank" rel="noopener">Eating the Sun, Oliver Morton</a></span></li>
   </ul></div>
   <div class="pager"><a href="../air/">&larr; Air</a><a href="../sound/">Sound &rarr;</a></div>
   <div class="credit">Adapted from the <b>Balance Protocol</b> environmental modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries are written by Fitness Experts Alliance. Product links are plain links with no affiliate codes, and FEA earns nothing from them.</div>
