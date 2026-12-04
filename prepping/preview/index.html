@@ -199,6 +199,16 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
   h2 small, h3 small { color: var(--text2); font-weight: 400; font-size: .85rem; }
   @media (max-width: 560px) { .pr { grid-template-columns: auto minmax(0, 1fr); } .pc { grid-column: 2; } }
   @media print { header.top, nav.bottom, .noprint, .toast, .chg { display: none !important; } main { padding: 0 !important; } body { background: #fff; } .plist, .card { break-inside: avoid; } }
+  .tag.DAYS { background: color-mix(in srgb, var(--food) 16%, var(--surface)); color: var(--text); }
+  .fmeter { background: var(--surface); border: 2px solid var(--food); border-radius: var(--r); padding: 18px; margin: 0 0 14px; position: sticky; top: 130px; z-index: 5; }
+  .fmh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .fmh b { font-size: 1.5rem; color: var(--food); } .fmh span { color: var(--text2); }
+  .fbar { position: relative; height: 16px; border-radius: 8px; background: var(--soft); margin: 12px 0 4px; }
+  .fbar i { display: block; height: 100%; border-radius: 8px; background: var(--food); }
+  .fbar s { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--text); border-radius: 2px; }
+  .fticks { position: relative; height: 1.3em; font-size: .8rem; color: var(--text2); }
+  .fticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .fticks span:last-child { transform: translateX(-100%); }
+  .fpan { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 560px) { .fmeter { position: static; } }
   :root[data-theme="dark"] .tag.BEST { color: #111; }
   .acc { display: grid; gap: 10px; margin: 0 0 12px; }
   details.ac { scroll-margin-top: 150px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); }
@@ -1536,7 +1546,7 @@ const D = {
      "blocks": [
       {
        "type": "callout",
-       "text": "Every amount feeds <b>one adult for one month<\/b> if every meal comes from storage, about 2,600 calories a day."
+       "text": "<b>The whole Food list together is 1 month of food<\/b> for your household. Each item shows how many days of food it adds. Check items off as you buy them and the counter fills up."
       },
       {
        "type": "bullets",
@@ -1565,6 +1575,9 @@ const D = {
      "intro": null,
      "blocks": [
       {
+       "type": "daysmeter"
+      },
+      {
        "type": "heading",
        "text": "Grains · 51% of calories"
       },
@@ -1581,7 +1594,8 @@ const D = {
           "n": 10.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 6.2
         },
         {
          "id": "wheat-berries-or-flour",
@@ -1593,7 +1607,8 @@ const D = {
           "n": 8.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 4.5
         },
         {
          "id": "rolled-oats",
@@ -1605,7 +1620,8 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 2.6
         },
         {
          "id": "pasta",
@@ -1617,7 +1633,8 @@ const D = {
           "n": 3.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 1.9
         }
        ]
       },
@@ -1638,7 +1655,8 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 2.3
         },
         {
          "id": "lentils-or-split-peas",
@@ -1650,7 +1668,8 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 0.6
         }
        ]
       },
@@ -1671,7 +1690,8 @@ const D = {
           "n": 1.0,
           "unit": "quart",
           "tail": ""
-         }
+         },
+         "days": 2.9
         },
         {
          "id": "ghee-or-shortening",
@@ -1683,7 +1703,8 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 1.5
         },
         {
          "id": "peanut-butter",
@@ -1695,7 +1716,8 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 1.0
         }
        ]
       },
@@ -1716,7 +1738,8 @@ const D = {
           "n": 8.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "days": 0.9
         },
         {
          "id": "powdered-eggs",
@@ -1728,7 +1751,8 @@ const D = {
           "n": 0.5,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 0.5
         },
         {
          "id": "powdered-milk",
@@ -1740,7 +1764,8 @@ const D = {
           "n": 1.5,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 0.9
         }
        ]
       },
@@ -1761,7 +1786,8 @@ const D = {
           "n": 10.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "days": 0.4
         },
         {
          "id": "canned-fruit",
@@ -1773,7 +1799,8 @@ const D = {
           "n": 5.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "days": 0.5
         }
        ]
       },
@@ -1794,7 +1821,8 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 2.7
         },
         {
          "id": "honey",
@@ -1806,7 +1834,8 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "days": 0.5
         }
        ]
       },
@@ -6599,6 +6628,7 @@ function refChip(id) {
 function block(b) {
   switch (b.type) {
     case "accordion": return `<div class="acc">${b.items.map(a => `<details class="ac" id="a-${a.id}"><summary><span class="at"><b>${a.title}</b>${a.sub ? `<span>${a.sub}</span>` : ""}</span>${ic("chev", 'class="i chev"')}</summary><div class="ab">${a.blocks.map(block).join("")}</div></details>`).join("")}</div>`;
+    case "daysmeter": return foodMeter();
     case "heading": return `<h3>${b.text}</h3>`;
     case "callout": return `<div class="callout">${b.text}</div>`;
     case "bullets": return `<ul class="bl">${b.items.map(t => `<li>${t}</li>`).join("")}</ul>`;
@@ -6608,7 +6638,7 @@ function block(b) {
     case "todos": return `<div class="list">${b.items.map(it => { const k = "p:" + it.id;
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">${checkBtn(k, checks[k])}<div class="tx2">${esc(it.text)}</div></div>`; }).join("")}</div>`;
     case "items": return `<div class="list">${b.items.map(it => { const k = "p:" + it.id;
-      const meta = (it.best ? `<span class="tag BEST">Best value</span>` : "") + (it.badge ? `<span class="tag ${it.badge}">${BADGE[it.badge]}</span>` : "") +
+      const meta = (it.days ? `<span class="tag DAYS">+${it.days >= 1 ? Math.round(it.days) : "<1"} day${it.days >= 1.5 ? "s" : ""}</span>` : "") + (it.best ? `<span class="tag BEST">Best value</span>` : "") + (it.badge ? `<span class="tag ${it.badge}">${BADGE[it.badge]}</span>` : "") +
                    (it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkLabel || "Open")} ${ic("ext", 'style="width:1em;height:1em"')}</a>` : "");
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">${checkBtn(k, checks[k])}
         <div><div class="nm">${esc(it.name)}</div>${it.detail ? `<div class="dt">${esc(it.detail)}</div>` : ""}${it.extra ? `<div class="dt">${esc(it.extra)}</div>` : ""}</div>
@@ -6635,6 +6665,7 @@ function wire(topic) {
     if (on) checks[k] = 1; else delete checks[k]; saveChecks();
     btn.closest(".row").classList.toggle("done", on); btn.setAttribute("aria-pressed", on);
     btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+    const fm = document.getElementById("foodmeter"); if (fm) fm.outerHTML = foodMeter(), wireFood();
     if (topic && k.startsWith("p:")) {
       const secEl = btn.closest("section[data-sec]"), s = secEl && topic.sections.find(x => x.id === secEl.dataset.sec);
       if (s) { const p = prog(topic, s), tp = prog(topic);
@@ -6845,14 +6876,27 @@ function vInfo() {
   </div><p class="note">Dark screen is easier to read at night and saves battery on most phones.</p>`;
 }
 
+function foodDays() { let d = +(store.get("rah-pantry", 0)) || 0; T("food").sections.forEach(s => walk(s.blocks, b => { if (b.type === "items") b.items.forEach(it => { if (it.days && checks["p:" + it.id]) d += it.days; }); })); return Math.round(d); }
+function foodGoal() { return ANS && ANS.home === "country" ? 30 : 14; }
+function fpos(d) { return Math.min(100, d <= 14 ? d / 14 * 25 : d <= 30 ? 25 + (d - 14) / 16 * 25 : 50 + (d - 30) / 60 * 50); }
+function foodMeter() {
+  const d = foodDays(), g = foodGoal(), pan = +(store.get("rah-pantry", 0)) || 0;
+  return `<div class="fmeter" id="foodmeter"><div class="fmh"><b>${d} day${d === 1 ? "" : "s"} of food</b><span>for your household of ${people()}</span></div>
+    <div class="fbar"><i style="width:${fpos(d)}%"></i><s style="left:25%"></s><s style="left:50%"></s></div>
+    <div class="fticks"><span style="left:25%">2 weeks</span><span style="left:50%">1 month</span><span style="left:100%">3 months</span></div>
+    <div class="fpan"><span><b>Food already in your pantry</b><br><span class="dt">About how many days would it last?</span></span>
+      <div class="stepper"><button data-pan="-3" aria-label="Fewer days">−</button><output>${pan}</output><button data-pan="3" aria-label="More days">+</button></div></div>
+    <p class="note" style="margin:8px 0 0">${d >= 90 ? "3 months covered. Well done." : d >= 30 ? "1 month covered. Next goal: 3 months, which is this list 3 times over." : d >= g ? "First goal reached. Keep going to 1 month." : `${g - d} more days to reach your first goal of ${g === 14 ? "2 weeks" : "30 days"}.`}</p></div>`;
+}
+function wireFood() { document.querySelectorAll("[data-pan]").forEach(b => b.onclick = () => { store.set("rah-pantry", Math.max(0, Math.min(180, (+(store.get("rah-pantry", 0)) || 0) + +b.dataset.pan))); const fm = document.getElementById("foodmeter"); if (fm) { fm.outerHTML = foodMeter(); wireFood(); } }); }
 // ---------- my plan: questions and plan engine ----------
-const LV = [{"id": "wstore","name": "Water storage","topic": "water","lv": {"free": {"t": "Fill clean containers you already have, date them","c": "$0","lo": 0,"hi": 0},"good": {"t": "Jugs with spigots (7 gal) for 2 weeks, bathtub bladder","c": "$80 to $120","lo": 80,"hi": 120},"better": {"t": "55-gallon drums with pump and wrench, or stackable bricks","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Food-grade 275-gallon tote with cover, adapter, 12-volt pump","c": "$200 to $400 used, $600+ new","lo": 200,"hi": 400},"major": {"t": "Rain catchment with gutters, first-flush, and 1,000+ gallon cistern","c": "$2,000 to $8,000","lo": 2000,"hi": 8000}}},{"id": "wtreat","name": "Water treatment","topic": "water","lv": {"free": {"t": "Plain bleach you have, boiling","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fresh unscented bleach, dropper, Sawyer Squeeze per person","c": "$50 to $80","lo": 50,"hi": 80},"better": {"t": "Countertop gravity filter with carbon, Micropur tablets","c": "$150 to $350","lo": 150,"hi": 350},"best": {"t": "Gravity filter plus spare elements, travel kit (bags, carbon add-on, GRAYL)","c": "$400 to $600","lo": 400,"hi": 600},"major": {"t": "Whole-house filtration with UV for a well","c": "$1,500 to $4,000 installed","lo": 1500,"hi": 4000}}},{"id": "medical","name": "Medical and medicine","topic": "health","lv": {"free": {"t": "List of medicines and doses, doctor and pharmacy numbers in the app","c": "$0","lo": 0,"hi": 0},"good": {"t": "First aid kit, pain relievers, tourniquet, 2 weeks of medicines","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Trauma kit, 30 days of medicines (ask doctor about 90-day fills), thermometer, blood pressure cuff","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Stop the Bleed or first aid class, 90 days of medicines, fridge medicine cooler","c": "$300 to $600","lo": 300,"hi": 600},"major": {"t": "Backup power sized for medical devices (see Power)","c": "see Power","lo": null,"hi": null}}},{"id": "power","name": "Power and light","topic": "power","lv": {"free": {"t": "Find flashlights and batteries, charge everything before storms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Headlamp per person, lanterns, power bank per phone","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Battery power station (about 1,000 Wh)","c": "$400 to $800","lo": 400,"hi": 800},"best": {"t": "Power station plus solar panels, or dual-fuel generator with fuel stored safely and CO alarms","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"major": {"t": "Standby generator with transfer switch, or solar with home battery","c": "$8,000 to $30,000+","lo": 8000,"hi": 30000}}},{"id": "food","name": "Food","topic": "food","lv": {"free": {"t": "Eat down the pantry in order, list what you have","c": "$0","lo": 0,"hi": 0},"good": {"t": "2 weeks of food you normally eat, rice and beans","c": "$100 to $200","lo": 100,"hi": 200},"better": {"t": "1 month from the Food list","c": "$250 to $400 per person","lo": 250,"hi": 400},"best": {"t": "3 months, packed in buckets with Mylar bags and oxygen absorbers","c": "$700 to $1,200 per person","lo": 700,"hi": 1200},"major": {"t": "6 to 12 months stored, plus a garden (see Growing food)","c": "$2,000+ per person","lo": 2000,"hi": 2000}}},{"id": "sanitation","name": "Sanitation","topic": "health","lv": {"free": {"t": "Trash bags and a bucket you have","c": "$0","lo": 0,"hi": 0},"good": {"t": "Bucket toilet kit with bags and kitty litter, wipes, hand sanitizer","c": "$40 to $70","lo": 40,"hi": 70},"better": {"t": "Extra supplies for 1 month, bleach for cleaning","c": "$80 to $150","lo": 80,"hi": 150},"best": {"t": "Composting toilet","c": "$900 to $1,200","lo": 900,"hi": 1200},"major": {"t": "Septic-safe backup plan or outhouse (check local rules)","c": "varies","lo": null,"hi": null}}},{"id": "heat","name": "Heat and cooling","topic": "power","lv": {"free": {"t": "Pick one room to keep warm, blankets, close off other rooms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Sleeping bags rated cold, hand warmers, battery fans","c": "$100 to $200","lo": 100,"hi": 200},"better": {"t": "Indoor-safe propane heater, fuel, CO alarm","c": "$200 to $350","lo": 200,"hi": 350},"best": {"t": "Wood stove (check insurance) or power station that runs a fan and electric blanket","c": "$1,500 to $5,000","lo": 1500,"hi": 5000},"major": {"t": "Whole-home backup heat on the standby generator","c": "with generator","lo": null,"hi": null}}},{"id": "cooking","name": "Cooking","topic": "power","lv": {"free": {"t": "Foods that need no cooking","c": "$0","lo": 0,"hi": 0},"good": {"t": "Butane camp stove with fuel (outdoors or well vented)","c": "$40 to $80","lo": 40,"hi": 80},"better": {"t": "Propane camp stove, larger tank, lighters, manual can opener","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Outdoor rocket stove or grill with backup fuel, pressure cooker to save fuel","c": "$200 to $400","lo": 200,"hi": 400},"major": {"t": "Outdoor kitchen with wood or propane","c": "$1,000+","lo": 1000,"hi": 1000}}},{"id": "comms","name": "Communication and news","topic": "comms","lv": {"free": {"t": "Family contact list in the app, out-of-town contact","c": "$0","lo": 0,"hi": 0},"good": {"t": "Hand-crank weather radio","c": "$30 to $60","lo": 30,"hi": 60},"better": {"t": "Two-way radios (GMRS or FRS) for family","c": "$80 to $200","lo": 80,"hi": 200},"best": {"t": "GMRS license and base station, neighborhood channel","c": "$250 to $500","lo": 250,"hi": 500},"major": {"t": "Ham radio license and station","c": "$500 to $2,000","lo": 500,"hi": 2000}}},{"id": "docs","name": "Documents and cash","topic": "comms","lv": {"free": {"t": "Photos of IDs and insurance on your phone, list of accounts","c": "$0","lo": 0,"hi": 0},"good": {"t": "Cash in small bills (2 weeks of basics), fireproof pouch","c": "$25 plus cash","lo": 25,"hi": 25},"better": {"t": "Encrypted USB drive with documents, copies in go-bags","c": "$40 to $80","lo": 40,"hi": 80},"best": {"t": "Fireproof safe, home inventory video","c": "$150 to $400","lo": 150,"hi": 400},"major": {"t": "Safe bolted down in a safe room","c": "with Home security","lo": null,"hi": null}}},{"id": "gobag","name": "Go-bag and leaving","topic": "leave","lv": {"free": {"t": "Plan where you'd go and two ways to get there","c": "$0","lo": 0,"hi": 0},"good": {"t": "Backpack per person with water, food, light, first aid","c": "$60 to $120 each","lo": 60,"hi": 120},"better": {"t": "Car kit, paper maps, full tank habit","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Complete bags with water filter, shelter, medicines, cash","c": "$250 to $400 each","lo": 250,"hi": 400},"major": {"t": "Second location stocked (family or land)","c": "varies","lo": null,"hi": null}}},{"id": "security","name": "Home security","topic": "security","lv": {"free": {"t": "Know your neighbors, lock routine, porch light habit","c": "$0","lo": 0,"hi": 0},"good": {"t": "Door reinforcement kit, motion lights","c": "$60 to $150","lo": 60,"hi": 150},"better": {"t": "Security film on ground-floor glass, cameras with battery backup","c": "$200 to $500","lo": 200,"hi": 500},"best": {"t": "Solid core doors, upgraded locks, safe room setup","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Storm shelter or hardened safe room","c": "$5,000 to $20,000","lo": 5000,"hi": 20000}}},{"id": "well","name": "Water access for wells","topic": "water","lv": {"free": {"t": "Know your pump size and starting watts (ask a well company)","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fill tub and jugs before storms (uses Water storage)","c": "$0","lo": 0,"hi": 0},"better": {"t": "Generator sized to start the pump, with safe hookup","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"best": {"t": "Hand pump installed beside the electric pump","c": "$1,500 to $3,500 installed","lo": 1500,"hi": 3500},"major": {"t": "Solar well pump system with battery","c": "$5,000 to $15,000","lo": 5000,"hi": 15000}}},{"id": "grow","name": "Growing food","topic": "garden","lv": {"free": {"t": "Save seeds, start a few pots","c": "$0","lo": 0,"hi": 0},"good": {"t": "Seeds, soil, two raised beds","c": "$100 to $250","lo": 100,"hi": 250},"better": {"t": "Canning gear, more beds, fruit trees","c": "$300 to $700","lo": 300,"hi": 700},"best": {"t": "Small flock of hens with coop","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Greenhouse, root cellar, larger livestock","c": "$5,000+","lo": 5000,"hi": 5000}}}];
+const LV = [{"id": "wstore","name": "Water storage","topic": "water","lv": {"free": {"t": "Fill clean containers you already have, date them","c": "$0","lo": 0,"hi": 0},"good": {"t": "Jugs with spigots (7 gal) for 2 weeks, bathtub bladder","c": "$80 to $120","lo": 80,"hi": 120},"better": {"t": "55-gallon drums with pump and wrench, or stackable bricks","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Food-grade 275-gallon tote with cover, adapter, 12-volt pump","c": "$200 to $400 used, $600+ new","lo": 200,"hi": 400},"major": {"t": "Rain catchment with gutters, first-flush, and 1,000+ gallon cistern","c": "$2,000 to $8,000","lo": 2000,"hi": 8000}}},{"id": "wtreat","name": "Water treatment","topic": "water","lv": {"free": {"t": "Plain bleach you have, boiling","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fresh unscented bleach, dropper, Sawyer Squeeze per person","c": "$50 to $80","lo": 50,"hi": 80},"better": {"t": "Countertop gravity filter with carbon, Micropur tablets","c": "$150 to $350","lo": 150,"hi": 350},"best": {"t": "Gravity filter plus spare elements, travel kit (bags, carbon add-on, GRAYL)","c": "$400 to $600","lo": 400,"hi": 600},"major": {"t": "Whole-house filtration with UV for a well","c": "$1,500 to $4,000 installed","lo": 1500,"hi": 4000}}},{"id": "medical","name": "Medical and medicine","topic": "health","lv": {"free": {"t": "List of medicines and doses, doctor and pharmacy numbers in the app","c": "$0","lo": 0,"hi": 0},"good": {"t": "First aid kit, pain relievers, tourniquet, 2 weeks of medicines","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Trauma kit, 30 days of medicines (ask doctor about 90-day fills), thermometer, blood pressure cuff","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Stop the Bleed or first aid class, 90 days of medicines, fridge medicine cooler","c": "$300 to $600","lo": 300,"hi": 600},"major": {"t": "Backup power sized for medical devices (see Power)","c": "see Power","lo": null,"hi": null}}},{"id": "power","name": "Power and light","topic": "power","lv": {"free": {"t": "Find flashlights and batteries, charge everything before storms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Headlamp per person, lanterns, power bank per phone","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Battery power station (about 1,000 Wh)","c": "$400 to $800","lo": 400,"hi": 800},"best": {"t": "Power station plus solar panels, or dual-fuel generator with fuel stored safely and CO alarms","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"major": {"t": "Standby generator with transfer switch, or solar with home battery","c": "$8,000 to $30,000+","lo": 8000,"hi": 30000}}},{"id": "food","name": "Food","topic": "food","lv": {"free": {"t": "Count your pantry. In the Food topic, enter about how many days the food you already have would last.","c": "$0","lo": 0,"hi": 0},"good": {"t": "Start of the Food list: rice, dried beans, cooking oil, and sugar. About 2 weeks of food for your household.","c": "$20 to $40 per person","lo": 20,"hi": 40},"better": {"t": "The rest of the Food list. Together that makes 1 month of food for your household.","c": "$250 to $400 per person","lo": 250,"hi": 400},"best": {"t": "Buy the Food list 3 times over (3 months), packed in buckets with Mylar bags and oxygen absorbers.","c": "$700 to $1,200 per person","lo": 700,"hi": 1200},"major": {"t": "6 to 12 months stored, plus a garden (see Growing food)","c": "$2,000+ per person","lo": 2000,"hi": 2000}}},{"id": "sanitation","name": "Sanitation","topic": "health","lv": {"free": {"t": "Trash bags and a bucket you have","c": "$0","lo": 0,"hi": 0},"good": {"t": "Bucket toilet kit with bags and kitty litter, wipes, hand sanitizer","c": "$40 to $70","lo": 40,"hi": 70},"better": {"t": "Extra supplies for 1 month, bleach for cleaning","c": "$80 to $150","lo": 80,"hi": 150},"best": {"t": "Composting toilet","c": "$900 to $1,200","lo": 900,"hi": 1200},"major": {"t": "Septic-safe backup plan or outhouse (check local rules)","c": "varies","lo": null,"hi": null}}},{"id": "heat","name": "Heat and cooling","topic": "power","lv": {"free": {"t": "Pick one room to keep warm, blankets, close off other rooms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Sleeping bags rated cold, hand warmers, battery fans","c": "$100 to $200","lo": 100,"hi": 200},"better": {"t": "Indoor-safe propane heater, fuel, CO alarm","c": "$200 to $350","lo": 200,"hi": 350},"best": {"t": "Wood stove (check insurance) or power station that runs a fan and electric blanket","c": "$1,500 to $5,000","lo": 1500,"hi": 5000},"major": {"t": "Whole-home backup heat on the standby generator","c": "with generator","lo": null,"hi": null}}},{"id": "cooking","name": "Cooking","topic": "power","lv": {"free": {"t": "Foods that need no cooking","c": "$0","lo": 0,"hi": 0},"good": {"t": "Butane camp stove with fuel (outdoors or well vented)","c": "$40 to $80","lo": 40,"hi": 80},"better": {"t": "Propane camp stove, larger tank, lighters, manual can opener","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Outdoor rocket stove or grill with backup fuel, pressure cooker to save fuel","c": "$200 to $400","lo": 200,"hi": 400},"major": {"t": "Outdoor kitchen with wood or propane","c": "$1,000+","lo": 1000,"hi": 1000}}},{"id": "comms","name": "Communication and news","topic": "comms","lv": {"free": {"t": "Family contact list in the app, out-of-town contact","c": "$0","lo": 0,"hi": 0},"good": {"t": "Hand-crank weather radio","c": "$30 to $60","lo": 30,"hi": 60},"better": {"t": "Two-way radios (GMRS or FRS) for family","c": "$80 to $200","lo": 80,"hi": 200},"best": {"t": "GMRS license and base station, neighborhood channel","c": "$250 to $500","lo": 250,"hi": 500},"major": {"t": "Ham radio license and station","c": "$500 to $2,000","lo": 500,"hi": 2000}}},{"id": "docs","name": "Documents and cash","topic": "comms","lv": {"free": {"t": "Photos of IDs and insurance on your phone, list of accounts","c": "$0","lo": 0,"hi": 0},"good": {"t": "Cash in small bills (2 weeks of basics), fireproof pouch","c": "$25 plus cash","lo": 25,"hi": 25},"better": {"t": "Encrypted USB drive with documents, copies in go-bags","c": "$40 to $80","lo": 40,"hi": 80},"best": {"t": "Fireproof safe, home inventory video","c": "$150 to $400","lo": 150,"hi": 400},"major": {"t": "Safe bolted down in a safe room","c": "with Home security","lo": null,"hi": null}}},{"id": "gobag","name": "Go-bag and leaving","topic": "leave","lv": {"free": {"t": "Plan where you'd go and two ways to get there","c": "$0","lo": 0,"hi": 0},"good": {"t": "Backpack per person with water, food, light, first aid","c": "$60 to $120 each","lo": 60,"hi": 120},"better": {"t": "Car kit, paper maps, full tank habit","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Complete bags with water filter, shelter, medicines, cash","c": "$250 to $400 each","lo": 250,"hi": 400},"major": {"t": "Second location stocked (family or land)","c": "varies","lo": null,"hi": null}}},{"id": "security","name": "Home security","topic": "security","lv": {"free": {"t": "Know your neighbors, lock routine, porch light habit","c": "$0","lo": 0,"hi": 0},"good": {"t": "Door reinforcement kit, motion lights","c": "$60 to $150","lo": 60,"hi": 150},"better": {"t": "Security film on ground-floor glass, cameras with battery backup","c": "$200 to $500","lo": 200,"hi": 500},"best": {"t": "Solid core doors, upgraded locks, safe room setup","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Storm shelter or hardened safe room","c": "$5,000 to $20,000","lo": 5000,"hi": 20000}}},{"id": "well","name": "Water access for wells","topic": "water","lv": {"free": {"t": "Know your pump size and starting watts (ask a well company)","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fill tub and jugs before storms (uses Water storage)","c": "$0","lo": 0,"hi": 0},"better": {"t": "Generator sized to start the pump, with safe hookup","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"best": {"t": "Hand pump installed beside the electric pump","c": "$1,500 to $3,500 installed","lo": 1500,"hi": 3500},"major": {"t": "Solar well pump system with battery","c": "$5,000 to $15,000","lo": 5000,"hi": 15000}}},{"id": "grow","name": "Growing food","topic": "garden","lv": {"free": {"t": "Save seeds, start a few pots","c": "$0","lo": 0,"hi": 0},"good": {"t": "Seeds, soil, two raised beds","c": "$100 to $250","lo": 100,"hi": 250},"better": {"t": "Canning gear, more beds, fruit trees","c": "$300 to $700","lo": 300,"hi": 700},"best": {"t": "Small flock of hens with coop","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Greenhouse, root cellar, larger livestock","c": "$5,000+","lo": 5000,"hi": 5000}}}];
 LV.forEach(n => Object.values(n.lv).forEach(l => { if (/per person|each/.test(l.c) && l.lo != null) { l.lo *= 2; l.hi *= 2; } }));
 const NEED = id => LV.find(n => n.id === id);
 let ANS = store.get("rah-answers", null);
 const saveAns = () => store.set("rah-answers", ANS);
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
-const range = l => l.lo == null ? "" : l.lo === 0 ? "Free" : l.lo === l.hi ? money(l.lo) : money(l.lo) + " to " + money(l.hi);
+const range = l => l.lo == null ? "" : l.lo === 0 ? "No cost" : l.lo === l.hi ? money(l.lo) : money(l.lo) + " to " + money(l.hi);
 const mid = l => l.lo == null ? 0 : (l.lo + l.hi) / 2;
 
 const Q = [
@@ -6985,7 +7029,7 @@ function buildPlan(a) {
 
 const LVL_NAME = { good: "Good", better: "Better", best: "Best" };
 function planRow(x) {
-  return `<a class="pr" data-c="${T(x.topic) ? T(x.topic).color : "plan"}" href="#t-${x.topic}"><span class="pl ${x.lvl || "free"}">${x.lvl ? LVL_NAME[x.lvl] : "Free"}</span>
+  return `<a class="pr" data-c="${T(x.topic) ? T(x.topic).color : "plan"}" href="#t-${x.topic}"><span class="pl ${x.lvl || "free"}">${x.lvl ? LVL_NAME[x.lvl] : "No cost"}</span>
     <span class="pt"><b>${esc(x.name)}</b><span>${esc(x.t)}</span></span>${x.lo != null ? `<span class="pc">${range(x)}</span>` : ""}</a>`;
 }
 function vMyPlan() {
@@ -6997,7 +7041,7 @@ function vMyPlan() {
   let h = `<h1>Your plan</h1><p class="lead">Your first goal: <b>${P.goal}</b> on your own. Then 3 months.</p>
     <div class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}<a href="#quiz" class="chg">Change answers</a></div>
     <div class="toolbar noprint"><button class="tool" id="printplan">${ic("list")}Print or save my plan</button></div>
-    <h2>This week, free</h2><div class="plist">${P.free.slice(0, 6).map(planRow).join("")}</div>`;
+    <h2>This week, at no cost</h2><p class="note" style="margin-top:-6px">Things to do with what you already have. Nothing to buy.</p><div class="plist">${P.free.slice(0, 6).map(planRow).join("")}</div>`;
   if (P.nowList.length) h += `<h2>Buy now <small>about ${money(P.nowSpent)}</small></h2><p class="note" style="margin-top:-6px">Every need is covered at Good before anything is upgraded.</p><div class="plist">${P.nowList.map(planRow).join("")}</div>`;
   if (P.months.length) {
     const shown = P.months.slice(0, 12);
@@ -7040,7 +7084,7 @@ function route() {
     const t = T(h.slice(2)); chrome("prepare", t.title, "prepare"); $app.innerHTML = vTopic(t); wire(t);
     if (t.id === "water" && ANS && ANS.done) { const d = document.getElementById(ANS.water === "well" ? "a-private-well" : "a-city-water-at-home"); if (d) d.open = true; }
     $app.querySelectorAll(".jump button").forEach(b => b.onclick = () => document.getElementById("h-" + b.dataset.j).scrollIntoView({ behavior: "smooth", block: "start" }));
-    focusAfter(); return;
+    wireFood(); focusAfter(); return;
   }
   if (h === "quiz") { chrome("prepare", "Your plan", "prepare"); qa = ANS ? { ...ANS } : {}; delete qa.done; qi = 0; renderQuiz(); return; }
   if (h === "myplan") { chrome("prepare", "Your plan", "prepare"); $app.innerHTML = vMyPlan(); const pp = document.getElementById("printplan"); if (pp) pp.onclick = () => { try { window.print(); } catch (e) {} }; return; }
