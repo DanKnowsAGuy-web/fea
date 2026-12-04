@@ -25,8 +25,6 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
 #rah-gate .err{color:#b0244f;font-weight:700;margin:10px 0 0;min-height:1.4em}
 </style>
 
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -68,7 +66,9 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
   .back:active { background: var(--soft); }
   .bar .title { font-weight: 700; font-size: 1.05rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brand { flex: 1; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
-  .rpw { height: 30px; width: auto; display: block; }
+  .rpw { height: 26px; width: auto; display: block; }
+  .dkl { height: 40px; width: auto; display: block; }
+  .brand { gap: 14px !important; justify-content: space-between; }
   .brand .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--now); color: #fff; display: grid; place-items: center; }
   :root[data-theme="dark"] .brand .mark { color: #111; }
   .aa { min-height: 52px; min-width: 52px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; }
@@ -172,6 +172,66 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
   .tag.TYPE { border: 2px solid var(--line); color: var(--text); }
   .tag.ANY { color: var(--text2); background: var(--soft); }
   .tag.BEST { background: var(--health); color: #fff; }
+  .hero { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 22px; background: var(--now); color: #fff; }
+  :root[data-theme="dark"] .hero { color: #16120f; }
+  .hero .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: rgba(255,255,255,.18); }
+  .hero .ic svg { width: 30px; height: 30px; } .hero b { font-size: 1.6rem; line-height: 1.15; } .hero .go { font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+  .hero .meter { background: rgba(255,255,255,.3); } .hero .meter i { background: #fff; }
+  .row2 { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); }
+  .row2 > span { flex: 1; } .row2 b { display: block; } .row2 span span { color: var(--text2); font-size: .92rem; }
+  .hh2 { margin: 26px 0 10px; font-size: 1.2rem; }
+  .urgent { display: grid; gap: 10px; }
+  .u { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 16px; background: var(--surface); border: 2px solid var(--line); }
+  .u b { flex: 1; } .u.now { border-color: var(--now); color: var(--now); } .u.now b { color: var(--text); }
+  .keep { margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--soft); display: grid; gap: 4px; } .keep > span { color: var(--text2); }
+  .planbtn { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 20px 22px; border-radius: 22px; background: var(--surface); border: 3px solid var(--text); }
+  .planbtn > svg:first-child { width: 34px; height: 34px; } .planbtn b { display: block; font-size: 1.2rem; } .planbtn span span { color: var(--text2); font-size: .95rem; }
+  .planbtn > span { flex: 1; }
+  .startq { display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 26px; border-radius: 16px; background: var(--now); color: #fff; font-weight: 700; font-size: 1.1rem; }
+  .quiz { max-width: 680px; margin: 0 auto; }
+  .qstep { color: var(--text2); font-weight: 700; margin: 0 0 8px; } .quiz h1 { margin-top: 14px; }
+  .qbar { height: 10px; border-radius: 5px; background: var(--soft); overflow: hidden; } .qbar i { display: block; height: 100%; background: var(--now); }
+  .qopts { display: grid; gap: 12px; margin: 18px 0; }
+  .qo { display: flex; align-items: center; gap: 14px; text-align: left; min-height: 72px; padding: 14px 20px; border-radius: 18px; border: 2.5px solid var(--line); background: var(--surface); font-size: 1.1rem; font-weight: 700; }
+  .qo.on { border-color: var(--now); background: color-mix(in srgb, var(--now) 9%, var(--surface)); }
+  .qbox { width: 32px; height: 32px; border-radius: 9px; border: 2.5px solid var(--line); display: grid; place-items: center; flex: none; color: transparent; }
+  .qo.on .qbox { background: var(--now); border-color: var(--now); color: #fff; }
+  .qnav { display: flex; justify-content: space-between; gap: 12px; }
+  .qb { display: inline-flex; align-items: center; gap: 6px; min-height: 58px; padding: 0 22px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; }
+  .qb.main { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; align-items: center; }
+  .facts span { background: var(--soft); border-radius: 10px; padding: 6px 12px; font-size: .92rem; font-weight: 700; }
+  .facts .chg { text-decoration: underline; font-weight: 700; padding: 6px 4px; }
+  .plist { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); margin-bottom: 12px; }
+  .pr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 16px; border-top: 1px solid var(--line); }
+  .pr:first-child { border-top: 0; }
+  .pl { font-size: .78rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; margin-top: 2px; min-width: 58px; text-align: center; background: var(--soft); }
+  .pl.good { background: color-mix(in srgb, var(--health) 16%, var(--surface)); } .pl.better { background: color-mix(in srgb, var(--water) 16%, var(--surface)); }
+  .pl.best { background: color-mix(in srgb, var(--power) 18%, var(--surface)); } .pl.major { background: var(--text); color: var(--surface); }
+  .pt b { display: block; } .pt span { color: var(--text2); font-size: .95rem; }
+  .pc { font-weight: 700; white-space: nowrap; font-size: .95rem; }
+  .month h3 { margin: 14px 0 8px; }
+  h2 small, h3 small { color: var(--text2); font-weight: 400; font-size: .85rem; }
+  @media (max-width: 560px) { .pr { grid-template-columns: auto minmax(0, 1fr); } .pc { grid-column: 2; } }
+  @media print { header.top, nav.bottom, .noprint, .toast, .chg { display: none !important; } main { padding: 0 !important; } body { background: #fff; } .plist, .card { break-inside: avoid; } }
+  .tag.DAYS { background: color-mix(in srgb, var(--food) 16%, var(--surface)); color: var(--text); white-space: nowrap; }
+  .fsetup { display: grid; gap: 10px; margin: 0 0 12px; }
+  .fset { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 12px 16px; }
+  .fset b { font-size: 1.05rem; line-height: 1.3; }
+  .fsticky { position: sticky; top: 68px; z-index: 20; background: var(--surface); border: 3px solid var(--food); border-radius: var(--r); padding: 12px 16px 6px; margin: 0 0 6px; box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .fsl { font-size: .78rem; font-weight: 700; color: var(--text2); letter-spacing: .02em; }
+  .fsn { font-size: 1.1rem; font-weight: 700; } .fsn b { font-size: 1.7rem; color: var(--food); } .fsn span { color: var(--text2); font-weight: 400; }
+  .fbar { position: relative; height: 12px; border-radius: 6px; background: var(--soft); margin: 8px 0 2px; }
+  .fbar i { display: block; height: 100%; border-radius: 6px; background: var(--food); }
+  .fbar s { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--text); border-radius: 2px; }
+  .fticks { position: relative; height: 1.3em; font-size: .78rem; color: var(--text2); }
+  .fticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .fticks span:last-child { transform: translateX(-100%); }
+  .frow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .list .frow:first-child { border-top: 0; }
+  .frow .fnm b { display: block; } .frow .fnm span { color: var(--text2); font-size: .92rem; }
+  .frow .tag { justify-self: start; } .frow .stepper { grid-column: 2; grid-row: 1 / span 2; }
+  .frow.done { background: color-mix(in srgb, var(--food) 7%, var(--surface)); }
+  .stepper.sm button { min-width: 48px; min-height: 48px; }
   :root[data-theme="dark"] .tag.BEST { color: #111; }
   .acc { display: grid; gap: 10px; margin: 0 0 12px; }
   details.ac { scroll-margin-top: 150px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); }
@@ -308,8 +368,6 @@ var v=document.getElementById("rah-pw").value.trim().toLowerCase();
 if(v==="ready"){try{localStorage.setItem("rah-ok","1")}catch(x){}document.documentElement.classList.remove("rah-locked");window.scrollTo(0,0);}
 else{document.getElementById("rah-err").textContent="That's not it. Check the password and try again.";}});
 </script>
-
-
 
 <header class="top"><div class="bar" id="bar"></div></header>
 <main id="app"></main>
@@ -589,28 +647,7 @@ const D = {
      "blocks": [
       {
        "type": "callout",
-       "text": "<b>No single filter or method does everything.<\/b> The right plan depends on where your water comes from and what is going on. Pick your situation below. Each one gives you a short plan."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Ask yourself",
-        "Why it matters"
-       ],
-       "rows": [
-        [
-         "Where does my water come from?",
-         "City water, a well, rain, or a creek each have different risks."
-        ],
-        [
-         "Does it need power?",
-         "A well pump stops when the power goes out. City water usually keeps running for a while."
-        ],
-        [
-         "What could be in it?",
-         "Germs are easy to kill. Fuel, chemicals, and lead need a different fix."
-        ]
-       ]
+       "text": "<b>No single filter does everything.<\/b> Pick your situation below for a short plan."
       }
      ]
     },
@@ -633,9 +670,9 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "City tap water is tested and treated. It is safe to drink as it comes.",
-            "Want better taste or less chlorine? A carbon pitcher or a countertop gravity filter helps.",
-            "Home built before 1986? Pipes may contain lead. Use a filter certified for lead (look for <b>NSF/ANSI 53<\/b> on the box)."
+            "City tap water is safe to drink as it comes.",
+            "For better taste: a carbon pitcher or gravity filter.",
+            "Home built before 1986? Use a filter certified for lead (<b>NSF/ANSI 53<\/b>)."
            ]
           },
           {
@@ -645,9 +682,9 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "Boil for 1 minute, or use plain bleach (see Making it safe below), or use stored water.",
-            "A Sawyer-type filter alone is <b>not enough<\/b> during a boil notice. It does not stop viruses. Filter, then add bleach or tablets.",
-            "Use treated water for brushing teeth, washing food, and making ice."
+            "Boil 1 minute, add bleach, or use stored water.",
+            "A Sawyer filter alone is <b>not enough<\/b>. Filter, then add bleach or tablets.",
+            "Use treated water for teeth, food, and ice."
            ]
           }
          ],
@@ -660,10 +697,10 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "<b>No power means no water.<\/b> The well pump runs on electricity. Before a storm, fill the tub and every container.",
-            "Test the water once a year for bacteria and nitrates, and any time it changes color, taste, or smell.",
-            "After a flood covers the well: do not drink it. Have the well disinfected (shock chlorinated) and tested again before use.",
-            "Backup options: a generator to run the pump for short fills, a hand pump fitted to the well, and stored water. See Pumps and power below."
+            "<b>No power means no water.<\/b> Before a storm, fill the tub and every container.",
+            "Test yearly for bacteria and nitrates, and whenever taste or smell changes.",
+            "Flooded well: don't drink it until it's disinfected and retested.",
+            "Backups: a generator, a hand pump, or stored water. See Pumps and power."
            ]
           }
          ],
@@ -676,10 +713,10 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "Fill the bathtub bladder and every clean container right away, while water still flows.",
-            "Your water heater holds 30 to 80 gallons of clean water. See Storing it below for how to drain it.",
-            "Set up the bucket toilet. Save stored water for drinking, cooking, and washing.",
-            "Well owners: if you have a generator, run the pump just long enough to refill, then shut it off to save fuel."
+            "Fill the tub bladder and every container now, while water flows.",
+            "Your water heater holds 30 to 80 gallons of clean water.",
+            "Use the bucket toilet. Save stored water for drinking and cooking.",
+            "Well with a generator: run the pump only long enough to refill."
            ]
           }
          ],
@@ -692,9 +729,9 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "Start small: jugs with spigots and a bathtub bladder.",
-            "For the most water for the money, use a food-grade 275-gallon tote (IBC tote) or 55-gallon drums.",
-            "Keep it dark, sealed, and treated. Check it every 6 to 12 months. See Storing it below."
+            "Start with jugs and a bathtub bladder.",
+            "Most water for the money: a food-grade 275-gallon tote or 55-gallon drums.",
+            "Keep it dark, sealed, and treated. Check every 6 to 12 months."
            ]
           }
          ],
@@ -707,10 +744,8 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "Strain out dirt with a cloth or coffee filter.",
-            "Filter it (Sawyer or gravity filter) to remove bacteria and parasites.",
-            "Then treat it with bleach or tablets to kill viruses.",
-            "Rain off a roof also carries bird droppings and roof grit. A first-flush diverter sends the dirtiest water away."
+            "Strain, filter, then add bleach or tablets.",
+            "Rain barrels: a first-flush diverter keeps out the dirtiest roof water."
            ]
           }
          ],
@@ -721,14 +756,11 @@ const D = {
          "sub": "Assume it is not safe",
          "blocks": [
           {
-           "type": "callout",
-           "text": "Flood water often has fuel, sewage, and chemicals. <b>Filters and bleach do not remove fuel or chemicals.<\/b> Use stored water first."
-          },
-          {
            "type": "bullets",
            "items": [
-            "If it smells like fuel or chemicals, do not drink it, even after treating.",
-            "If there is truly no other choice: let it settle, strain it, filter it, treat it, then run it through a carbon filter. Use it only until you find a better source."
+            "Flood water can carry fuel and chemicals. <b>Filters and bleach don't remove them.<\/b> Use stored water.",
+            "Smells like fuel or chemicals? Don't drink it, even treated.",
+            "No other choice: settle, strain, filter, treat, then carbon filter."
            ]
           }
          ],
@@ -741,10 +773,10 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "<b>Carry:<\/b> a collapsible water bag, a Sawyer Squeeze, purification tablets, and a small carbon filter if you can.",
-            "<b>Order matters:<\/b> filter first, then add the tablets and wait the full time on the label, then drink through the carbon filter last. Carbon removes the tablet chemical, so it goes at the end.",
-            "<b>Cold nights:<\/b> a frozen Sawyer can crack inside with no sign. Keep it in a pocket or sleeping bag. If it froze, replace it.",
-            "<b>Simplest option:<\/b> a press-style purifier bottle (GRAYL GeoPress) filters, kills viruses, and has carbon built in."
+            "<b>Carry:<\/b> a water bag, a Sawyer Squeeze, tablets, and a small carbon filter.",
+            "<b>Order:<\/b> filter, then tablets (wait the full time), then carbon last.",
+            "<b>Cold:<\/b> a frozen Sawyer can crack unseen. Keep it warm. If it froze, replace it.",
+            "<b>Simplest:<\/b> a GRAYL GeoPress bottle does all three."
            ]
           }
          ],
@@ -877,7 +909,7 @@ const D = {
         {
          "id": "ibc-tote",
          "name": "275-gallon tote (IBC tote)",
-         "detail": "Food-grade only. Used and washed totes sell locally for about $50 to $100. New costs about $300 to $500. Ask the seller what it held.",
+         "detail": "Food-grade only. Used: $50 to $100 locally. New: $300 to $500.",
          "qty": "1 or more per home",
          "badge": "TYPE",
          "linkLabel": "Find locally",
@@ -887,7 +919,7 @@ const D = {
         {
          "id": "ibc-cover",
          "name": "Cover for the tote",
-         "detail": "A light-blocking cover stops algae. Or wrap it in black plastic, or build a plywood box around it.",
+         "detail": "Blocks light so algae can't grow.",
          "qty": "1 per tote",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -896,7 +928,7 @@ const D = {
         {
          "id": "ibc-adapter",
          "name": "Hose adapter for the tote valve",
-         "detail": "Lets you fill buckets or attach a hose. Most totes use a 2-inch (S60x6) thread. Check yours.",
+         "detail": "Most totes use a 2-inch (S60x6) thread.",
          "qty": "1 per tote",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -973,7 +1005,7 @@ const D = {
         {
          "id": "chlorine-test-strips",
          "name": "Chlorine test strips",
-         "detail": "Pool and spa strips. Shows when stored water needs more bleach.",
+         "detail": "Shows when stored water needs more bleach.",
          "qty": "1 bottle per home",
          "badge": "ANY",
          "linkLabel": "Shop",
@@ -982,7 +1014,7 @@ const D = {
         {
          "id": "carbon-inline-filter",
          "name": "Small carbon filter",
-         "detail": "Screws onto the clean side of a Sawyer. Removes chemical taste and some chemicals.",
+         "detail": "Screws onto a Sawyer. Removes chemical taste.",
          "qty": "1 per kit",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -991,7 +1023,7 @@ const D = {
         {
          "id": "collapsible-water-bag",
          "name": "Collapsible water bag",
-         "detail": "Rolls up small, holds 1 to 5 gallons. Keep one for dirty water and one for clean.",
+         "detail": "One for dirty water, one for clean.",
          "qty": "2 per person",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -1000,7 +1032,7 @@ const D = {
         {
          "id": "purifier-bottle",
          "name": "Purifier bottle (optional)",
-         "detail": "GRAYL GeoPress. Kills viruses too and has carbon built in. Easiest for travel.",
+         "detail": "GRAYL GeoPress. Filters, kills viruses, has carbon.",
          "qty": "1 per person",
          "badge": "EXACT",
          "linkLabel": "Shop",
@@ -1085,14 +1117,13 @@ const D = {
        "items": [
         {
          "title": "Why filter, then treat?",
-         "sub": "Two steps cover what one misses",
+         "sub": "Each step covers what the other misses",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Filters catch germs and parasites, and clear the water so treatment works better.",
-            "Bleach and tablets kill viruses that slip through most filters.",
-            "Parasites like Crypto survive bleach. A filter or tablets handle them."
+            "Filters remove germs and parasites, and clear the water.",
+            "Bleach or tablets kill the viruses filters miss."
            ]
           }
          ],
@@ -1105,27 +1136,26 @@ const D = {
           {
            "type": "bullets",
            "items": [
-            "Bleach is cheap and kills germs and viruses. It weakens after about a year on the shelf.",
-            "Micropur tablets (chlorine dioxide) also kill Crypto, taste better, and keep for years. They cost more."
+            "Bleach: cheap, weakens after about a year.",
+            "Micropur tablets: also kill Crypto, taste better, keep for years."
            ]
           }
          ],
          "id": "bleach-or-tablets"
         },
         {
-         "title": "What carbon does and doesn't do",
-         "sub": "Taste, odor, and some chemicals",
+         "title": "What carbon does",
+         "sub": "Taste, odor, some chemicals",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Carbon removes chlorine taste, odors, and some fuels and pesticides.",
-            "It does not kill germs, and it does not remove salt or most metals.",
-            "It wears out with no warning. Replace it on the maker's schedule."
+            "Removes chlorine taste, odors, and some fuels and pesticides.",
+            "Doesn't kill germs. Replace on the maker's schedule."
            ]
           }
          ],
-         "id": "what-carbon-does-and-doesn-t-do"
+         "id": "what-carbon-does"
         }
        ]
       },
@@ -1190,45 +1220,33 @@ const D = {
        "head": [
         "Container",
         "Holds",
-        "Rough cost per gallon",
-        "Good for"
+        "Cost per gallon"
        ],
        "rows": [
         [
          "Used food-grade tote",
          "275 gal",
-         "Under $0.50",
-         "Best value. Big outdoor storage"
+         "Under $0.50"
         ],
         [
          "Bathtub bladder",
-         "Up to 100 gal",
-         "About $0.30",
-         "Filling fast when trouble starts"
+         "100 gal",
+         "About $0.30"
         ],
         [
          "55-gallon drum",
          "55 gal",
-         "$1 to $2",
-         "Garage or shed storage"
+         "$1 to $2"
         ],
         [
          "Jugs with spigot",
          "7 gal",
-         "About $3",
-         "Daily use, easy to pour"
-        ],
-        [
-         "Store-bought water",
-         "Any",
-         "$1 to $2, every time",
-         "Quick start, no cleaning"
+         "About $3"
         ],
         [
          "Stackable bricks",
          "3.5 gal",
-         "About $8",
-         "Small spaces, under beds"
+         "About $8"
         ]
        ]
       },
@@ -1237,18 +1255,16 @@ const D = {
        "items": [
         {
          "title": "Setting up a 275-gallon tote",
-         "sub": "Cleaning, filling, and keeping it safe",
+         "sub": "Clean, fill, treat",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Buy food-grade only, and ask what it held. Food dye or syrup is best. Skip anything that held chemicals.",
-            "Wash it with hot water and dish soap, rinse several times, then rinse with a little bleach.",
-            "Fill it, wait a few days, and smell the water. Any chemical smell means use it for the garden only.",
-            "Treat it with the same bleach dose as the drops table: 1/8 teaspoon of 6% bleach per gallon. A full 275-gallon tote takes about 3/4 cup.",
-            "Set it on solid, level ground. Full, it weighs about 2,300 pounds.",
-            "Raising it gives more water pressure at the valve. Use a solid base built for that weight.",
-            "Drink it through a filter, as a safety step."
+            "Food-grade only. Ask what it held.",
+            "Wash with hot soapy water, rinse well, then rinse with a little bleach.",
+            "Fill, wait a few days, smell it. Chemical smell means garden use only.",
+            "Treat with 1/8 tsp of 6% bleach per gallon, about 3/4 cup for a full tote.",
+            "Full, it weighs 2,300 lb. Set it on solid, level ground."
            ]
           }
          ],
@@ -1256,45 +1272,41 @@ const D = {
         },
         {
          "title": "Blocking sunlight",
-         "sub": "No light means no algae",
+         "sub": "No light, no algae",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Algae needs light. Keep the water fully dark and algae can't grow.",
-            "Easiest: a fitted tote cover. Cheapest: black plastic, zip-tied tight. Longest lasting: a plywood or pallet-board box.",
-            "Paint works too: black first, then a light color on top to keep the water cool."
+            "Use a tote cover, black plastic, or a plywood box.",
+            "Or paint it black, then a light color on top."
            ]
           }
          ],
          "id": "blocking-sunlight"
         },
         {
-         "title": "How often to check and re-treat",
-         "sub": "Bleach wears off over time",
+         "title": "Checking and re-treating",
+         "sub": "Every few months",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Bleach fades over weeks to months, faster in summer heat.",
-            "Check with a chlorine test strip every few months. If it reads near zero, add more bleach.",
-            "Sealed and treated: refresh or re-treat every 6 to 12 months.",
-            "Keep the lid closed and the valve capped so bugs and leaves stay out."
+            "Check with a chlorine test strip. Near zero? Add bleach.",
+            "Re-treat or refresh every 6 to 12 months. Keep it capped."
            ]
           }
          ],
-         "id": "how-often-to-check-and-re-treat"
+         "id": "checking-and-re-treating"
         },
         {
          "title": "Winter",
-         "sub": "Freezing can crack containers and valves",
+         "sub": "Freezing cracks containers",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Leave room at the top of containers so water can expand.",
-            "Outdoor totes: insulate the valve, or keep it in a shed or garage.",
-            "Never let a Sawyer-type filter freeze."
+            "Leave room at the top to expand. Insulate outdoor valves.",
+            "Never let a Sawyer filter freeze."
            ]
           }
          ],
@@ -1322,38 +1334,31 @@ const D = {
      "intro": null,
      "blocks": [
       {
-       "type": "callout",
-       "text": "Moving water takes power. Know how your water will move <b>before<\/b> the power goes out."
-      },
-      {
        "type": "accordion",
        "items": [
         {
-         "title": "Running a well pump on backup power",
-         "sub": "Starting power is the hard part",
+         "title": "Well pump on backup power",
+         "sub": "Starting it takes the most power",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "Well pumps need 2 to 3 times more power to start than to run.",
-            "Many 240-volt well pumps need a large generator. Most portable battery stations can't start them.",
-            "Ask a well company for your pump's starting watts before you buy anything.",
-            "Save fuel: run the pump 20 to 30 minutes to fill the tub, containers, and pressure tank. Then shut it off."
+            "Pumps need 2 to 3 times more power to start than to run. Most battery stations can't start one.",
+            "Ask a well company for your pump's starting watts before buying a generator.",
+            "Run the pump 20 to 30 minutes to refill, then shut it off."
            ]
           }
          ],
-         "id": "running-a-well-pump-on-backup-power"
+         "id": "well-pump-on-backup-power"
         },
         {
          "title": "Hand pump for a well",
-         "sub": "Water with no power at all",
+         "sub": "Water with no power",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "A hand pump goes in the well beside the electric pump.",
-            "Have a well company fit it. Depth and pipe size matter.",
-            "Practice using it before you need it."
+            "Fits beside the electric pump. Have a well company install it."
            ]
           }
          ],
@@ -1361,14 +1366,13 @@ const D = {
         },
         {
          "title": "Getting water out of a tote or drum",
-         "sub": "Gravity, siphon, or a small pump",
+         "sub": "Gravity, siphon, or a 12-volt pump",
          "blocks": [
           {
            "type": "bullets",
            "items": [
-            "<b>Gravity:<\/b> the tote's bottom valve fills buckets. Raising the tote gives more pressure.",
-            "<b>Siphon:<\/b> a siphon hose empties drums with no power.",
-            "<b>12-volt pump:<\/b> a small transfer pump runs off a car battery or a power station. It uses very little power."
+            "Gravity: the tote valve fills buckets. Raise it for more pressure.",
+            "A siphon hose or a 12-volt pump on a car battery empties drums."
            ]
           }
          ],
@@ -1382,7 +1386,7 @@ const D = {
         {
          "id": "transfer-pump",
          "name": "12-volt transfer pump",
-         "detail": "Moves water from a tote or drum. Runs off a car battery or power station.",
+         "detail": "Runs off a car battery or power station.",
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -1391,7 +1395,7 @@ const D = {
         {
          "id": "siphon-hose",
          "name": "Siphon hose",
-         "detail": "Shake-to-start type. Empties a drum or tote with no power.",
+         "detail": "Shake-to-start. No power needed.",
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
@@ -1410,9 +1414,8 @@ const D = {
        "type": "bullets",
        "items": [
         "<b>Stored water:<\/b> chlorine test strips every few months.",
-        "<b>Well water:<\/b> a lab test once a year for bacteria and nitrates, and after any flood. Your county extension office can point you to a certified lab.",
-        "<b>City water:<\/b> your water company posts a yearly water quality report. Old pipes? Test for lead.",
-        "Home test kits are a quick check, not a replacement for a lab test."
+        "<b>Well:<\/b> a lab test yearly and after floods. Your county extension office can name a lab.",
+        "<b>City:<\/b> read your water company's yearly report. Old pipes? Test for lead."
        ]
       },
       {
@@ -1421,7 +1424,7 @@ const D = {
         {
          "id": "well-test-kit",
          "name": "Home well water test kit",
-         "detail": "Quick check for bacteria, nitrates, and hardness. Use a lab for a full test.",
+         "detail": "Quick check. Use a lab for a full test.",
          "qty": "1 per year (well owners)",
          "badge": "TYPE",
          "linkLabel": "Shop",
@@ -1502,46 +1505,16 @@ const D = {
    "title": "Food",
    "color": "food",
    "icon": "food",
-   "blurb": "A shopping list for 1 person for 1 month.",
+   "blurb": "How many days of food you have, and what each item adds.",
    "sections": [
     {
-     "id": "how",
-     "title": "How to use the list",
-     "intro": null,
-     "blocks": [
-      {
-       "type": "callout",
-       "text": "Every amount feeds <b>one adult for one month<\/b> if every meal comes from storage, about 2,600 calories a day."
-      },
-      {
-       "type": "bullets",
-       "items": [
-        "4 people? Buy 4 times the amount. 3 months? Buy 3 times.",
-        "Only half your meals from storage? Buy half.",
-        "Children under 4 count as half an adult. Ages 4 to 12 as three-quarters."
-       ]
-      },
-      {
-       "type": "heading",
-       "text": "Short on money or space? Start with these"
-      },
-      {
-       "type": "bullets",
-       "items": [
-        "Rice, dried beans, cooking oil, and sugar. Together they give about half your calories, plus protein.",
-        "Store water first. See the Water topic."
-       ]
-      }
-     ]
-    },
-    {
      "id": "list",
-     "title": "Shopping list",
+     "title": "Add food",
      "intro": null,
      "blocks": [
       {
        "type": "heading",
-       "text": "Grains · 51% of calories"
+       "text": "Grains"
       },
       {
        "type": "items",
@@ -1556,7 +1529,9 @@ const D = {
           "n": 10.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "10 lb bag",
+         "kcal": 16300
         },
         {
          "id": "wheat-berries-or-flour",
@@ -1568,7 +1543,9 @@ const D = {
           "n": 8.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "5 lb bag",
+         "kcal": 8250
         },
         {
          "id": "rolled-oats",
@@ -1580,7 +1557,9 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "2 lb bag",
+         "kcal": 3440
         },
         {
          "id": "pasta",
@@ -1592,13 +1571,15 @@ const D = {
           "n": 3.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "1 lb box",
+         "kcal": 1680
         }
        ]
       },
       {
        "type": "heading",
-       "text": "Beans · 10% of calories"
+       "text": "Beans"
       },
       {
        "type": "items",
@@ -1613,7 +1594,9 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "2 lb bag",
+         "kcal": 3100
         },
         {
          "id": "lentils-or-split-peas",
@@ -1625,13 +1608,15 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "1 lb bag",
+         "kcal": 1600
         }
        ]
       },
       {
        "type": "heading",
-       "text": "Fats · 18% of calories"
+       "text": "Fats"
       },
       {
        "type": "items",
@@ -1646,7 +1631,9 @@ const D = {
           "n": 1.0,
           "unit": "quart",
           "tail": ""
-         }
+         },
+         "unit": "32 oz bottle",
+         "kcal": 7700
         },
         {
          "id": "ghee-or-shortening",
@@ -1658,7 +1645,9 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "16 oz jar",
+         "kcal": 4000
         },
         {
          "id": "peanut-butter",
@@ -1670,13 +1659,15 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "16 oz jar",
+         "kcal": 2670
         }
        ]
       },
       {
        "type": "heading",
-       "text": "Protein · 7% of calories"
+       "text": "Protein"
       },
       {
        "type": "items",
@@ -1691,7 +1682,9 @@ const D = {
           "n": 8.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "unit": "12 oz can (chicken, Spam)",
+         "kcal": 700
         },
         {
          "id": "powdered-eggs",
@@ -1703,7 +1696,9 @@ const D = {
           "n": 0.5,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "1 lb pouch",
+         "kcal": 2700
         },
         {
          "id": "powdered-milk",
@@ -1715,13 +1710,15 @@ const D = {
           "n": 1.5,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "1 lb pouch",
+         "kcal": 1630
         }
        ]
       },
       {
        "type": "heading",
-       "text": "Fruits and vegetables · 3% of calories"
+       "text": "Fruits and vegetables"
       },
       {
        "type": "items",
@@ -1736,7 +1733,9 @@ const D = {
           "n": 10.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "unit": "1 can",
+         "kcal": 100
         },
         {
          "id": "canned-fruit",
@@ -1748,13 +1747,15 @@ const D = {
           "n": 5.0,
           "unit": "cans",
           "tail": ""
-         }
+         },
+         "unit": "1 can",
+         "kcal": 250
         }
        ]
       },
       {
        "type": "heading",
-       "text": "Sweeteners · 11% of calories"
+       "text": "Sweeteners"
       },
       {
        "type": "items",
@@ -1769,7 +1770,9 @@ const D = {
           "n": 4.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "4 lb bag",
+         "kcal": 7000
         },
         {
          "id": "honey",
@@ -1781,7 +1784,9 @@ const D = {
           "n": 1.0,
           "unit": "lb",
           "tail": ""
-         }
+         },
+         "unit": "16 oz bottle",
+         "kcal": 1380
         }
        ]
       },
@@ -6558,7 +6563,7 @@ function chrome(tab, title, parent) {
   $nav.innerHTML = TABS.map(([id, label, icn]) => `<a href="#${id}" class="${id === "now" ? "now " : ""}${id === tab ? "on" : ""}" ${id === tab ? 'aria-current="page"' : ""}>${ic(icn)}<span>${label}</span></a>`).join("");
   $bar.innerHTML = title
     ? `<button class="back" id="backBtn">${ic("back")}Back</button><div class="title">${esc(title)}</div>`
-    : `<div class="brand"><svg class="rpw" role="img" aria-label="Ready Plus" xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 3008 720"><path d="M41 0H204Q289 0 328.0 39.5Q367 79 367 161V204Q367 313 295 342V344Q335 356 351.5 393.0Q368 430 368 492V615Q368 645 370.0 663.5Q372 682 380 700H268Q262 683 260.0 668.0Q258 653 258 614V486Q258 438 242.5 419.0Q227 400 189 400H151V700H41ZM191 300Q224 300 240.5 283.0Q257 266 257 226V172Q257 134 243.5 117.0Q230 100 201 100H151V300Z M456 0H756V100H566V285H717V385H566V600H756V700H456Z M916 0H1065L1179 700H1069L1049 561V563H924L904 700H802ZM1036 468 987 122H985L937 468Z M1244 0H1412Q1494 0 1535.0 44.0Q1576 88 1576 173V527Q1576 612 1535.0 656.0Q1494 700 1412 700H1244ZM1410 600Q1437 600 1451.5 584.0Q1466 568 1466 532V168Q1466 132 1451.5 116.0Q1437 100 1410 100H1354V600Z M1763 402 1630 0H1747L1822 257H1824L1899 0H2006L1873 402V700H1763Z" fill="currentColor"/><path d="M2473.5 0.0 L2711.5 0.0 L2653.9 231.0 L2919.9 231.0 L2860.6 469.0 L2594.6 469.0 L2537.0 700.0 L2299.0 700.0 L2356.6 469.0 L2090.6 469.0 L2149.9 231.0 L2415.9 231.0 Z" fill="#b5622b"/></svg></div>
+    : `<div class="brand"><svg class="dkl" role="img" aria-label="Dan Knows a Guy" xmlns="http://www.w3.org/2000/svg" viewBox="36 26 345.0 176"><path d="M40 30 H110 A70 70 0 0 1 110 170 H72 L40 196 V30 Z" fill="#b5622b"/><circle cx="88" cy="82" r="11" fill="#fffdf9"/><path d="M122 84 q12 -12 24 0 M80 118 q32 30 66 0" stroke="#fffdf9" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M211.97333333333333 75.79555555555555V66.59377777777777H210.36622222222223V56.666666666666664Q210.36622222222223 54.384 209.29244444444447 53.263999999999996Q208.21866666666668 52.144 205.83644444444445 52.144Q204.67022222222224 52.144 202.5937777777778 52.20088888888888Q200.51733333333334 52.257777777777775 198.26311111111113 52.364444444444445Q196.0088888888889 52.471111111111114 194.16 52.584888888888884V44.42133333333334Q195.51111111111112 44.30755555555555 197.328 44.19733333333333Q199.1448888888889 44.08711111111111 201.09688888888888 44.03377777777778Q203.04888888888888 43.980444444444444 204.7128888888889 43.980444444444444Q209.5271111111111 43.980444444444444 212.85866666666666 45.36355555555556Q216.19022222222222 46.74666666666667 217.93599999999998 49.54844444444444Q219.68177777777777 52.35022222222222 219.68177777777777 56.71644444444444V75.79555555555555ZM202.01777777777778 76.592Q198.704 76.592 196.15466666666669 75.40088888888889Q193.60533333333333 74.20977777777777 192.1688888888889 71.96622222222223Q190.73244444444444 69.72266666666667 190.73244444444444 66.59377777777777Q190.73244444444444 63.102222222222224 192.55644444444442 60.91555555555556Q194.38044444444444 58.72888888888889 197.61599999999999 57.69422222222222Q200.85155555555556 56.659555555555556 205.07555555555555 56.659555555555556H211.4328888888889V61.85066666666666H205.04711111111112Q202.79288888888888 61.85066666666666 201.5768888888889 62.97066666666666Q200.3608888888889 64.09066666666666 200.3608888888889 65.94666666666666Q200.3608888888889 67.75288888888889 201.5768888888889 68.86577777777778Q202.79288888888888 69.97866666666667 205.04711111111112 69.97866666666667Q206.48355555555557 69.97866666666667 207.6248888888889 69.46666666666667Q208.7662222222222 68.95466666666667 209.50933333333333 67.69955555555555Q210.25244444444445 66.44444444444444 210.36622222222223 64.23288888888888L212.64177777777778 66.49422222222222Q212.35733333333334 69.73688888888888 211.07733333333334 71.97688888888888Q209.79733333333334 74.21688888888889 207.55022222222223 75.40444444444444Q205.30311111111112 76.592 202.01777777777778 76.592Z M225.02222222222224 75.79555555555555V44.52088888888889H232.73066666666668V57.946666666666665H232.24711111111114Q232.24711111111114 53.104 233.49511111111113 49.903999999999996Q234.74311111111112 46.70399999999999 237.22133333333335 45.10755555555555Q239.69955555555558 43.51111111111111 243.26222222222225 43.51111111111111H243.6888888888889Q249.08622222222223 43.51111111111111 251.99466666666666 47.07022222222223Q254.90311111111112 50.629333333333335 254.90311111111112 57.89688888888889V75.79555555555555H245.1608888888889V57.50577777777778Q245.1608888888889 55.17333333333333 243.79200000000003 53.68711111111111Q242.42311111111113 52.20088888888888 240.048 52.20088888888888Q237.65866666666668 52.20088888888888 236.21155555555555 53.69777777777777Q234.76444444444445 55.19466666666666 234.76444444444445 57.647999999999996V75.79555555555555Z M215.18044444444445 128.70222222222222 205.63733333333334 114.08888888888889H201.328L213.82222222222222 97.42755555555556H223.99822222222224L212.21511111111113 113.04355555555556L212.2648888888889 108.30044444444444L226.07466666666667 128.70222222222222ZM193.05066666666667 128.70222222222222V87.17333333333333H202.79288888888888V128.70222222222222Z M228.03733333333332 128.70222222222222V97.42755555555556H235.74577777777776V110.85333333333332H235.26222222222222Q235.26222222222222 106.01066666666667 236.5102222222222 102.81066666666666Q237.7582222222222 99.61066666666666 240.23644444444443 98.01422222222223Q242.71466666666666 96.41777777777779 246.27733333333333 96.41777777777779H246.70399999999998Q252.10133333333332 96.41777777777779 255.00977777777774 99.9768888888889Q257.9182222222222 103.536 257.9182222222222 110.80355555555556V128.70222222222222H248.176V110.41244444444445Q248.176 108.08 246.8071111111111 106.59377777777777Q245.4382222222222 105.10755555555555 243.06311111111108 105.10755555555555Q240.67377777777776 105.10755555555555 239.22666666666663 106.60444444444444Q237.77955555555553 108.10133333333333 237.77955555555553 110.55466666666666V128.70222222222222Z M278.6897777777778 129.82577777777777Q274.55822222222224 129.82577777777777 271.34400000000005 128.56Q268.1297777777778 127.29422222222222 265.904 125.072Q263.67822222222225 122.84977777777777 262.52622222222226 119.96266666666666Q261.3742222222222 117.07555555555555 261.3742222222222 113.82577777777777V112.50311111111111Q261.3742222222222 109.15377777777778 262.57955555555554 106.21333333333334Q263.7848888888889 103.27288888888889 266.0391111111111 101.05066666666667Q268.29333333333335 98.82844444444444 271.50755555555554 97.56622222222222Q274.7217777777778 96.304 278.6897777777778 96.304Q282.7075555555556 96.304 285.8968888888889 97.56622222222222Q289.0862222222222 98.82844444444444 291.3404444444444 101.05066666666667Q293.5946666666667 103.27288888888889 294.8 106.21333333333334Q296.00533333333334 109.15377777777778 296.00533333333334 112.50311111111111V113.82577777777777Q296.00533333333334 117.07555555555555 294.85333333333335 119.96266666666666Q293.70133333333337 122.84977777777777 291.4755555555556 125.072Q289.2497777777778 127.29422222222222 286.03555555555556 128.56Q282.8213333333333 129.82577777777777 278.6897777777778 129.82577777777777ZM278.6897777777778 121.648Q281.20711111111115 121.648 282.87822222222223 120.56355555555555Q284.5493333333333 119.47911111111111 285.40622222222225 117.54133333333333Q286.26311111111113 115.60355555555554 286.26311111111113 113.16444444444444Q286.26311111111113 110.61866666666666 285.3777777777778 108.68088888888889Q284.49244444444446 106.7431111111111 282.79644444444443 105.61244444444444Q281.10044444444446 104.48177777777778 278.6897777777778 104.48177777777778Q276.28622222222225 104.48177777777778 274.5866666666667 105.61244444444444Q272.8871111111111 106.7431111111111 272.00177777777776 108.68088888888889Q271.1164444444445 110.61866666666666 271.1164444444445 113.16444444444444Q271.1164444444445 115.60355555555554 271.97333333333336 117.54133333333333Q272.83022222222223 119.47911111111111 274.52622222222226 120.56355555555555Q276.22222222222223 121.648 278.6897777777778 121.648Z M311.8631111111111 128.70222222222222 317.5093333333333 98.45155555555556H327.89155555555556L334.36266666666666 128.70222222222222H326.9102222222222L320.24 98.66488888888888H324.64888888888885L318.5973333333333 128.70222222222222ZM309.8222222222222 128.70222222222222 309.77244444444443 120.59555555555555H316.0373333333333L316.0871111111111 128.70222222222222ZM305.23555555555555 128.70222222222222 296.94399999999996 97.42755555555556H306.45866666666666L314.1742222222222 128.70222222222222ZM329.4915555555555 128.70222222222222 329.54133333333334 120.59555555555555H335.80622222222223L335.7564444444444 128.70222222222222ZM332.00177777777776 128.70222222222222 338.9351111111111 97.42755555555556H347.81688888888885L340.31466666666665 128.70222222222222Z M363.29066666666665 129.712Q356.5706666666667 129.712 352.7271111111111 126.928Q348.8835555555556 124.14399999999999 348.62044444444444 119.10933333333332H357.22488888888887Q357.43822222222224 120.57422222222222 358.99199999999996 121.66577777777778Q360.54577777777774 122.75733333333334 363.48977777777776 122.75733333333334Q365.6871111111111 122.75733333333334 367.1982222222222 122.05333333333334Q368.70933333333335 121.34933333333333 368.70933333333335 119.89155555555556Q368.70933333333335 118.61155555555555 367.536 117.80799999999999Q366.36266666666666 117.00444444444445 363.3262222222222 116.71288888888888L361.02222222222224 116.47111111111111Q355.20533333333333 115.86666666666666 352.3751111111111 113.26044444444443Q349.54488888888886 110.65422222222222 349.54488888888886 106.63644444444444Q349.54488888888886 103.23733333333334 351.2231111111111 101.01155555555556Q352.90133333333335 98.78577777777778 355.8666666666667 97.65155555555556Q358.832 96.51733333333334 362.64355555555557 96.51733333333334Q368.8088888888889 96.51733333333334 372.592 99.21600000000001Q376.3751111111111 101.91466666666666 376.58844444444446 107.00622222222222H367.984Q367.77777777777777 105.53422222222221 366.43022222222226 104.50311111111111Q365.0826666666667 103.472 362.544 103.472Q360.60266666666666 103.472 359.42577777777774 104.18311111111112Q358.24888888888887 104.89422222222223 358.24888888888887 106.13866666666667Q358.24888888888887 107.39733333333334 359.31555555555553 108.02311111111112Q360.3822222222222 108.64888888888889 362.75733333333335 108.93333333333334L365.0613333333333 109.17511111111111Q370.94933333333336 109.78666666666666 374.1813333333333 112.42488888888889Q377.4133333333333 115.06311111111111 377.4133333333333 119.39377777777777Q377.4133333333333 122.58666666666666 375.6924444444444 124.90133333333333Q373.97155555555554 127.216 370.80355555555553 128.464Q367.6355555555555 129.712 363.29066666666665 129.712Z" fill="currentColor"/><path d="M211.97333333333333 181.60888888888888V172.4071111111111H210.36622222222223V162.48Q210.36622222222223 160.19733333333332 209.29244444444447 159.07733333333334Q208.21866666666668 157.95733333333334 205.83644444444445 157.95733333333334Q204.67022222222224 157.95733333333334 202.5937777777778 158.01422222222223Q200.51733333333334 158.07111111111112 198.26311111111113 158.17777777777778Q196.0088888888889 158.28444444444443 194.16 158.39822222222222V150.23466666666667Q195.51111111111112 150.12088888888889 197.328 150.01066666666668Q199.1448888888889 149.90044444444445 201.09688888888888 149.84711111111113Q203.04888888888888 149.7937777777778 204.7128888888889 149.7937777777778Q209.5271111111111 149.7937777777778 212.85866666666666 151.1768888888889Q216.19022222222222 152.56 217.93599999999998 155.36177777777777Q219.68177777777777 158.16355555555555 219.68177777777777 162.52977777777778V181.60888888888888ZM202.01777777777778 182.40533333333332Q198.704 182.40533333333332 196.15466666666669 181.21422222222222Q193.60533333333333 180.02311111111112 192.1688888888889 177.77955555555556Q190.73244444444444 175.536 190.73244444444444 172.4071111111111Q190.73244444444444 168.91555555555556 192.55644444444442 166.7288888888889Q194.38044444444444 164.54222222222222 197.61599999999999 163.50755555555554Q200.85155555555556 162.4728888888889 205.07555555555555 162.4728888888889H211.4328888888889V167.664H205.04711111111112Q202.79288888888888 167.664 201.5768888888889 168.784Q200.3608888888889 169.904 200.3608888888889 171.76Q200.3608888888889 173.56622222222222 201.5768888888889 174.67911111111113Q202.79288888888888 175.792 205.04711111111112 175.792Q206.48355555555557 175.792 207.6248888888889 175.28Q208.7662222222222 174.768 209.50933333333333 173.51288888888888Q210.25244444444445 172.25777777777776 210.36622222222223 170.0462222222222L212.64177777777778 172.30755555555555Q212.35733333333334 175.55022222222223 211.07733333333334 177.7902222222222Q209.79733333333334 180.03022222222222 207.55022222222223 181.21777777777777Q205.30311111111112 182.40533333333332 202.01777777777778 182.40533333333332Z  M247.24444444444447 194.08888888888887Q244.94044444444447 194.08888888888887 242.50844444444448 193.9182222222222Q240.07644444444446 193.74755555555555 238.09244444444448 193.46311111111112V185.32088888888887Q240.0906666666667 185.55555555555554 242.51200000000003 185.75466666666665Q244.93333333333337 185.95377777777776 246.97422222222224 185.95377777777776Q250.57955555555557 185.95377777777776 252.8551111111111 185.168Q255.13066666666668 184.38222222222223 256.2151111111111 182.7431111111111Q257.29955555555557 181.10399999999998 257.29955555555557 178.5511111111111V172.25066666666666L258.9208888888889 168.72355555555555Q258.8 172.784 257.33511111111113 175.728Q255.87022222222225 178.672 253.20355555555557 180.2542222222222Q250.5368888888889 181.83644444444445 246.82488888888892 181.83644444444445Q243.63911111111113 181.83644444444445 241.06844444444448 180.688Q238.4977777777778 179.53955555555555 236.69155555555557 177.45244444444444Q234.88533333333336 175.36533333333333 233.90755555555558 172.52444444444444Q232.92977777777782 169.68355555555556 232.92977777777782 166.35555555555555V165.0328888888889Q232.92977777777782 161.6977777777778 233.96088888888892 158.8391111111111Q234.99200000000002 155.98044444444443 236.92622222222224 153.85777777777776Q238.86044444444448 151.7351111111111 241.51288888888894 150.57244444444444Q244.16533333333336 149.40977777777778 247.40800000000002 149.40977777777778Q251.1697777777778 149.40977777777778 253.92177777777778 151.0808888888889Q256.6737777777778 152.752 258.22755555555557 155.92711111111112Q259.78133333333335 159.10222222222222 259.90222222222224 163.6462222222222L258.7075555555556 164.00177777777776V150.33422222222222H266.41600000000005V177.92533333333333Q266.41600000000005 183.68533333333332 264.3146666666667 187.24444444444444Q262.21333333333337 190.80355555555556 257.9466666666667 192.44622222222222Q253.68000000000004 194.08888888888887 247.24444444444447 194.08888888888887ZM249.98933333333335 173.744Q251.97333333333336 173.744 253.57333333333335 172.848Q255.17333333333335 171.952 256.1368888888889 170.25244444444445Q257.10044444444446 168.55288888888887 257.10044444444446 166.17066666666668V164.64888888888888Q257.10044444444446 162.32355555555554 256.1048888888889 160.71644444444445Q255.10933333333335 159.10933333333332 253.48800000000003 158.27733333333333Q251.8666666666667 157.44533333333334 249.99644444444448 157.44533333333334Q247.8346666666667 157.44533333333334 246.18133333333336 158.46222222222224Q244.52800000000002 159.4791111111111 243.60000000000002 161.33155555555555Q242.67200000000003 163.184 242.67200000000003 165.6942222222222Q242.67200000000003 168.20444444444445 243.6035555555556 170.01066666666668Q244.53511111111115 171.81688888888888 246.1848888888889 172.78044444444444Q247.8346666666667 173.744 249.98933333333335 173.744Z M282.48 182.61866666666666Q277.12533333333334 182.61866666666666 274.19911111111116 179.11644444444443Q271.27288888888893 175.61422222222222 271.27288888888893 168.46044444444445V150.3271111111111H281.01511111111114V168.84444444444443Q281.01511111111114 171.1342222222222 282.35200000000003 172.53155555555554Q283.6888888888889 173.92888888888888 285.94311111111114 173.92888888888888Q288.21155555555555 173.92888888888888 289.62666666666667 172.5102222222222Q291.0417777777778 171.09155555555554 291.0417777777778 168.6737777777778V150.3271111111111H300.784V181.60888888888888H293.0755555555556V168.432H293.6586666666667Q293.6586666666667 173.2248888888889 292.4391111111112 176.3751111111111Q291.2195555555556 179.52533333333332 288.8337777777778 181.072Q286.44800000000004 182.61866666666666 282.9066666666667 182.61866666666666Z M306.7146666666667 194.0391111111111V185.86133333333333H313.584Q314.97066666666666 185.86133333333333 315.9342222222222 185.5022222222222Q316.8977777777778 185.1431111111111 317.5057777777778 184.32888888888888Q318.1137777777778 183.51466666666667 318.4337777777778 182.08533333333332L325.8008888888889 150.33422222222222H335.0311111111111L326.54755555555556 184.00533333333334Q325.63733333333334 187.7671111111111 324.01244444444444 189.97155555555554Q322.38755555555554 192.176 319.6284444444444 193.10755555555556Q316.8693333333333 194.0391111111111 312.54577777777774 194.0391111111111ZM316.5848888888889 180.9262222222222V173.38844444444445H323.18399999999997V180.9262222222222ZM312.33244444444443 180.9262222222222 302.96 150.33422222222222H312.71644444444445L321.53422222222224 180.9262222222222Z" fill="#b5622b"/></svg><svg class="rpw" role="img" aria-label="Ready Plus" xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 3008 720"><path d="M41 0H204Q289 0 328.0 39.5Q367 79 367 161V204Q367 313 295 342V344Q335 356 351.5 393.0Q368 430 368 492V615Q368 645 370.0 663.5Q372 682 380 700H268Q262 683 260.0 668.0Q258 653 258 614V486Q258 438 242.5 419.0Q227 400 189 400H151V700H41ZM191 300Q224 300 240.5 283.0Q257 266 257 226V172Q257 134 243.5 117.0Q230 100 201 100H151V300Z M456 0H756V100H566V285H717V385H566V600H756V700H456Z M916 0H1065L1179 700H1069L1049 561V563H924L904 700H802ZM1036 468 987 122H985L937 468Z M1244 0H1412Q1494 0 1535.0 44.0Q1576 88 1576 173V527Q1576 612 1535.0 656.0Q1494 700 1412 700H1244ZM1410 600Q1437 600 1451.5 584.0Q1466 568 1466 532V168Q1466 132 1451.5 116.0Q1437 100 1410 100H1354V600Z M1763 402 1630 0H1747L1822 257H1824L1899 0H2006L1873 402V700H1763Z" fill="currentColor"/><path d="M2473.5 0.0 L2711.5 0.0 L2653.9 231.0 L2919.9 231.0 L2860.6 469.0 L2594.6 469.0 L2537.0 700.0 L2299.0 700.0 L2356.6 469.0 L2090.6 469.0 L2149.9 231.0 L2415.9 231.0 Z" fill="#b5622b"/></svg></div>
        <button class="aa" id="aa" aria-label="Change text size">Aa</button>`;
   const b = document.getElementById("backBtn"); if (b) b.onclick = () => { if (hist.length > 1) { hist.pop(); history.back(); } else location.hash = parent; };
   const a = document.getElementById("aa"); if (a) a.onclick = () => { const sz = [18, 20, 23, 26]; S.fs = sz[(sz.indexOf(S.fs) + 1) % sz.length] || 20; store.set("rah4-settings", S); applySettings(); toast("Text size " + (sz.indexOf(S.fs) + 1) + " of 4"); };
@@ -6582,8 +6587,8 @@ function block(b) {
       c === "Y" ? `<td><span class="y">Yes</span></td>` : c === "N" ? `<td><span class="n">No</span></td>` : `<td>${j ? c : "<b>" + c + "</b>"}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "todos": return `<div class="list">${b.items.map(it => { const k = "p:" + it.id;
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">${checkBtn(k, checks[k])}<div class="tx2">${esc(it.text)}</div></div>`; }).join("")}</div>`;
-    case "items": return `<div class="list">${b.items.map(it => { const k = "p:" + it.id;
-      const meta = (it.best ? `<span class="tag BEST">Best value</span>` : "") + (it.badge ? `<span class="tag ${it.badge}">${BADGE[it.badge]}</span>` : "") +
+    case "items": return `<div class="list">${b.items.map(it => { if (it.kcal) return foodRow(it); const k = "p:" + it.id;
+      const meta = (it.best ? `<span class="tag BEST">Best value</span>` : "") + (it.badge === "EXACT" ? `<span class="tag ${it.badge}">${BADGE[it.badge]}</span>` : "") +
                    (it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkLabel || "Open")} ${ic("ext", 'style="width:1em;height:1em"')}</a>` : "");
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">${checkBtn(k, checks[k])}
         <div><div class="nm">${esc(it.name)}</div>${it.detail ? `<div class="dt">${esc(it.detail)}</div>` : ""}${it.extra ? `<div class="dt">${esc(it.extra)}</div>` : ""}</div>
@@ -6638,28 +6643,34 @@ function wire(topic) {
 // ---------- views ----------
 const SUGG = ["Power out", "Water", "Bleeding", "Tornado", "Cold", "Bleach", "Generator", "Gas leak", "Garden", "Canning", "Books", "Radio"];
 function vHome() {
-  const p = allProg(), pct = p.n ? Math.round(100 * p.d / p.n) : 0, od = overdueCount();
-  return `<h1>What's going on?</h1><p class="lead">Pick one. You can always come back here.</p>
-  <div class="two">
-    <a class="big now" href="#now"><span class="ic">${ic("now")}</span><b>It's happening now</b>
-      <span>Power out, someone hurt, storms, fire, trouble outside</span><span class="go">Show me what to do ${ic("chev")}</span></a>
-    <a class="big long" href="#long"><span class="ic">${ic("calendar")}</span><b>It's lasting weeks or months</b>
-      <span>Making things last, growing food, working with neighbors</span><span class="go" style="color:inherit">Plan for the long haul ${ic("chev")}</span></a>
-    <a class="big prep" href="#prepare"><span class="ic">${ic("prep")}</span><b>Getting ready</b>
-      <span>Where to start, supplies, and upkeep</span>
-      <span style="margin-top:auto"><span style="font-weight:700">You're ${pct}% ready</span>${meter(p)}</span></a>
-  </div>
-  <div class="toolbar" style="margin-top:16px"><a class="tool call" href="#call">${ic("phone")}Emergency numbers</a>
-    ${od ? `<a class="tool due" href="#t-plan" data-sec="upkeep">${ic("calendar")}Upkeep due <span class="n">${od}</span></a>` : ""}</div>
-  <div class="label">QUICK SEARCH</div>
-  <div class="chips">${SUGG.map(s => `<a class="chip" href="#search" data-q="${s}">${ic("search", 'style="width:1em;height:1em"')}${s}</a>`).join("")}</div>`;
+  const p = allProg(), pct = p.n ? Math.round(100 * p.d / p.n) : 0, od = overdueCount(), done = ANS && ANS.done;
+  const phone = /iPhone|iPad|Android/i.test(navigator.userAgent), ios = /iPhone|iPad/i.test(navigator.userAgent);
+  const installed = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone || location.protocol === "file:";
+  return `<a class="hero" href="${done ? "#myplan" : "#quiz"}"><span class="ic">${ic("prep")}</span>
+      <b>${done ? "Your Ready Plan" : "Get ready"}</b>
+      <span>${done ? `You're ${pct}% ready. See your next steps.` : "Take the Ready Check: 6 quick questions, then your steps in order, with costs."}</span>
+      ${done ? meter(p) : ""}<span class="go">${done ? "Open my plan" : "Start the Ready Check"} ${ic("chev")}</span></a>
+    <a class="row2" href="#prepare">${ic("list")}<span><b>Browse every topic</b><span>Water, food, power, health, and more</span></span>${ic("chev")}</a>
+    <h2 class="hh2">Something happening?</h2>
+    <div class="urgent">
+      <a href="#now" class="u now">${ic("now")}<b>It's happening now</b>${ic("chev")}</a>
+      <a href="#s-storm-coming" class="u">${ic("calendar")}<b>A storm is coming</b>${ic("chev")}</a>
+      <a href="#long" class="u">${ic("calendar")}<b>It's lasting weeks or months</b>${ic("chev")}</a>
+    </div>
+    <div class="toolbar" style="margin-top:14px"><a class="tool call" href="#call">${ic("phone")}Emergency numbers</a>
+      ${od ? `<a class="tool due" href="#t-plan" data-sec="upkeep">${ic("calendar")}Upkeep due <span class="n">${od}</span></a>` : ""}</div>
+    ${installed ? "" : `<div class="keep"><b>Keep it ${phone ? "on your phone" : "offline"}</b>
+      <span>${phone ? (ios ? "In Safari, tap Share, then <b>Add to Home Screen</b>." : "In Chrome, tap the three dots, then <b>Add to Home screen</b>.") + " It then works with no internet."
+        : `Open <b>danknowsaguy.org/prepping</b> on your phone, or <a href="ready-plus.html" download="Ready-Plus.html" style="text-decoration:underline">download the offline file</a>.`}</span></div>`}
+    <div class="label">QUICK SEARCH</div>
+    <div class="chips">${SUGG.map(s => `<a class="chip" href="#search" data-q="${s}">${ic("search", 'style="width:1em;height:1em"')}${s}</a>`).join("")}</div>`;
 }
 
 function vNow() {
   const card = (s, feat) => `<a class="card ${feat ? "feature tint" : ""}" data-c="now" href="#s-${s.id}"><span class="ic tint" data-c="now">${ic(s.icon)}</span>
     <span class="tx"><b>${esc(s.title)}</b><span class="s">${esc(s.short)}</span></span>${ic("chev", 'class="i chev"')}</a>`;
   const g = k => D.situations.filter(s => s.group === k && !s.featured);
-  return `<h1>What's happening?</h1><p class="lead">Start with the first hour, then pick what fits.</p>
+  return `<h1>What's happening?</h1>
     <div class="toolbar"><a class="tool call" href="#call">${ic("phone")}Emergency numbers</a></div>
     <div class="grid">${D.situations.filter(s => s.featured).map(s => card(s, true)).join("")}</div>
     <h2 class="grouph">Something's wrong at home</h2><div class="grid">${g("trouble").map(s => card(s)).join("")}</div>
@@ -6679,7 +6690,7 @@ function vLong() {
     <span class="tx"><b>${esc(s.title)}</b><span class="s">${esc(s.short)}</span></span>${ic("chev", 'class="i chev"')}</a>`;
   const tcard = t => { const tp = prog(t); return `<a class="card" data-c="${t.color}" href="#t-${t.id}"><span class="ic tint">${ic(t.icon)}</span>
       <span class="tx"><b>${esc(t.title)}</b><span class="s">${esc(t.blurb)}</span>${tp.n ? meter(tp) + `<div class="ml">${tp.d} of ${tp.n} done</div>` : ""}</span></a>`; };
-  return `<h1>It's lasting weeks or months</h1><p class="lead">The goal shifts from using up supplies to making them last, producing your own, and working with your neighbors. Pick where you are.</p>
+  return `<h1>It's lasting weeks or months</h1><p class="lead">Make supplies last, grow your own, and work with neighbors.</p>
     <div class="grid">${D.situations.filter(s => s.group === "long").map(card).join("")}</div>
     <h2 class="grouph">Get ready for the long haul</h2>
     <div class="grid">${["garden", "community", "library"].map(id => tcard(T(id))).join("")}</div>
@@ -6696,9 +6707,10 @@ function shoppingItems() {
 }
 function vPrepare() {
   const p = allProg(), list = shoppingItems().reduce((a, g) => a + g.rows.length, 0), due = dueCount();
-  return `<h1>Getting ready</h1><p class="lead">Check things off as you get them. You're ${p.n ? Math.round(100 * p.d / p.n) : 0}% ready overall.</p>
+  return `<h1>Getting ready</h1><p class="lead">${p.n ? Math.round(100 * p.d / p.n) : 0}% ready.</p>
   <div class="toolbar">
     <a class="hh" href="#info" data-sec="household">${ic("people")}Amounts for ${people()} ${people() === "1" ? "person" : "people"} <span>Change</span></a>
+    <a class="tool" href="${ANS && ANS.done ? "#myplan" : "#quiz"}">${ic("prep")}${ANS && ANS.done ? "Your Ready Plan" : "Ready Check"}</a>
     <a class="tool" href="#list">${ic("list")}Shopping list <span class="n">${list}</span></a>
     <a class="tool" href="#t-library">${ic("book")}Free library</a>
     <a class="tool ${overdueCount() ? "due" : ""}" href="#t-plan" data-sec="upkeep">${ic("calendar")}Upkeep <span class="n">${overdueCount() ? overdueCount() + " due" : due + " to do"}</span></a>
@@ -6710,6 +6722,7 @@ function vPrepare() {
 
 const blurb = t => t.id === "food" && factor() !== 1 ? `A shopping list for your household of ${people()} for 1 month.` : t.blurb;
 function vTopic(t) {
+  if (t.id === "food") return vFood(t);
   let html = vTopicRaw(t);
   if (factor() !== 1) html = html.replace("4 people? Buy 4 times the amount. 3 months? Buy 3 times.", `Amounts here already include your household of ${people()}. For 3 months, buy 3 times.`)
                                  .replace("Every amount feeds <b>one adult for one month</b>", "Amounts are for <b>one month</b>").replace("about 2,600 calories a day", "about 2,600 calories per adult a day");
@@ -6746,7 +6759,7 @@ function vCall() {
   const mine = PHONE_FIELDS.filter(f => digits(fields[f] || ""));
   const row = (label, num, red) => `<div class="callrow"><b>${esc(label)}</b><span class="num">${esc(num)}</span>
     <a class="callbtn ${red ? "red" : ""}" href="tel:${num.replace(/[^\d+]/g, "")}">${ic("phone")}Call</a></div>`;
-  return `<h1>Emergency numbers</h1><p class="lead">Tap to call. If calls don't go through, text 911 where available.</p>
+  return `<h1>Emergency numbers</h1><p class="lead">If calls fail, text 911.</p>
     <div class="list">${CALL.map(([l, n, r]) => row(l, n, r)).join("")}</div>
     <h2>Our numbers</h2>
     ${mine.length ? `<div class="list">${mine.map(f => row(f + (fields[f].replace(digits(fields[f]), "").trim() ? ": " + fields[f].replace(digits(fields[f]), "").trim() : ""), digits(fields[f]))).join("")}</div>`
@@ -6800,21 +6813,222 @@ function vInfo() {
   <div class="list">${step("a", "Adults and teens", "Count as 1 each")}${step("c", "Children 4 to 12", "Count as 3/4 each")}${step("s", "Children under 4", "Count as 1/2 each")}</div>
   <p class="note" id="hhnote">Amounts in the app are set for about ${people()} ${people() === "1" ? "person" : "people"}.</p>
   <h2>Family information</h2><div class="fields">${FIELDS.map((f, i) => `<div class="field"><label for="f${i}">${esc(f)}</label><input id="f${i}" data-f="${esc(f)}" value="${esc(fields[f] || "")}" placeholder="${HINT[f] || ""}" autocomplete="off"></div>`).join("")}</div>
-  <p class="note">Phone numbers you add here show up on the Emergency numbers screen.</p>
+  
   <h2>How ready we are</h2><div class="list">${D.topics.map(t => { const p = prog(t);
     return `<a class="rd" data-c="${t.color}" href="#t-${t.id}"><b><i></i>${esc(t.title)}</b><span>${p.d === p.n && p.n ? "Ready ✔" : `${p.d} of ${p.n}`}</span>${meter(p)}</a>`; }).join("")}</div>
+  <h2>Your Ready Plan</h2><div class="list"><a class="setting" href="${ANS && ANS.done ? "#myplan" : "#quiz"}"><b>${ANS && ANS.done ? "See your Ready Plan" : "Take the Ready Check"}</b><span class="linkbtn">${ANS && ANS.done ? "Open" : "Start"}</span></a>${ANS && ANS.done ? `<a class="setting" href="#quiz"><b>Change my answers</b><span class="linkbtn">Change</span></a>` : ""}</div>
   <h2>Put it on your home screen</h2>
   <ol class="steps">
     <li><b>iPhone or iPad:</b> open this in Safari, tap the Share button (square with an arrow), then tap <b>Add to Home Screen</b>.</li>
     <li><b>Android:</b> open this in Chrome, tap the three dots in the top corner, then tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
-    <li><b>Works with no internet:</b> once it's on your home screen, it keeps working with no internet. You can also save a file copy for a USB drive or a computer: <a href="https://danknowsaguy.org/prepping/ready-at-home.html" download style="text-decoration:underline">download the offline copy</a>.</li>
+    <li><b>Works with no internet:</b> once it's on your home screen, it keeps working with no internet. You can also save a file copy for a USB drive or a computer: <a href="https://danknowsaguy.org/prepping/ready-plus.html" download style="text-decoration:underline">download the offline copy</a>.</li>
   </ol>
   <p class="note">This version was updated ${APPVER}. Get the newest version at danknowsaguy.org/prepping.</p>
   <h2>Settings</h2><div class="list">
     <div class="setting"><b>Text size</b><div class="seg">${[18, 20, 23, 26].map((z, i) => `<button data-fs="${z}" class="${S.fs === z ? "on" : ""}" style="font-size:${14 + i * 3}px">A</button>`).join("")}</div></div>
     <div class="setting"><b>Screen</b><div class="seg">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => `<button data-th="${v}" class="${S.theme === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
     <div class="setting"><b>Checkmarks</b><button class="linkbtn" id="reset">Clear all checkmarks</button></div>
-  </div><p class="note">Dark screen is easier to read at night and saves battery on most phones.</p>`;
+  </div>`;
+}
+
+// food: days of food for the people you feed
+const KCAL_DAY = 2000;
+let FS = store.get("rah-food", null) || { p: Math.max(1, Math.round(factor())), pan: 0, q: {} };
+const saveFS = () => store.set("rah-food", FS);
+const fdays = n => n >= 1 ? Math.round(n) : n > 0 ? "<1" : 0;
+function foodTotal() { let d = FS.pan; T("food").sections.forEach(s => walk(s.blocks, b => { if (b.type === "items") b.items.forEach(it => { if (it.kcal) d += (FS.q[it.id] || 0) * it.kcal / KCAL_DAY / FS.p; }); })); return d; }
+function fpos(d) { return Math.min(100, d <= 14 ? d / 14 * 25 : d <= 30 ? 25 + (d - 14) / 16 * 25 : 50 + (d - 30) / 60 * 50); }
+function foodSticky() { const d = Math.round(foodTotal());
+  return `<div class="fsticky" id="fsticky"><div class="fsl">Days Ready</div><div class="fsn"><b>${d}</b> day${d === 1 ? "" : "s"} of food <span>for ${FS.p} ${FS.p === 1 ? "person" : "people"}</span></div>
+    <div class="fbar"><i style="width:${fpos(d)}%"></i><s style="left:25%"></s><s style="left:50%"></s></div>
+    <div class="fticks"><span style="left:25%">2 weeks</span><span style="left:50%">1 month</span><span style="left:100%">3 months</span></div></div>`; }
+function foodRow(it) { const n = FS.q[it.id] || 0, each = it.kcal / KCAL_DAY / FS.p;
+  return `<div class="frow ${n ? "done" : ""}" id="i-${it.id}"><div class="fnm"><b>${esc(it.name)}</b><span>${esc(it.unit)}</span></div>
+    <span class="tag DAYS">+${fdays(each)} day${each >= 1.5 ? "s" : ""} each</span>
+    <div class="stepper sm"><button data-fq="${it.id}" data-d="-1" aria-label="One less">−</button><output>${n}</output><button data-fq="${it.id}" data-d="1" aria-label="One more">+</button></div></div>`; }
+function vFood(t) {
+  return `<div data-c="${t.color}"><div class="band tint"><span class="ic">${ic(t.icon)}</span><div><h1>Food</h1><p>See how many days of food you have, and what each thing you buy adds.</p></div></div>
+    <div class="fsetup">
+      <div class="fset"><b>People to feed</b><div class="stepper"><button data-fp="-1" aria-label="Fewer people">−</button><output>${FS.p}</output><button data-fp="1" aria-label="More people">+</button></div></div>
+      <div class="fset"><b>Days of food you already have</b><div class="stepper"><button data-fpan="-1" aria-label="One less day">−</button><output>${FS.pan}</output><button data-fpan="1" aria-label="One more day">+</button></div></div>
+    </div>
+    ${foodSticky()}
+    ${t.sections.map(s => `<section data-sec="${s.id}"><h2 id="h-${s.id}">${esc(s.title)}</h2>${s.blocks.map(block).join("")}</section>`).join("")}</div>`; }
+function wireFood() {
+  const redraw = () => { const y = window.scrollY; $app.innerHTML = vFood(T("food")); wire(T("food")); wireFood(); window.scrollTo(0, y); };
+  $app.querySelectorAll("[data-fp]").forEach(b => b.onclick = () => { FS.p = Math.max(1, Math.min(20, FS.p + +b.dataset.fp)); saveFS(); redraw(); });
+  $app.querySelectorAll("[data-fpan]").forEach(b => b.onclick = () => { FS.pan = Math.max(0, Math.min(365, FS.pan + +b.dataset.fpan)); saveFS(); redraw(); });
+  $app.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => { const id = b.dataset.fq, n = Math.max(0, Math.min(99, (FS.q[id] || 0) + +b.dataset.d));
+    FS.q[id] = n; if (n) checks["p:" + id] = 1; else delete checks["p:" + id]; saveChecks(); saveFS(); redraw(); });
+}
+// ---------- my plan: questions and plan engine ----------
+const LV = [{"id": "wstore","name": "Water storage","topic": "water","lv": {"free": {"t": "Fill clean containers you already have, date them","c": "$0","lo": 0,"hi": 0},"good": {"t": "Jugs with spigots (7 gal) for 2 weeks, bathtub bladder","c": "$80 to $120","lo": 80,"hi": 120},"better": {"t": "55-gallon drums with pump and wrench, or stackable bricks","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Food-grade 275-gallon tote with cover, adapter, 12-volt pump","c": "$200 to $400 used, $600+ new","lo": 200,"hi": 400},"major": {"t": "Rain catchment with gutters, first-flush, and 1,000+ gallon cistern","c": "$2,000 to $8,000","lo": 2000,"hi": 8000}}},{"id": "wtreat","name": "Water treatment","topic": "water","lv": {"free": {"t": "Plain bleach you have, boiling","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fresh unscented bleach, dropper, Sawyer Squeeze per person","c": "$50 to $80","lo": 50,"hi": 80},"better": {"t": "Countertop gravity filter with carbon, Micropur tablets","c": "$150 to $350","lo": 150,"hi": 350},"best": {"t": "Gravity filter plus spare elements, travel kit (bags, carbon add-on, GRAYL)","c": "$400 to $600","lo": 400,"hi": 600},"major": {"t": "Whole-house filtration with UV for a well","c": "$1,500 to $4,000 installed","lo": 1500,"hi": 4000}}},{"id": "medical","name": "Medical and medicine","topic": "health","lv": {"free": {"t": "List of medicines and doses, doctor and pharmacy numbers in the app","c": "$0","lo": 0,"hi": 0},"good": {"t": "First aid kit, pain relievers, tourniquet, 2 weeks of medicines","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Trauma kit, 30 days of medicines (ask doctor about 90-day fills), thermometer, blood pressure cuff","c": "$150 to $300","lo": 150,"hi": 300},"best": {"t": "Stop the Bleed or first aid class, 90 days of medicines, fridge medicine cooler","c": "$300 to $600","lo": 300,"hi": 600},"major": {"t": "Backup power sized for medical devices (see Power)","c": "see Power","lo": null,"hi": null}}},{"id": "power","name": "Power and light","topic": "power","lv": {"free": {"t": "Find flashlights and batteries, charge everything before storms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Headlamp per person, lanterns, power bank per phone","c": "$60 to $120","lo": 60,"hi": 120},"better": {"t": "Battery power station (about 1,000 Wh)","c": "$400 to $800","lo": 400,"hi": 800},"best": {"t": "Power station plus solar panels, or dual-fuel generator with fuel stored safely and CO alarms","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"major": {"t": "Standby generator with transfer switch, or solar with home battery","c": "$8,000 to $30,000+","lo": 8000,"hi": 30000}}},{"id": "food","name": "Food","topic": "food","lv": {"free": {"t": "Count your pantry. In the Food topic, enter about how many days the food you already have would last.","c": "$0","lo": 0,"hi": 0},"good": {"t": "Start of the Food list: rice, dried beans, cooking oil, and sugar. About 2 weeks of food for your household.","c": "$20 to $40 per person","lo": 20,"hi": 40},"better": {"t": "The rest of the Food list. Together that makes 1 month of food for your household.","c": "$250 to $400 per person","lo": 250,"hi": 400},"best": {"t": "Buy the Food list 3 times over (3 months), packed in buckets with Mylar bags and oxygen absorbers.","c": "$700 to $1,200 per person","lo": 700,"hi": 1200},"major": {"t": "6 to 12 months stored, plus a garden (see Growing food)","c": "$2,000+ per person","lo": 2000,"hi": 2000}}},{"id": "sanitation","name": "Sanitation","topic": "health","lv": {"free": {"t": "Trash bags and a bucket you have","c": "$0","lo": 0,"hi": 0},"good": {"t": "Bucket toilet kit with bags and kitty litter, wipes, hand sanitizer","c": "$40 to $70","lo": 40,"hi": 70},"better": {"t": "Extra supplies for 1 month, bleach for cleaning","c": "$80 to $150","lo": 80,"hi": 150},"best": {"t": "Composting toilet","c": "$900 to $1,200","lo": 900,"hi": 1200},"major": {"t": "Septic-safe backup plan or outhouse (check local rules)","c": "varies","lo": null,"hi": null}}},{"id": "heat","name": "Heat and cooling","topic": "power","lv": {"free": {"t": "Pick one room to keep warm, blankets, close off other rooms","c": "$0","lo": 0,"hi": 0},"good": {"t": "Sleeping bags rated cold, hand warmers, battery fans","c": "$100 to $200","lo": 100,"hi": 200},"better": {"t": "Indoor-safe propane heater, fuel, CO alarm","c": "$200 to $350","lo": 200,"hi": 350},"best": {"t": "Wood stove (check insurance) or power station that runs a fan and electric blanket","c": "$1,500 to $5,000","lo": 1500,"hi": 5000},"major": {"t": "Whole-home backup heat on the standby generator","c": "with generator","lo": null,"hi": null}}},{"id": "cooking","name": "Cooking","topic": "power","lv": {"free": {"t": "Foods that need no cooking","c": "$0","lo": 0,"hi": 0},"good": {"t": "Butane camp stove with fuel (outdoors or well vented)","c": "$40 to $80","lo": 40,"hi": 80},"better": {"t": "Propane camp stove, larger tank, lighters, manual can opener","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Outdoor rocket stove or grill with backup fuel, pressure cooker to save fuel","c": "$200 to $400","lo": 200,"hi": 400},"major": {"t": "Outdoor kitchen with wood or propane","c": "$1,000+","lo": 1000,"hi": 1000}}},{"id": "comms","name": "Communication and news","topic": "comms","lv": {"free": {"t": "Family contact list in the app, out-of-town contact","c": "$0","lo": 0,"hi": 0},"good": {"t": "Hand-crank weather radio","c": "$30 to $60","lo": 30,"hi": 60},"better": {"t": "Two-way radios (GMRS or FRS) for family","c": "$80 to $200","lo": 80,"hi": 200},"best": {"t": "GMRS license and base station, neighborhood channel","c": "$250 to $500","lo": 250,"hi": 500},"major": {"t": "Ham radio license and station","c": "$500 to $2,000","lo": 500,"hi": 2000}}},{"id": "docs","name": "Documents and cash","topic": "comms","lv": {"free": {"t": "Photos of IDs and insurance on your phone, list of accounts","c": "$0","lo": 0,"hi": 0},"good": {"t": "Cash in small bills (2 weeks of basics), fireproof pouch","c": "$25 plus cash","lo": 25,"hi": 25},"better": {"t": "Encrypted USB drive with documents, copies in go-bags","c": "$40 to $80","lo": 40,"hi": 80},"best": {"t": "Fireproof safe, home inventory video","c": "$150 to $400","lo": 150,"hi": 400},"major": {"t": "Safe bolted down in a safe room","c": "with Home security","lo": null,"hi": null}}},{"id": "gobag","name": "Go-bag and leaving","topic": "leave","lv": {"free": {"t": "Plan where you'd go and two ways to get there","c": "$0","lo": 0,"hi": 0},"good": {"t": "Backpack per person with water, food, light, first aid","c": "$60 to $120 each","lo": 60,"hi": 120},"better": {"t": "Car kit, paper maps, full tank habit","c": "$100 to $200","lo": 100,"hi": 200},"best": {"t": "Complete bags with water filter, shelter, medicines, cash","c": "$250 to $400 each","lo": 250,"hi": 400},"major": {"t": "Second location stocked (family or land)","c": "varies","lo": null,"hi": null}}},{"id": "security","name": "Home security","topic": "security","lv": {"free": {"t": "Know your neighbors, lock routine, porch light habit","c": "$0","lo": 0,"hi": 0},"good": {"t": "Door reinforcement kit, motion lights","c": "$60 to $150","lo": 60,"hi": 150},"better": {"t": "Security film on ground-floor glass, cameras with battery backup","c": "$200 to $500","lo": 200,"hi": 500},"best": {"t": "Solid core doors, upgraded locks, safe room setup","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Storm shelter or hardened safe room","c": "$5,000 to $20,000","lo": 5000,"hi": 20000}}},{"id": "well","name": "Water access for wells","topic": "water","lv": {"free": {"t": "Know your pump size and starting watts (ask a well company)","c": "$0","lo": 0,"hi": 0},"good": {"t": "Fill tub and jugs before storms (uses Water storage)","c": "$0","lo": 0,"hi": 0},"better": {"t": "Generator sized to start the pump, with safe hookup","c": "$1,000 to $2,500","lo": 1000,"hi": 2500},"best": {"t": "Hand pump installed beside the electric pump","c": "$1,500 to $3,500 installed","lo": 1500,"hi": 3500},"major": {"t": "Solar well pump system with battery","c": "$5,000 to $15,000","lo": 5000,"hi": 15000}}},{"id": "grow","name": "Growing food","topic": "garden","lv": {"free": {"t": "Save seeds, start a few pots","c": "$0","lo": 0,"hi": 0},"good": {"t": "Seeds, soil, two raised beds","c": "$100 to $250","lo": 100,"hi": 250},"better": {"t": "Canning gear, more beds, fruit trees","c": "$300 to $700","lo": 300,"hi": 700},"best": {"t": "Small flock of hens with coop","c": "$800 to $2,000","lo": 800,"hi": 2000},"major": {"t": "Greenhouse, root cellar, larger livestock","c": "$5,000+","lo": 5000,"hi": 5000}}}];
+LV.forEach(n => Object.values(n.lv).forEach(l => { if (/per person|each/.test(l.c) && l.lo != null) { l.lo *= 2; l.hi *= 2; } }));
+const NEED = id => LV.find(n => n.id === id);
+let ANS = store.get("rah-answers", null);
+const saveAns = () => store.set("rah-answers", ANS);
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const range = l => l.lo == null ? "" : l.lo === 0 ? "No cost" : l.lo === l.hi ? money(l.lo) : money(l.lo) + " to " + money(l.hi);
+const mid = l => l.lo == null ? 0 : (l.lo + l.hi) / 2;
+
+const Q = [
+  { id: "sit", q: "What's going on right now?", opts: [["ready", "Nothing yet, I want to get ready"], ["coming", "A storm or trouble is coming soon"], ["weeks", "It's been going on for weeks"], ["now", "Something's happening now"]] },
+  { id: "home", q: "Where do you live?", opts: [["town", "House in town"], ["country", "House in the country"], ["apt", "Apartment or condo"]] },
+  { id: "water", q: "Where does your water come from?", sub: "Not sure? If you get a water bill, it's city water.", opts: [["city", "City water"], ["well", "A well"], ["unsure", "Not sure"]], skip: a => a.home === "apt" },
+  { id: "power", q: "If the power went out tonight, what would you have?", opts: [["none", "Nothing"], ["lights", "Flashlights and batteries"], ["station", "A battery power station"], ["gen", "A generator"]] },
+  { id: "people", multi: true, q: "Who depends on you?", sub: "Tap all that fit.", opts: [["adults", "Just adults"], ["kids", "Children"], ["older", "Someone older or with health needs"], ["powerhealth", "Someone who needs power for health (oxygen, CPAP, medicine kept cold)"], ["pets", "Pets"]] },
+  { id: "pay", q: "How do you want to do this?", opts: [["monthly", "Little by little, each month"], ["now", "All at once, now"], ["both", "Some now, then some each month"]] },
+  { id: "monthly", q: "About how much each month?", opts: [["0", "Free steps only"], ["50", "Up to $50"], ["150", "Up to $150"], ["500", "Up to $500"], ["800", "More than $500"]], skip: a => a.pay === "now" },
+  { id: "total", q: "About how much in total, now?", opts: [["400", "Under $500"], ["1500", "$500 to $2,000"], ["6000", "$2,000 to $10,000"], ["15000", "More than $10,000"]], skip: a => a.pay === "monthly" },
+  { id: "projects", multi: true, q: "Planning any big projects?", sub: "Tap all that fit, or skip.", opts: [["standby", "Whole-home or standby generator"], ["solar", "Solar with battery backup"], ["wellb", "Well backup (solar pump or hand pump)"], ["catch", "Large water storage or rain catchment"], ["grow", "Food production (garden, chickens, root cellar)"], ["harden", "Safe room or home hardening"]],
+    skip: a => !((a.pay !== "now" && +a.monthly >= 800) || (a.pay !== "monthly" && +a.total >= 6000)) },
+  { id: "pbudget", q: "About how much for those projects?", opts: [["4000", "Under $5,000"], ["10000", "$5,000 to $15,000"], ["30000", "$15,000 to $50,000"], ["60000", "$50,000 or more"]], skip: a => Q.find(x => x.id === "projects").skip(a) || !(a.projects && a.projects.length) },
+];
+const PROJ = {
+  standby: { t: "Standby generator with transfer switch", lo: 8000, hi: 15000, who: "A licensed electrician and a generator dealer", need: "power" },
+  solar: { t: "Solar with a home battery", lo: 15000, hi: 40000, who: "A licensed solar installer (get 3 quotes)", need: "power" },
+  wellb: { t: "Well backup: hand pump or solar well pump", lo: 1500, hi: 15000, who: "A licensed well company", need: "well" },
+  catch: { t: "Rain catchment with a cistern", lo: 2000, hi: 8000, who: "A rainwater or plumbing contractor", need: "wstore" },
+  grow: { t: "Food production: beds, hens, root cellar or greenhouse", lo: 1000, hi: 10000, who: "Your county extension office for free advice", need: "grow" },
+  harden: { t: "Safe room or home hardening", lo: 5000, hi: 20000, who: "A licensed contractor (FEMA safe room plans are free)", need: "security" },
+};
+const visibleQ = a => Q.filter(q => !(q.skip && q.skip(a)));
+
+let qa = {}, qi = 0;
+function vQuiz() {
+  const vq = visibleQ(qa), q = vq[qi], n = qa.sit === "ready" || !qa.sit ? vq.length : 1;
+  const sel = q.multi ? (qa[q.id] || []) : [qa[q.id]];
+  return `<div class="quiz"><p class="qstep">${qi === 0 ? "Ready Check" : `Question ${qi + 1} of ${n}`}</p>
+    <div class="qbar"><i style="width:${Math.round(100 * qi / n)}%"></i></div>
+    <h1>${esc(q.q)}</h1>${q.sub ? `<p class="lead">${esc(q.sub)}</p>` : ""}
+    <div class="qopts">${q.opts.map(([v, l]) => `<button class="qo ${sel.includes(v) ? "on" : ""}" data-v="${v}" aria-pressed="${sel.includes(v)}">${q.multi ? `<span class="qbox">${ic("check")}</span>` : ""}<span>${esc(l)}</span></button>`).join("")}</div>
+    <div class="qnav">${qi > 0 ? `<button class="qb" id="qback">${ic("back")}Back</button>` : "<span></span>"}
+      ${q.multi ? `<button class="qb main" id="qnext">${(qa[q.id] || []).length ? "Next" : "Skip"} ${ic("chev")}</button>` : ""}</div></div>`;
+}
+function wireQuiz() {
+  const vq = visibleQ(qa), q = vq[qi];
+  const next = () => {
+    if (q.id === "sit" && qa.sit !== "ready") { ANS = { ...(ANS || {}), sit: qa.sit }; saveAns();
+      location.hash = { coming: "s-storm-coming", weeks: "long", now: "now" }[qa.sit]; return; }
+    const v2 = visibleQ(qa);
+    if (qi + 1 >= v2.length) { ANS = { done: Date.now() }; v2.forEach(x => { if (qa[x.id] != null) ANS[x.id] = qa[x.id]; }); saveAns(); location.hash = "myplan"; return; }
+    qi++; renderQuiz();
+  };
+  $app.querySelectorAll(".qo").forEach(b => b.onclick = () => {
+    const v = b.dataset.v;
+    if (q.multi) { const s = new Set(qa[q.id] || []); s.has(v) ? s.delete(v) : s.add(v);
+      if (q.id === "people" && v === "adults" && s.has("adults")) ["kids", "older", "powerhealth", "pets"].forEach(x => s.delete(x));
+      if (q.id === "people" && v !== "adults") s.delete("adults");
+      qa[q.id] = [...s]; renderQuiz(); }
+    else { qa[q.id] = v; next(); }
+  });
+  const nb = document.getElementById("qnext"); if (nb) nb.onclick = next;
+  const bb = document.getElementById("qback"); if (bb) bb.onclick = () => { qi = Math.max(0, qi - 1); renderQuiz(); };
+}
+
+function renderQuiz() { $app.innerHTML = vQuiz(); wireQuiz(); window.scrollTo(0, 0); }
+
+// ---------- engine ----------
+function buildPlan(a) {
+  const well = a.water === "well" || (a.water === "unsure" && a.home === "country");
+  const ppl = a.people || [];
+  const apt = a.home === "apt";
+  // need order
+  let order = ["wstore", "wtreat", "medical", "power", "food", "sanitation", "heat", "cooking", "comms", "docs", "gobag", "security", "grow"];
+  if (well) order.splice(1, 0, "well");
+  const bump = (id, to) => { order = order.filter(x => x !== id); order.splice(to, 0, id); };
+  if (ppl.includes("older")) bump("medical", 1);
+  if (a.power === "none") bump("power", Math.min(2, order.length));
+  if (ppl.includes("powerhealth")) bump("power", 0);
+  if (apt) bump("gobag", 5);
+  // owned power level
+  const owned = { none: -1, lights: 0, station: 1, gen: 2 }[a.power] ?? -1;
+  const LEVELS = ["good", "better", "best"];
+  const item = (id, lvl) => {
+    const n = NEED(id); let l = { ...n.lv[lvl] };
+    if (apt && id === "wstore" && lvl === "best") return null;
+    if (apt && id === "power" && lvl === "best") l = { t: "Power station plus solar panels (no generator in an apartment)", lo: 1000, hi: 2000 };
+    if (apt && id === "heat" && lvl === "better") l = { t: "Electric blanket and fan you can run from a power station. Gas heaters only if your building allows them.", lo: 60, hi: 150 };
+    if (apt && id === "heat" && lvl === "best") return null;
+    if (apt && id === "grow" && lvl === "best") l = { t: "Vegetables and herbs in containers on a balcony or window", lo: 50, hi: 150 };
+    if (id === "power" && LEVELS.indexOf(lvl) <= owned) return null;
+    if (l.lo == null) return null;
+    let extra = [];
+    if (id === "food" && lvl === "good" && ppl.includes("kids")) { extra.push("formula, diapers, and kid-friendly food"); l.lo += 40; l.hi += 80; }
+    if (id === "food" && lvl === "good" && ppl.includes("pets")) { extra.push("2 weeks of pet food and water"); l.lo += 25; l.hi += 50; }
+    if (id === "medical" && lvl === "good" && ppl.includes("kids")) extra.push("children's fever and allergy medicine");
+    if (id === "power" && lvl === "better" && ppl.includes("powerhealth")) l.t = "Battery power station sized to run the medical device for at least 2 days (check the device's watts)";
+    return { id, lvl, name: n.name, topic: n.topic, t: l.t + (extra.length ? ". Plus " + extra.join(", ") + "." : ""), lo: l.lo, hi: l.hi, cost: mid(l) };
+  };
+  // free steps
+  const free = order.map(id => { const l = NEED(id).lv.free; return { id, name: NEED(id).name, topic: NEED(id).topic, t: l.t }; });
+  if (ppl.includes("powerhealth")) free.unshift({ id: "power", name: "Medical power", topic: "power", t: "Call your power company and ask to be added to its medical priority list." });
+  if (a.power === "gen") free.splice(1, 0, { id: "power", name: "Generator safety", topic: "power", t: "Store fuel safely, put a carbon monoxide alarm on every floor, and run the generator outdoors only, 20 feet from doors and windows." });
+  // purchase sequence: urgent first, then every need at good, then better, then best
+  let seq = [];
+  const push = x => { if (x && !seq.some(s => s.id === x.id && s.lvl === x.lvl)) seq.push(x); };
+  if (ppl.includes("powerhealth")) { push(item("power", "good")); push(item("power", "better")); }
+  // core needs at Good first, then urgent upgrades, then the rest at Good, then Better and Best
+  const core = order.slice(0, 6);
+  core.forEach(id => push(item(id, "good")));
+  if (ppl.includes("older")) push(item("medical", "better"));
+  if (a.home === "country") ["wstore", "food", "medical"].forEach(id => push(item(id, "better")));
+  LEVELS.forEach(lvl => order.forEach(id => { if (id === "grow" && lvl !== "good" && a.home === "town") return; push(item(id, lvl)); }));
+  seq = seq.filter(s => s.cost > 0);
+  // spend
+  const monthly = +(a.monthly || 0), total = +(a.total || 0);
+  const nowList = [], months = []; let i = 0, left = total;
+  if (total) { while (i < seq.length && seq[i].cost <= left) { left -= seq[i].cost; nowList.push(seq[i]); i++; }
+    // skip expensive item for cheaper later ones (still in order)
+    for (let j = i; j < seq.length; j++) if (seq[j].cost <= left && seq[j].lvl === "good") { left -= seq[j].cost; nowList.push(seq.splice(j, 1)[0]); j--; }
+  }
+  if (monthly) {
+    let bank = 0, m = [];
+    while (i < seq.length && months.length < 24) {
+      bank += monthly; m = [];
+      while (i < seq.length && seq[i].cost <= bank) { bank -= seq[i].cost; m.push(seq[i]); i++; }
+      months.push(m);
+    }
+  }
+  const rest = seq.slice(i);
+  const projects = (a.projects || []).map(p => ({ ...PROJ[p], key: p }));
+  const rel = p => (p.key === "wellb" && well ? 0 : 5) + (["standby", "solar"].includes(p.key) && ppl.includes("powerhealth") ? -1 : 0) + (p.key === "grow" ? 6 : 0) + order.indexOf(p.need) * 0.1;
+  projects.sort((x, y) => rel(x) - rel(y));
+  let pb = +(a.pbudget || 0); projects.forEach(p => { const c = (p.lo + p.hi) / 2; p.fits = c <= pb; if (p.fits) pb -= c; });
+  const topics = [...new Set(order.map(id => NEED(id).topic).concat(["plan", "family", "house", "community", "library"]))];
+  return { well, apt, goal: a.home === "country" ? "30 days" : "2 weeks", free, nowList, nowSpent: total - left, months, rest, projects, topics, monthly, total };
+}
+
+const LVL_NAME = { good: "Good", better: "Better", best: "Best" };
+function planRow(x) {
+  return `<a class="pr" data-c="${T(x.topic) ? T(x.topic).color : "plan"}" href="#t-${x.topic}"><span class="pl ${x.lvl || "free"}">${x.lvl ? LVL_NAME[x.lvl] : "No cost"}</span>
+    <span class="pt"><b>${esc(x.name)}</b><span>${esc(x.t)}</span></span>${x.lo != null ? `<span class="pc">${range(x)}</span>` : ""}</a>`;
+}
+function vMyPlan() {
+  if (!ANS || !ANS.done) return `<h1>Your Ready Plan</h1><p class="lead">6 quick questions. Get your steps in order, with costs.</p>
+    <a class="startq" href="#quiz">${ic("list")}Start the Ready Check</a>`;
+  const P = buildPlan(ANS), sum = arr => arr.reduce((s, x) => s + x.cost, 0);
+  const label = (qid) => { const q = Q.find(x => x.id === qid), v = ANS[qid]; if (v == null) return ""; return [].concat(v).map(x => (q.opts.find(o => o[0] === x) || [, ""])[1]).join(", "); };
+  const facts = [label("home"), P.apt ? "City water" : label("water"), "Power: " + label("power"), label("people")].filter(Boolean);
+  let h = `<h1>Your Ready Plan</h1><p class="lead">Your first goal: <b>${P.goal}</b> on your own. Then 3 months.</p>
+    <div class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}<a href="#quiz" class="chg">Change answers</a></div>
+    <div class="toolbar noprint"><button class="tool" id="printplan">${ic("list")}Print or save my plan</button></div>
+    <h2>This week, no cost</h2><div class="plist">${P.free.slice(0, 6).map(planRow).join("")}</div>`;
+  if (P.nowList.length) h += `<h2>Buy now <small>about ${money(P.nowSpent)}</small></h2><div class="plist">${P.nowList.map(planRow).join("")}</div>`;
+  if (P.months.length) {
+    const shown = P.months.slice(0, 12);
+    h += `<h2>Month by month <small>${money(P.monthly)} a month</small></h2>` + shown.map((m, k) => `<div class="month"><h3>Month ${k + 1}${m.length ? ` <small>about ${money(sum(m))}</small>` : ""}</h3>
+      ${m.length ? `<div class="plist">${m.map(planRow).join("")}</div>` : `<p class="note" style="margin:0 0 10px">Save this month for the next item.</p>`}</div>`).join("");
+    if (P.months.length > 12) h += `<p class="note">The plan continues for ${P.months.length - 12} more months at this pace.</p>`;
+  }
+  if (!ANS.monthly && !ANS.total || ANS.monthly === "0" && !ANS.total) h += ``;
+  if (P.rest.length && (+ANS.monthly === 0)) h += `<h2>Next, when you can</h2><div class="plist">${P.rest.slice(0, 8).map(planRow).join("")}</div>`;
+  if (P.projects.length) h += `<h2>Big projects, in order</h2><p class="note" style="margin-top:-6px">After the basics above.</p>
+    <div class="plist">${P.projects.map((p, k) => `<div class="pr"><span class="pl major">${k + 1}</span><span class="pt"><b>${esc(p.t)}</b><span>Who to call: ${esc(p.who)}${p.fits ? "" : ". Likely past your project budget, plan it for later."}</span></span><span class="pc">${money(p.lo)} to ${money(p.hi)}</span></div>`).join("")}</div>`;
+  h += `<h2>Your topics, in order</h2><div class="grid">${P.topics.filter(T).map(id => { const t = T(id), tp = prog(t);
+    return `<a class="card" data-c="${t.color}" href="#t-${t.id}"><span class="ic tint">${ic(t.icon)}</span><span class="tx"><b>${esc(t.title)}</b><span class="s">${esc(t.blurb)}</span>${tp.n ? meter(tp) + `<div class="ml">${tp.d} of ${tp.n} done</div>` : ""}</span></a>`; }).join("")}</div>
+    <p class="note">Rough costs for 2 people. Assumes Southeast weather.</p>`;
+  return h;
 }
 
 // ---------- router ----------
@@ -6840,9 +7054,12 @@ function route() {
   if (h === "long") { chrome("home", "Weeks or months", "home"); $app.innerHTML = vLong(); return; }
   if (h.startsWith("t-") && T(h.slice(2))) {
     const t = T(h.slice(2)); chrome("prepare", t.title, "prepare"); $app.innerHTML = vTopic(t); wire(t);
+    if (t.id === "water" && ANS && ANS.done) { const d = document.getElementById(ANS.water === "well" ? "a-private-well" : "a-city-water-at-home"); if (d) d.open = true; }
     $app.querySelectorAll(".jump button").forEach(b => b.onclick = () => document.getElementById("h-" + b.dataset.j).scrollIntoView({ behavior: "smooth", block: "start" }));
-    focusAfter(); return;
+    if (t.id === "food") wireFood(); focusAfter(); return;
   }
+  if (h === "quiz") { chrome("prepare", "Ready Check", "prepare"); qa = ANS ? { ...ANS } : {}; delete qa.done; qi = 0; renderQuiz(); return; }
+  if (h === "myplan") { chrome("prepare", "Your Ready Plan", "prepare"); $app.innerHTML = vMyPlan(); const pp = document.getElementById("printplan"); if (pp) pp.onclick = () => { try { window.print(); } catch (e) {} }; return; }
   if (h === "now") { chrome("now"); $app.innerHTML = vNow(); return; }
   if (h === "call") { chrome("now", "Emergency numbers", "now"); $app.innerHTML = vCall(); return; }
   if (h === "prepare") { chrome("prepare"); $app.innerHTML = vPrepare(); return; }
