@@ -149,7 +149,10 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
 
   /* rows */
   .list { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); overflow: hidden; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0 12px; padding: 12px 12px 12px 16px; border-top: 1px solid var(--line); align-items: center; }
+  .row { display: block; padding: 12px 12px 10px 16px; border-top: 1px solid var(--line); }
+  .rbot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .rbot > :first-child { flex: 1; min-width: 0; margin-top: 0; }
+  .rbot .ref { margin-top: 4px !important; }
   .row .q { font-weight: 700; font-size: .95rem; margin-top: 2px; } .row .q .qsub { font-weight: 400; color: var(--text2); margin-left: 6px; }
   .row:first-child { border-top: 0; }
   .row.flash { animation: flash 2.4s ease; }
@@ -357,7 +360,11 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
     .big { min-height: 0; }
     .stats { grid-template-columns: 1fr 1fr 1fr; } .stat b { font-size: 1.25rem; }
     main { padding-left: 12px !important; padding-right: 12px !important; }
-    .row { padding: 10px 8px 10px 14px; }
+    .row { padding: 10px 10px 8px 14px; }
+    .card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 4px; }
+    .card .tx { display: contents; } .card .tx > b { grid-column: 2; grid-row: 1; } .card .tx > :not(b) { grid-column: 1 / -1; }
+    .card .chev { grid-column: 3; grid-row: 1; }
+    .band p { font-size: .95rem; }
     .card { padding: 14px; gap: 12px; min-height: 0; } .card .ic { width: 40px; height: 40px; border-radius: 11px; } .card .ic svg { width: 24px; height: 24px; }
     .band { padding: 14px 16px; gap: 12px; margin-bottom: 12px; } .band .ic { width: 44px; height: 44px; border-radius: 12px; } .band .ic svg { width: 26px; height: 26px; }
     ol.steps li { padding: 12px 14px 12px 46px; } ol.steps li::before { left: 12px; }
@@ -6602,12 +6609,12 @@ function block(b) {
                    (it.url ? `<a class="lk" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkLabel || "Open")} ${ic("ext", 'style="width:.9em;height:.9em"')}</a>` : "");
       const q = qtyHTML(it);
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">
-        <div class="rb"><div class="nm">${esc(it.name)}</div>${it.detail ? `<div class="dt">${esc(it.detail)}</div>` : ""}${it.extra ? `<div class="dt">${esc(it.extra)}</div>` : ""}${q || meta ? `<div class="meta">${q ? `<span class="q">${q}</span>` : ""}${meta}</div>` : ""}</div>
-        ${checkBtn(k, checks[k])}</div>`; }).join("")}</div>`;
+        <div class="nm">${esc(it.name)}</div>${it.detail ? `<div class="dt">${esc(it.detail)}</div>` : ""}${it.extra ? `<div class="dt">${esc(it.extra)}</div>` : ""}
+        <div class="rbot"><div class="meta">${q ? `<span class="q">${q}</span>` : ""}${meta}</div>${checkBtn(k, checks[k])}</div></div>`; }).join("")}</div>`;
     case "steps": return `<div class="list">${b.items.map(st => {
       const on = st.refs.length ? st.refs.every(r => checks["p:" + r]) : !!checks["p:" + st.id];
-      return `<div class="row ${on ? "done" : ""}"><div class="rb"><div class="nm">${esc(st.text)}</div>${st.refs.length ? `<div class="refs">${st.refs.map(refChip).join("")}</div>` : ""}</div>
-        ${`<button class="cb" data-step="${st.id}" data-refs="${st.refs.join(",")}" aria-pressed="${on}" aria-label="Mark done">${ic("check")}</button>`}</div>`; }).join("")}</div>`;
+      return `<div class="row ${on ? "done" : ""}"><div class="nm">${esc(st.text)}</div>
+        <div class="rbot"><div class="refs">${st.refs.map(refChip).join("")}</div>${`<button class="cb" data-step="${st.id}" data-refs="${st.refs.join(",")}" aria-pressed="${on}" aria-label="Mark done">${ic("check")}</button>`}</div></div>`; }).join("")}</div>`;
     case "upkeep": return `<div class="list">${b.items.map(u => { const s = upStatus(u);
       return `<div class="uprow" id="u-${u.id}"><b>${esc(u.text)}</b><span class="st ${s.overdue ? "due" : ""}">${u.label} · ${s.text}</span>
         <button data-up="${u.id}">Done today</button></div>`; }).join("")}</div>`;
