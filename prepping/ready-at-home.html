@@ -8,6 +8,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
 <title>Ready at Home</title>
+<script>
+/* Soft password gate (not encryption). Shown only on the website, never on a downloaded copy. */
+(function(){var ok=false;try{ok=localStorage.getItem("rah-ok")==="1"}catch(e){}
+if(!ok&&/danknowsaguy\.org$|^127\.0\.0\.1$|^localhost$/.test(location.hostname))document.documentElement.classList.add("rah-locked");})();
+</script>
+<style>
+html.rah-locked body>*:not(#rah-gate){display:none!important}
+#rah-gate{display:none}
+html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#f6f5f1;color:#16181a;font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#rah-gate form{width:100%;max-width:420px;background:#fff;border:2px solid #dedbd3;border-radius:20px;padding:28px}
+#rah-gate h1{font-size:1.6rem;margin:0 0 8px;line-height:1.2}
+#rah-gate p{margin:0 0 18px;color:#474c51;font-size:1.05rem;line-height:1.5}
+#rah-gate input{width:100%;min-height:60px;border-radius:14px;border:2px solid #16181a;padding:0 16px;font-size:1.15rem;font-family:inherit}
+#rah-gate button{width:100%;min-height:60px;margin-top:12px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer}
+#rah-gate .err{color:#b0244f;font-weight:700;margin:10px 0 0;min-height:1.4em}
+</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -278,6 +295,17 @@
 </style>
 </head>
 <body>
+<div id="rah-gate"><form id="rah-form" autocomplete="off">
+<h1>Ready at Home</h1><p>Enter the password you were given.</p>
+<input id="rah-pw" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password">
+<button type="submit">Open</button><p class="err" id="rah-err" role="alert"></p></form></div>
+<script>
+document.getElementById("rah-form").addEventListener("submit",function(e){e.preventDefault();
+var v=document.getElementById("rah-pw").value.trim().toLowerCase();
+if(v==="prep"){try{localStorage.setItem("rah-ok","1")}catch(x){}document.documentElement.classList.remove("rah-locked");window.scrollTo(0,0);}
+else{document.getElementById("rah-err").textContent="That's not it. Check the password and try again.";}});
+</script>
+
 <header class="top"><div class="bar" id="bar"></div></header>
 <main id="app"></main>
 <nav class="bottom"><div class="in" id="nav"></div></nav>
