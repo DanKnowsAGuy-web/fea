@@ -1,6 +1,6 @@
 {
-  "name": "Ready at Home",
-  "short_name": "Ready at Home",
+  "name": "Ready Plus",
+  "short_name": "Ready Plus",
   "description": "A plain-language guide to getting your home ready for emergencies.",
   "start_url": "./",
   "scope": "./",
