@@ -6575,7 +6575,7 @@ const overdueCount = () => UPKEEP.filter(u => upStatus(u).overdue).length;
 let tt; function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 1900); }
 
 // ---------- chrome ----------
-const TABS = [["home", "Home", "home"], ["now", "Now", "now"], ["prepare", "Get ready", "prep"], ["search", "Search", "search"], ["info", "My info", "info"]];
+const TABS = [["home", "Home", "home"], ["now", "Emergency", "now"], ["prepare", "Prepare", "prep"], ["search", "Search", "search"], ["info", "My info", "info"]];
 function chrome(tab, title, parent) {
   $nav.innerHTML = TABS.map(([id, label, icn]) => `<a href="#${id}" class="${id === "now" ? "now " : ""}${id === tab ? "on" : ""}" ${id === tab ? 'aria-current="page"' : ""}>${ic(icn)}<span>${label}</span></a>`).join("");
   $bar.innerHTML = title
@@ -6666,15 +6666,9 @@ function vHome() {
   const installed = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone || location.protocol === "file:";
   return `<a class="hero" href="${done ? "#myplan" : "#quiz"}"><span class="ic">${ic("prep")}</span>
       <b>${done ? "Your Ready Plan" : "Get ready"}</b>
-      <span>${done ? `You're ${pct}% ready. See your next steps.` : "Take the Ready Check: 6 quick questions, then your steps in order, with costs."}</span>
+      <span>${done ? `You're ${pct}% ready. See your next steps.` : "Take the Ready Check: a few quick questions, then your steps in order, with costs."}</span>
       ${done ? meter(p) : ""}<span class="go">${done ? "Open my plan" : "Start the Ready Check"} ${ic("chev")}</span></a>
     <a class="row2" href="#prepare">${ic("list")}<span><b>Browse every topic</b><span>Water, food, power, health, and more</span></span>${ic("chev")}</a>
-    <h2 class="hh2">Something happening?</h2>
-    <div class="urgent">
-      <a href="#now" class="u now">${ic("now")}<b>It's happening now</b>${ic("chev")}</a>
-      <a href="#s-storm-coming" class="u">${ic("calendar")}<b>A storm is coming</b>${ic("chev")}</a>
-      <a href="#long" class="u">${ic("calendar")}<b>It's lasting weeks or months</b>${ic("chev")}</a>
-    </div>
     <div class="toolbar" style="margin-top:14px"><a class="tool call" href="#call">${ic("phone")}Emergency numbers</a>
       ${od ? `<a class="tool due" href="#t-plan" data-sec="upkeep">${ic("calendar")}Upkeep due <span class="n">${od}</span></a>` : ""}</div>
     ${installed ? "" : `<div class="keep"><b>Keep it ${phone ? "on your phone" : "offline"}</b>
@@ -6688,7 +6682,7 @@ function vNow() {
   const card = (s, feat) => `<a class="card ${feat ? "feature tint" : ""}" data-c="now" href="#s-${s.id}"><span class="ic tint" data-c="now">${ic(s.icon)}</span>
     <span class="tx"><b>${esc(s.title)}</b><span class="s">${esc(s.short)}</span></span>${ic("chev", 'class="i chev"')}</a>`;
   const g = k => D.situations.filter(s => s.group === k && !s.featured);
-  return `<h1>What's happening?</h1>
+  return `<h1>Emergency guides</h1>
     <div class="toolbar"><a class="tool call" href="#call">${ic("phone")}Emergency numbers</a></div>
     <div class="grid">${D.situations.filter(s => s.featured).map(s => card(s, true)).join("")}</div>
     <h2 class="grouph">Something's wrong at home</h2><div class="grid">${g("trouble").map(s => card(s)).join("")}</div>
@@ -6708,7 +6702,7 @@ function vLong() {
     <span class="tx"><b>${esc(s.title)}</b><span class="s">${esc(s.short)}</span></span>${ic("chev", 'class="i chev"')}</a>`;
   const tcard = t => { const tp = prog(t); return `<a class="card" data-c="${t.color}" href="#t-${t.id}"><span class="ic tint">${ic(t.icon)}</span>
       <span class="tx"><b>${esc(t.title)}</b><span class="s">${esc(t.blurb)}</span>${tp.n ? meter(tp) + `<div class="ml">${tp.d} of ${tp.n} done</div>` : ""}</span></a>`; };
-  return `<h1>It's lasting weeks or months</h1><p class="lead">Make supplies last, grow your own, and work with neighbors.</p>
+  return `<h1>Long haul</h1><p class="lead">Make supplies last, grow your own, and work with neighbors.</p>
     <div class="grid">${D.situations.filter(s => s.group === "long").map(card).join("")}</div>
     <h2 class="grouph">Get ready for the long haul</h2>
     <div class="grid">${["garden", "community", "library"].map(id => tcard(T(id))).join("")}</div>
@@ -6733,9 +6727,10 @@ function vPrepare() {
     <a class="tool" href="#t-library">${ic("book")}Free library</a>
     <a class="tool ${overdueCount() ? "due" : ""}" href="#t-plan" data-sec="upkeep">${ic("calendar")}Upkeep <span class="n">${overdueCount() ? overdueCount() + " due" : due + " to do"}</span></a>
   </div>
-  <div class="grid">${D.topics.map(t => { const tp = prog(t);
+  <div class="grid">${D.topics.filter(t => !["garden", "community", "library"].includes(t.id)).map(t => { const tp = prog(t);
     return `<a class="card" data-c="${t.color}" href="#t-${t.id}"><span class="ic tint">${ic(t.icon)}</span>
-      <span class="tx"><b>${esc(t.title)}</b><span class="s">${esc(blurb(t))}</span>${tp.n ? meter(tp) + `<div class="ml">${tp.d} of ${tp.n} done</div>` : ""}</span></a>`; }).join("")}</div>`;
+      <span class="tx"><b>${esc(t.title)}</b><span class="s">${esc(blurb(t))}</span>${tp.n ? meter(tp) + `<div class="ml">${tp.d} of ${tp.n} done</div>` : ""}</span></a>`; }).join("")}
+    <a class="card" data-c="long" href="#long"><span class="ic tint" data-c="long">${ic("calendar")}</span><span class="tx"><b>Long haul</b><span class="s">Weeks or months: growing food, neighbors, and the free library.</span></span></a></div>`;
 }
 
 const blurb = t => t.id === "food" && factor() !== 1 ? `A shopping list for your household of ${people()} for 1 month.` : t.blurb;
@@ -6890,7 +6885,6 @@ const range = l => l.lo == null ? "" : l.lo === 0 ? "No cost" : l.lo === l.hi ? 
 const mid = l => l.lo == null ? 0 : (l.lo + l.hi) / 2;
 
 const Q = [
-  { id: "sit", q: "What's going on right now?", opts: [["ready", "Nothing yet, I want to get ready"], ["coming", "A storm or trouble is coming soon"], ["weeks", "It's been going on for weeks"], ["now", "Something's happening now"]] },
   { id: "home", q: "Where do you live?", opts: [["town", "House in town"], ["country", "House in the country"], ["apt", "Apartment or condo"]] },
   { id: "water", q: "Where does your water come from?", sub: "Not sure? If you get a water bill, it's city water.", opts: [["city", "City water"], ["well", "A well"], ["unsure", "Not sure"]], skip: a => a.home === "apt" },
   { id: "power", q: "If the power went out tonight, what would you have?", opts: [["none", "Nothing"], ["lights", "Flashlights and batteries"], ["station", "A battery power station"], ["gen", "A generator"]] },
@@ -6914,9 +6908,9 @@ const visibleQ = a => Q.filter(q => !(q.skip && q.skip(a)));
 
 let qa = {}, qi = 0;
 function vQuiz() {
-  const vq = visibleQ(qa), q = vq[qi], n = qa.sit === "ready" || !qa.sit ? vq.length : 1;
+  const vq = visibleQ(qa), q = vq[qi], n = visibleQ({ pay: "monthly", ...qa }).length;
   const sel = q.multi ? (qa[q.id] || []) : [qa[q.id]];
-  return `<div class="quiz"><p class="qstep">${qi === 0 ? "Ready Check" : `Question ${qi + 1} of ${n}`}</p>
+  return `<div class="quiz"><p class="qstep">Ready Check · Question ${qi + 1}</p>
     <div class="qbar"><i style="width:${Math.round(100 * qi / n)}%"></i></div>
     <h1>${esc(q.q)}</h1>${q.sub ? `<p class="lead">${esc(q.sub)}</p>` : ""}
     <div class="qopts">${q.opts.map(([v, l]) => `<button class="qo ${sel.includes(v) ? "on" : ""}" data-v="${v}" aria-pressed="${sel.includes(v)}">${q.multi ? `<span class="qbox">${ic("check")}</span>` : ""}<span>${esc(l)}</span></button>`).join("")}</div>
@@ -6926,8 +6920,6 @@ function vQuiz() {
 function wireQuiz() {
   const vq = visibleQ(qa), q = vq[qi];
   const next = () => {
-    if (q.id === "sit" && qa.sit !== "ready") { ANS = { ...(ANS || {}), sit: qa.sit }; saveAns();
-      location.hash = { coming: "s-storm-coming", weeks: "long", now: "now" }[qa.sit]; return; }
     const v2 = visibleQ(qa);
     if (qi + 1 >= v2.length) { ANS = { done: Date.now() }; v2.forEach(x => { if (qa[x.id] != null) ANS[x.id] = qa[x.id]; }); saveAns(); location.hash = "myplan"; return; }
     qi++; renderQuiz();
@@ -7023,7 +7015,7 @@ function planRow(x) {
     <span class="pt"><b>${esc(x.name)}</b><span>${esc(x.t)}</span></span>${x.lo != null ? `<span class="pc">${range(x)}</span>` : ""}</a>`;
 }
 function vMyPlan() {
-  if (!ANS || !ANS.done) return `<h1>Your Ready Plan</h1><p class="lead">6 quick questions. Get your steps in order, with costs.</p>
+  if (!ANS || !ANS.done) return `<h1>Your Ready Plan</h1><p class="lead">A few quick questions. Get your steps in order, with costs.</p>
     <a class="startq" href="#quiz">${ic("list")}Start the Ready Check</a>`;
   const P = buildPlan(ANS), sum = arr => arr.reduce((s, x) => s + x.cost, 0);
   const label = (qid) => { const q = Q.find(x => x.id === qid), v = ANS[qid]; if (v == null) return ""; return [].concat(v).map(x => (q.opts.find(o => o[0] === x) || [, ""])[1]).join(", "); };
@@ -7069,7 +7061,7 @@ function route() {
   window.scrollTo(0, 0);
   if (h.startsWith("s-") && SIT(h.slice(2))) { const s = SIT(h.slice(2)), lg = s.group === "long";
     chrome(lg ? "home" : "now", s.title, lg ? "long" : "now"); $app.innerHTML = vSituation(s); wire(); return; }
-  if (h === "long") { chrome("home", "Weeks or months", "home"); $app.innerHTML = vLong(); return; }
+  if (h === "long") { chrome("prepare", "Long haul", "prepare"); $app.innerHTML = vLong(); return; }
   if (h.startsWith("t-") && T(h.slice(2))) {
     const t = T(h.slice(2)); chrome("prepare", t.title, "prepare"); $app.innerHTML = vTopic(t); wire(t);
     if (t.id === "water" && ANS && ANS.done) { const d = document.getElementById(ANS.water === "well" ? "a-private-well" : "a-city-water-at-home"); if (d) d.open = true; }
