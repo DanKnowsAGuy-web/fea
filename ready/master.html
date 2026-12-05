@@ -1,0 +1,877 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ready Plus master list</title>
+<script>
+/* Soft password gate (not encryption). Shown only on the website, never on a downloaded copy. */
+(function(){var ok=false;try{ok=localStorage.getItem("rah-ok")==="1"}catch(e){}
+if(!ok&&/danknowsaguy\.org$|^127\.0\.0\.1$|^localhost$/.test(location.hostname))document.documentElement.classList.add("rah-locked");})();
+</script>
+<style>
+html.rah-locked body>*:not(#rah-gate){display:none!important}
+#rah-gate{display:none}
+html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#f6f5f1;color:#16181a;font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#rah-gate form{width:100%;max-width:420px;background:#fff;border:2px solid #dedbd3;border-radius:20px;padding:28px}
+#rah-gate h1{font-size:1.6rem;margin:0 0 8px;line-height:1.2}
+#rah-gate p{margin:0 0 18px;color:#474c51;font-size:1.05rem;line-height:1.5}
+#rah-gate input{width:100%;min-height:60px;border-radius:14px;border:2px solid #16181a;padding:0 16px;font-size:1.15rem;font-family:inherit}
+#rah-gate button{width:100%;min-height:60px;margin-top:12px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer}
+#rah-gate .err{color:#b0244f;font-weight:700;margin:10px 0 0;min-height:1.4em}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--s:#fff;--t:#16181a;--t2:#5a5f64;--l:#dedbd3;--c:#b5622b}
+*{box-sizing:border-box;min-width:0} body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--s);border-bottom:1px solid var(--l);padding:10px 14px}
+header b{font-size:1.1rem} nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px} nav a{flex:none;padding:6px 10px;border:1px solid var(--l);border-radius:20px;text-decoration:none;color:var(--t);font-size:.85rem} nav small{color:var(--t2)}
+main{max-width:1200px;margin:0 auto;padding:10px 14px 60px} h2{margin:28px 0 4px;color:var(--c);scroll-margin-top:100px} h3{margin:16px 0 8px;font-size:1rem;color:var(--t2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.it{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;background:var(--s);border:1px solid var(--l);border-radius:12px;padding:8px}
+.it img,.noimg{width:88px;height:88px;object-fit:contain;border-radius:8px;background:#fff} .noimg{display:grid;place-items:center;font-size:.75rem;color:var(--t2);background:var(--bg)}
+.q{font-weight:700;font-size:.9rem} .pr{margin-left:8px;color:var(--c)} .d{font-size:.88rem;color:var(--t2)} .m{font-size:.75rem;color:var(--t2);font-style:italic}
+.ft{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:.8rem} .ft a{color:var(--c)} code{font-size:.7rem;color:var(--t2)}
+.t{padding:1px 7px;border-radius:6px;background:#efede7} .t.EXACT{background:#fde7d6} .t.best{background:#1f7a4d;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:var(--s)} td,th{border:1px solid var(--l);padding:6px;vertical-align:top;text-align:left} small{color:var(--t2)}
+.note{color:var(--t2);font-size:.85rem}
+</style></head><body>
+<div id="rah-gate"><form id="rah-form" autocomplete="off">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px"><img src="/assets/brand/dkag-logo-light.svg" alt="Dan Knows a Guy" style="height:46px;width:auto"><img src="/ready/readyplus-wordmark.svg" alt="Ready Plus" style="height:28px;width:auto"></div><p>Password</p>
+<input id="rah-pw" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="" aria-label="Password">
+<button type="submit">Open</button><p class="err" id="rah-err" role="alert"></p></form></div>
+<script>
+document.getElementById("rah-form").addEventListener("submit",function(e){e.preventDefault();
+var v=document.getElementById("rah-pw").value.trim().toLowerCase();
+if(v==="ready"){try{localStorage.setItem("rah-ok","1")}catch(x){}document.documentElement.classList.remove("rah-locked");window.scrollTo(0,0);}
+else{document.getElementById("rah-err").textContent="That's not it. Check the password and try again.";}});
+</script>
+
+<header><b>Ready Plus master list</b> <span class="note">207 items. Photos and prices: closest Walmart match, Dec 5 2026, for reference. Use the item code (gray) when asking for changes.</span>
+<nav><a href="#t0">Water <small>25</small></a><a href="#t1">Food <small>27</small></a><a href="#t2">Medical and Hygiene <small>32</small></a><a href="#t3">Power, Light, and Heat <small>21</small></a><a href="#t4">Contact and Cash <small>19</small></a><a href="#t5">Go-Bag, Car, and Leaving <small>17</small></a><a href="#t6">Family, Pets, and Skills <small>24</small></a><a href="#t7">House and Tools <small>18</small></a><a href="#t8">Growing and Preserving Food <small>12</small></a><a href="#t9">Community and Neighbors <small>4</small></a><a href="#t10">Library and Learning <small>8</small></a><a href="#levels">Plan levels</a></nav></header>
+<main><h2 id="t0">Water</h2><h3>What to get</h3><div class="grid"><div class="it" id="stackable-water-containers"><div class="noimg">No photo</div><div class="tx"><b>Stackable water containers</b>
+      <div class="q">6 per person per month</div>
+      <div class="d">WaterBrick 3.5 gallon. Stack up to 4 high, fit under beds and in closets.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=WaterBrick+3.5+gallon" target="_blank" rel="noopener">Shop (in app)</a><code>stackable-water-containers</code></div></div></div><div class="it" id="large-jugs-with-spigot"><img src="https://i5.walmartimages.com/seo/Reliance-Aqua-Tainer-Water-Container-7-Gallon_80de7dd3-7efa-423b-8903-bcc71b5d580a.bfede0158fc207c487c779a9afafcd36.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Large jugs with spigot</b>
+      <div class="q">3 per person per month<span class="pr">$19.88</span></div>
+      <div class="d">Reliance Aqua-Tainer 7 gallon. Easy to pour from.</div>
+      <div class="m">Matched: Reliance Aqua-Tainer Water Storage Container 7 Gallon</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Reliance+Aqua-Tainer+7+gallon" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/872426" target="_blank" rel="noopener">Walmart match</a><code>large-jugs-with-spigot</code></div></div></div><div class="it" id="55-gallon-drum-optional"><div class="noimg">No photo</div><div class="tx"><b>55-gallon drum (optional)</b>
+      <div class="q">1 per home</div>
+      <div class="d">Blue food-grade drum, plus a bung wrench and siphon pump. Holds about 5 weeks for one person.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=55+gallon+water+drum+kit+bung+wrench+pump" target="_blank" rel="noopener">Shop (in app)</a><code>55-gallon-drum-optional</code></div></div></div><div class="it" id="bathtub-bladder"><img src="https://i5.walmartimages.com/seo/Waterbob-Bathtub-Water-Storage-Bladder-Up-to-100-Gallons-Food-Grade-LLDPE-Emergency-Water-Bag-with-Manual-Pump_699311f2-8939-4601-bf75-7f1586c9c481.b62f970174ea17be27e912c75d9e874b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Bathtub bladder</b>
+      <div class="q">1 per home<span class="pr">$28.88</span></div>
+      <div class="d">WaterBOB. Fill the tub the moment trouble starts. Holds up to 100 gallons.</div>
+      <div class="m">Matched: Waterbob Bathtub Water Storage Bladder, Up to 100 Gallons</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=WaterBOB+bathtub+water+storage" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21512303957" target="_blank" rel="noopener">Walmart match</a><code>bathtub-bladder</code></div></div></div><div class="it" id="water-preserver-optional"><div class="noimg">No photo</div><div class="tx"><b>Water preserver (optional)</b>
+      <div class="q">Per label</div>
+      <div class="d">For drums you won&#x27;t rotate. Extends storage to 5 years.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=water+preserver+concentrate+5+year" target="_blank" rel="noopener">Shop (in app)</a><code>water-preserver-optional</code></div></div></div><div class="it" id="ibc-tote"><img src="https://i5.walmartimages.com/seo/275-Gallon-IBC-Tote-with-Metal-Pallet-Cage_2ae41c5c-f5c4-4b7e-89ff-11fc55af5ed5_1.af0b600460002428ef56ca7253d32410.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>275-gallon tote (IBC tote)</b>
+      <div class="q">1 or more per home<span class="pr">$675.48</span></div>
+      <div class="d">Food-grade only. Used: $50 to $100 locally. New: $300 to $500.</div>
+      <div class="m">Matched: 275 Gallon IBC Tote with Metal Pallet &amp; Cage (new)</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><span class="t best">Best value</span><a href="https://www.facebook.com/marketplace/search/?query=ibc%20tote%20food%20grade" target="_blank" rel="noopener">Find locally (in app)</a> <a href="https://www.walmart.com/ip/402217331" target="_blank" rel="noopener">Walmart match</a><code>ibc-tote</code></div></div></div><div class="it" id="ibc-cover"><img src="https://i5.walmartimages.com/seo/VTMGA-Industrial-IBC-Tote-Cover-275-Gallon-Oxford-Cloth-Waterproof-UV-Resistant-with-Zipper-Black_85469443-09fd-4395-af52-052cc5128556.57ef3b743f42331fb5dd3433039f72c0.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Cover for the tote</b>
+      <div class="q">1 per tote<span class="pr">$29.99</span></div>
+      <div class="d">Blocks light so algae can&#x27;t grow.</div>
+      <div class="m">Matched: VTMGA IBC Tote Cover, 275 Gallon, UV-Resistant</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=IBC+tote+cover+275+gallon+UV" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/7414671476" target="_blank" rel="noopener">Walmart match</a><code>ibc-cover</code></div></div></div><div class="it" id="ibc-adapter"><img src="https://i5.walmartimages.com/seo/IBC-Tote-Tank-Adapter-2-Inch-S60x6-Coarse-Thread-Brass-Faucet-Valve-3-4-GHT-Outlet-Connector-for-275-330-Gallon-Water-Tank-Garden-Hose-RV-Irrigation_02ee478b-a6b6-476a-8203-e2556356f286.6eeed8eb932df586417fef79e8885916.png?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Hose adapter for the tote valve</b>
+      <div class="q">1 per tote<span class="pr">$14.44</span></div>
+      <div class="d">Most totes use a 2-inch (S60x6) thread.</div>
+      <div class="m">Matched: IBC Tote Adapter 2 Inch S60x6 to Garden Hose</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=IBC+tote+adapter+garden+hose+S60x6" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/20855168495" target="_blank" rel="noopener">Walmart match</a><code>ibc-adapter</code></div></div></div><div class="it" id="plain-bleach"><img src="https://i5.walmartimages.com/seo/Clorox-Disinfecting-Bleach-Regular-2-Pack-121-Ounce-Bottles_4db3c47a-7cec-4ff1-ac55-be75cb17e5fb.71a2799ea02d470961092ba60a02e124.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Plain bleach</b>
+      <div class="q">1 gallon per home<span class="pr">$21.66</span></div>
+      <div class="d">Unscented, 6% or 8.25%. No splash-less or scented. Replace yearly.</div>
+      <div class="m">Matched: Clorox Disinfecting Bleach, Regular, 2 x 121 oz</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Clorox+regular+unscented+bleach" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/35644031" target="_blank" rel="noopener">Walmart match</a><code>plain-bleach</code></div></div></div><div class="it" id="medicine-dropper"><img src="https://i5.walmartimages.com/seo/MEDca-Bent-Straight-Tip-Calibrated-1-mL-Glass-Medicine-Eye-Droppers-4-Pack_716d3258-14d0-478d-b0d7-516e613aa60d.790184ff05b14728e9d07d2eb3c606be.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Medicine dropper</b>
+      <div class="q">2 per home<span class="pr">$8.29</span></div>
+      <div class="d">Glass or plastic, for counting drops of bleach.</div>
+      <div class="m">Matched: MEDca Glass Medicine Droppers, 4 Pack</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=medicine+dropper+glass" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/821049597" target="_blank" rel="noopener">Walmart match</a><code>medicine-dropper</code></div></div></div><div class="it" id="squeeze-filter"><img src="https://i5.walmartimages.com/seo/Sawyer-Products-SP129-Squeeze-Water-Filtration-System-w-Two-32-Oz-Squeeze-Pouches-Straw-and-Hydration-Pack-Adapter_47bdfdad-aed4-4e63-b277-2667203bad01.c55498e98c3dec9bec50d72c0bd32a0e.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Squeeze filter</b>
+      <div class="q">1 per person<span class="pr">$45.99</span></div>
+      <div class="d">Sawyer Squeeze. Filters 0.1 micron. Lasts for years.</div>
+      <div class="m">Matched: Sawyer SP129 Squeeze Water Filtration System</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Sawyer+Squeeze+water+filter" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/24689330" target="_blank" rel="noopener">Walmart match</a><code>squeeze-filter</code></div></div></div><div class="it" id="gravity-filter-countertop"><img src="https://i5.walmartimages.com/seo/Travel-Berkey-Gravity-Fed-Water-Filter-with-2-Black-Berkey-Purification-Elements_248a0e1d-d75c-4570-b2d5-c7de80023ce6.1e4ec987ee2ebd028116fc9d72852e4e.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Gravity filter (countertop)</b>
+      <div class="q">1 per home<span class="pr">$379.00</span></div>
+      <div class="d">Berkey, Alexapure, or Doulton type with carbon. Filters gallons a day with no power.</div>
+      <div class="m">Matched: Travel Berkey 1.5 Gallon Gravity Filter</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=gravity+water+filter+system+countertop" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/1083828586" target="_blank" rel="noopener">Walmart match</a><code>gravity-filter-countertop</code></div></div></div><div class="it" id="purification-tablets"><div class="noimg">No photo</div><div class="tx"><b>Purification tablets</b>
+      <div class="q">50 tablets per home</div>
+      <div class="d">Katadyn Micropur MP1 (chlorine dioxide). Kills parasites bleach misses.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Katadyn+Micropur+MP1+tablets" target="_blank" rel="noopener">Shop (in app)</a><code>purification-tablets</code></div></div></div><div class="it" id="coffee-filters-or-cloth"><img src="https://i5.walmartimages.com/seo/Solivara-Handmade-Reusable-Flannel-Coffee-Filter-Cloth-With-Wooden-Handle-For-Pour-Over-Drip-Coffee-Making-Natural-Cotton-White-3-54-7-09in_4444865c-c6a1-491f-a7b8-e8ef9a70fbec.473d5aecdbcc88231d13565bff5c4c85.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Coffee filters or cloth</b>
+      <div class="q">1 pack per home<span class="pr">$5.29</span></div>
+      <div class="d">To strain out dirt before treating cloudy water.</div>
+      <div class="m">Matched: Reusable Flannel Filter Cloth</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.walmart.com/ip/20314314045" target="_blank" rel="noopener">Walmart match</a><code>coffee-filters-or-cloth</code></div></div></div><div class="it" id="chlorine-test-strips"><img src="https://i5.walmartimages.com/seo/EASYTEST-7-1-Pool-Spa-Test-Strips-150-Strips-Fast-Accurate-Water-Quality-Testing-Kit-Swimming-Pool-Hot-tub-Strip-Detects-pH-Chlorine-Bromine-Total-Ha_21e6d556-5912-440c-9611-62c5fff4e539.585ddf8d6c51468ccc0af68907096587.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Chlorine test strips</b>
+      <div class="q">1 bottle per home<span class="pr">$10.68</span></div>
+      <div class="d">Shows when stored water needs more bleach.</div>
+      <div class="m">Matched: EASYTEST 7 in 1 Pool and Spa Test Strips, 150</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=free+chlorine+test+strips" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/15938674505" target="_blank" rel="noopener">Walmart match</a><code>chlorine-test-strips</code></div></div></div><div class="it" id="carbon-inline-filter"><div class="noimg">No photo</div><div class="tx"><b>Small carbon filter</b>
+      <div class="q">1 per kit</div>
+      <div class="d">Screws onto a Sawyer. Removes chemical taste.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=inline+carbon+filter+sawyer+compatible" target="_blank" rel="noopener">Shop (in app)</a><code>carbon-inline-filter</code></div></div></div><div class="it" id="collapsible-water-bag"><img src="https://i5.walmartimages.com/seo/Collapsible-Water-Container-Spigot-5-Gallon-Water-Storage-Jug-BPA-Free-Portable-Camping-Water-Container-Hiking-Outdoor-Emergency-Preparedness-RV-Trav_0820c093-58d0-4b1d-baf5-c323bfd8ddda.16622610168189a7ad63bf6ca037771f.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Collapsible water bag</b>
+      <div class="q">2 per person<span class="pr">$9.40</span></div>
+      <div class="d">One for dirty water, one for clean.</div>
+      <div class="m">Matched: Collapsible Water Container with Spigot, 5 Gallon</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=collapsible+water+container+5+gallon" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/20622152544" target="_blank" rel="noopener">Walmart match</a><code>collapsible-water-bag</code></div></div></div><div class="it" id="purifier-bottle"><div class="noimg">No photo</div><div class="tx"><b>Purifier bottle (optional)</b>
+      <div class="q">1 per person</div>
+      <div class="d">GRAYL GeoPress. Filters, kills viruses, has carbon.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=GRAYL+GeoPress+purifier" target="_blank" rel="noopener">Shop (in app)</a><code>purifier-bottle</code></div></div></div></div><h3>Pumps and power</h3><div class="grid"><div class="it" id="transfer-pump"><img src="https://i5.walmartimages.com/seo/Ejoyous-1pc-Mini-12V-DC-6W-Food-Grade-Submersible-Brushless-2L-min-Brushless-Pump_ceb6ba73-a3ee-4bf5-a1aa-9035e27a8bf1_1.37e2e4374f94747abeb31691051c57aa.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>12-volt transfer pump</b>
+      <div class="q">1 per home<span class="pr">$12.41</span></div>
+      <div class="d">Runs off a car battery or power station.</div>
+      <div class="m">Matched: Mini 12V Food Grade Submersible Water Pump</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=12V+water+transfer+pump+food+grade" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/558014960" target="_blank" rel="noopener">Walmart match</a><code>transfer-pump</code></div></div></div><div class="it" id="siphon-hose"><img src="https://i5.walmartimages.com/seo/Performance-Tool-W54155-Food-Grade-7-GPM-Liquid-Transfer-Shaker-Siphon-Tube-Hose-Clear-Blue-6-Foot-Tube_a2da7c2a-4dec-4a8b-8f33-87fcc5bef8b6.7b5c37b3ee070bdbce8b606354f18f7f.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Siphon hose</b>
+      <div class="q">1 per home<span class="pr">$17.99</span></div>
+      <div class="d">Shake-to-start. No power needed.</div>
+      <div class="m">Matched: Food-Grade Shaker Siphon Hose, 6 ft</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=jiggler+siphon+hose+food+grade" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/317616705" target="_blank" rel="noopener">Walmart match</a><code>siphon-hose</code></div></div></div></div><h3>Testing your water</h3><div class="grid"><div class="it" id="well-test-kit"><img src="https://i5.walmartimages.com/seo/EASYTEST-20-1-Drinking-Water-Test-Kit-Well-Water-Testing-Kit-Water-Test-Strip-House-Water-pH-Hardness-Chlorine-Lead-Iron-Bacteria_8d94ab21-2c0f-4c96-a6c4-76a999d39a41.355ea84ebffd7abf333dcda01095b528.png?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Home well water test kit</b>
+      <div class="q">1 per year (well owners)<span class="pr">$14.98</span></div>
+      <div class="d">Quick check. Use a lab for a full test.</div>
+      <div class="m">Matched: EASYTEST 20 in 1 Well Water Test Kit</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=well+water+test+kit+bacteria" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/15217408670" target="_blank" rel="noopener">Walmart match</a><code>well-test-kit</code></div></div></div></div><h3>Water for the long haul</h3><div class="grid"><div class="it" id="rain-barrels"><div class="noimg">No photo</div><div class="tx"><b>Rain barrels</b>
+      <div class="q">2 per home</div>
+      <div class="d">Food-grade 55-gallon barrels with a spigot and a screen against mosquitoes.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=rain+barrel+55+gallon+food+grade+spigot" target="_blank" rel="noopener">Shop (in app)</a><code>rain-barrels</code></div></div></div><div class="it" id="first-flush-diverter"><img src="https://i5.walmartimages.com/seo/Rainwater-Collection-System-Downspout-Diverter-Fits-for-2-x-3-or-3-x-4-Gutter-Downspouts-Rain-Barrel-Diverter-Kit-with-Adjustable-Valve-and-Filter_1a10c623-8c11-4e7a-b299-ee3211ac8615.7ca094813879f34f4e01b11c48bcbf6a.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>First-flush diverter</b>
+      <div class="q">1 per barrel<span class="pr">$23.99</span></div>
+      <div class="d">Sends the first dirty rinse off the roof away from the barrel.</div>
+      <div class="m">Matched: Rainwater Downspout Diverter Kit</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=rain+barrel+first+flush+diverter" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/13616565729" target="_blank" rel="noopener">Walmart match</a><code>first-flush-diverter</code></div></div></div><div class="it" id="spare-filter-elements"><img src="https://i5.walmartimages.com/seo/4-Pack-Black-Berkey-BB9-2-Water-Purification-Elements-Replacement-Filter-Cartridges-Fit-Big-Royal-Travel-Imperial-Crown-Berkey-Gravity-Water-Filter_7a3181e6-80d8-4ac0-9e35-b321d0c2d03c.3fa804073e630a846f1989b5da002d0d.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Spare filter elements</b>
+      <div class="q">2 sets per year<span class="pr">$89.00</span></div>
+      <div class="d">For your gravity filter. Match the exact model.</div>
+      <div class="m">Matched: Black Berkey Replacement Elements, 4 Pack</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=gravity+water+filter+replacement+elements" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21022367455" target="_blank" rel="noopener">Walmart match</a><code>spare-filter-elements</code></div></div></div><div class="it" id="well-hand-pump-if-you-have-a-well"><img src="https://i5.walmartimages.com/seo/Green-Hand-Cistern-Pitcher-Pump-Durable-Manual-Water-Pump-for-Cisterns-Wells-and-Rain-Barrels-Easy-to-Use-Quality-Cast-Iron-Construction_ace80eba-496a-404b-a663-c7bcf5957fad.883b5e1466f0aab8dbb959159a3e5e34.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Well hand pump (if you have a well)</b>
+      <div class="q">1 per well<span class="pr">$121.98</span></div>
+      <div class="d">Pulls water with no power. Have a well company fit it.</div>
+      <div class="m">Matched: Cast Iron Pitcher Pump (shallow wells, cisterns)</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=well+hand+pump" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/536126480" target="_blank" rel="noopener">Walmart match</a><code>well-hand-pump-if-you-have-a-well</code></div></div></div></div><h2 id="t1">Food</h2><h3>Add food</h3><div class="grid"><div class="it" id="white-rice"><img src="https://i5.walmartimages.com/seo/Minute-Instant-White-Rice-Light-and-Fluffy-Gluten-Free-14-oz_d45ac151-69e1-4635-9036-40c3bef0dcbd.07426830756e0c9613be5e71c7db6c16.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>White rice</b>
+      <div class="q">10 lb bag<span class="pr">$2.74</span></div>
+      <div class="d">Buy: One 10 lb bag</div>
+      <div class="m">Matched: Minute Instant White Rice, 14 oz (buy plain long-grain in bulk instead)</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10848964" target="_blank" rel="noopener">Walmart match</a><code>white-rice</code></div></div></div><div class="it" id="wheat-berries-or-flour"><img src="https://i5.walmartimages.com/seo/Organic-Soft-White-Wheat-Berries-1-Pound-Premium-Non-GMO-Sprouting-Kosher_77d5a413-b0c0-48d8-9e1f-aa13c647d61a.1bd5de7e53960b9af1511042f7627cba.png?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Wheat berries or flour</b>
+      <div class="q">5 lb bag<span class="pr">$9.99</span></div>
+      <div class="d">Buy: 25 lb bag = 3 months</div>
+      <div class="m">Matched: Organic Soft White Wheat Berries, 1 lb</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/13342501962" target="_blank" rel="noopener">Walmart match</a><code>wheat-berries-or-flour</code></div></div></div><div class="it" id="rolled-oats"><img src="https://i5.walmartimages.com/seo/Bob-s-Red-Mill-Non-GMO-Organic-Old-Fashioned-Rolled-Oats-32-oz-Bag_fbb0606a-c303-419e-82a3-26451c62cc3f.522ca4c1567c438e52aa0aa7a9716e15.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Rolled oats</b>
+      <div class="q">2 lb bag<span class="pr">$6.56</span></div>
+      <div class="d">Buy: Two 2 lb bags</div>
+      <div class="m">Matched: Bob&#x27;s Red Mill Old Fashioned Rolled Oats, 32 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/746318535" target="_blank" rel="noopener">Walmart match</a><code>rolled-oats</code></div></div></div><div class="it" id="pasta"><img src="https://i5.walmartimages.com/seo/Barilla-Classic-Non-GMO-Kosher-Certified-Cellentani-Pasta-16-oz_cbd953bc-e5be-4eb8-aa0b-4aadfea6d93f.4435c5481a582cc1d029681d73f7b3e8.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Pasta</b>
+      <div class="q">1 lb box<span class="pr">$1.88</span></div>
+      <div class="d">Buy: Three 1 lb boxes</div>
+      <div class="m">Matched: Barilla Pasta, 16 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10309190" target="_blank" rel="noopener">Walmart match</a><code>pasta</code></div></div></div><div class="it" id="dried-beans"><img src="https://i5.walmartimages.com/seo/Great-Value-Great-Northern-Dried-Beans-16-oz_9e152ead-9922-427f-8a10-13df2febcac4.110c4be742a5e25bc0c5e4926030559e.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Dried beans</b>
+      <div class="q">2 lb bag<span class="pr">$1.97</span></div>
+      <div class="d">Buy: Two 2 lb bags</div>
+      <div class="m">Matched: Great Value Great Northern Dried Beans, 16 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10314937" target="_blank" rel="noopener">Walmart match</a><code>dried-beans</code></div></div></div><div class="it" id="lentils-or-split-peas"><img src="https://i5.walmartimages.com/seo/Organic-Tattva-Yellow-Split-Pigeon-Peas-4LB-Unpolished-Toor-Dal-Arhar-Tur-Dal-Vegan-Kosher-No-Additives-USDA-Certified_ef3a5872-2808-478b-8a94-e816ff003c64.f4cb792b2fe0960416a321d2c97b8486.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Lentils or split peas</b>
+      <div class="q">1 lb bag<span class="pr">$16.74</span></div>
+      <div class="d">Buy: One 1 lb bag</div>
+      <div class="m">Matched: Yellow Split Peas, 4 lb</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/7911370782" target="_blank" rel="noopener">Walmart match</a><code>lentils-or-split-peas</code></div></div></div><div class="it" id="cooking-oil"><img src="https://i5.walmartimages.com/seo/1-2-3-Vegetable-Oil-All-Purpose-Cooking-Oil-for-Frying-and-Baking-33-8-fl-oz_20bd8af7-6c88-41c8-9476-c9ac2ae602a8.4742dfa84d4b52a8797aca74e2ab3abe.png?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Cooking oil</b>
+      <div class="q">32 oz bottle<span class="pr">$3.27</span></div>
+      <div class="d">Buy: One 32 oz bottle</div>
+      <div class="m">Matched: Vegetable Oil, 33.8 fl oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10418928" target="_blank" rel="noopener">Walmart match</a><code>cooking-oil</code></div></div></div><div class="it" id="ghee-or-shortening"><img src="https://i5.walmartimages.com/seo/4th-Heart-Original-Recipe-Ghee-Clarified-Butter-9-oz_8f183509-17a1-486f-817d-d38fde774211.16465fe76f2d9072db0d1bd87378bf9a.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Ghee or shortening</b>
+      <div class="q">16 oz jar<span class="pr">$11.48</span></div>
+      <div class="d">Buy: One 16 oz jar</div>
+      <div class="m">Matched: 4th &amp; Heart Ghee, 9 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/138774049" target="_blank" rel="noopener">Walmart match</a><code>ghee-or-shortening</code></div></div></div><div class="it" id="peanut-butter"><img src="https://i5.walmartimages.com/seo/Great-Value-Creamy-Peanut-Butter-40-oz-Jar_ada642af-5157-4f2b-862e-7204edd8169d.108512f39570bea0b1eb0c978366f274.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Peanut butter</b>
+      <div class="q">16 oz jar<span class="pr">$3.98</span></div>
+      <div class="d">Buy: One 16 oz jar</div>
+      <div class="m">Matched: Great Value Creamy Peanut Butter, 40 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10315479" target="_blank" rel="noopener">Walmart match</a><code>peanut-butter</code></div></div></div><div class="it" id="canned-meat-or-fish"><img src="https://i5.walmartimages.com/seo/Armour-Star-Potted-Meat-10g-Protein-Per-Serving-Canned-Meat-3-oz-Can-Pack-of-6_de0d060c-1c13-489b-87aa-1f3d4a10a0a3.8504eed33361f8f9da93bc35ac59d4a0.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Canned meat or fish</b>
+      <div class="q">12 oz can (chicken, Spam)<span class="pr">$4.86</span></div>
+      <div class="d">Buy: Tuna, chicken, Spam</div>
+      <div class="m">Matched: Armour Star Potted Meat, 6 x 3 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10290774" target="_blank" rel="noopener">Walmart match</a><code>canned-meat-or-fish</code></div></div></div><div class="it" id="powdered-eggs"><img src="https://i5.walmartimages.com/seo/ReadyWise-Whole-Dehydrated-Powdered-Eggs-Shelf-Stable-72-Servings-Can_d24a9e72-31f7-4c7f-8d65-42111576d7d4.a136c50d3cf18b89220a7be29eb35dca.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Powdered eggs</b>
+      <div class="q">1 lb pouch<span class="pr">$71.99</span></div>
+      <div class="d">Buy: #10 can = 5 months</div>
+      <div class="m">Matched: ReadyWise Powdered Eggs, 72 Servings Can</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/1798611632" target="_blank" rel="noopener">Walmart match</a><code>powdered-eggs</code></div></div></div><div class="it" id="powdered-milk"><img src="https://i5.walmartimages.com/seo/Gya-Tea-Co-Whole-Milk-Powder-1-1lb-17-64-Oz-Pasture-Raised-Source-Non-GMO-Gluten-Free-Shelf-Stable-Premium-Grade-Powdered-Milk-Baking-Cooking-Smoothi_55dcd096-8d8c-450d-bd9d-06aa5b2c39da.b6d75db3e13a83ac07d7be767018f48b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Powdered milk</b>
+      <div class="q">1 lb pouch<span class="pr">$17.99</span></div>
+      <div class="d">Buy: #10 can = 2.5 months</div>
+      <div class="m">Matched: Whole Milk Powder, 1.1 lb</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/17195722003" target="_blank" rel="noopener">Walmart match</a><code>powdered-milk</code></div></div></div><div class="it" id="canned-vegetables"><img src="https://i5.walmartimages.com/seo/Bruce-s-Yams-Cut-Sweet-Potatoes-in-Syrup-Canned-Vegetables-40-oz_ff6f5198-de9e-4ba0-a714-36682f20407e.f8c012a78dc56bf6cf69dc429d5c7f6b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Canned vegetables</b>
+      <div class="q">1 can<span class="pr">$3.27</span></div>
+      <div class="d">Buy: 10 cans</div>
+      <div class="m">Matched: Canned Vegetables, 40 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10290902" target="_blank" rel="noopener">Walmart match</a><code>canned-vegetables</code></div></div></div><div class="it" id="canned-fruit"><img src="https://i5.walmartimages.com/seo/Del-Monte-Yellow-Cling-Sliced-Peaches-Canned-Fruit-15-oz-Can_f98d7481-633d-40a3-b996-bcd5334fffe4.ea2643ba8f973827d65a0313cd03b866.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Canned fruit</b>
+      <div class="q">1 can<span class="pr">$2.67</span></div>
+      <div class="d">Buy: 5 cans</div>
+      <div class="m">Matched: Del Monte Sliced Peaches, 15 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10295233" target="_blank" rel="noopener">Walmart match</a><code>canned-fruit</code></div></div></div><div class="it" id="sugar"><img src="https://i5.walmartimages.com/seo/Great-Value-Pure-Granulated-Sugar-4-lb_0697b95e-eb68-4da1-afce-499793e190ac.267330310c7c523c5f187e59f93d3cd4.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Sugar</b>
+      <div class="q">4 lb bag<span class="pr">$2.97</span></div>
+      <div class="d">Buy: One 4 lb bag</div>
+      <div class="m">Matched: Great Value Granulated Sugar, 4 lb</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10315162" target="_blank" rel="noopener">Walmart match</a><code>sugar</code></div></div></div><div class="it" id="honey"><img src="https://i5.walmartimages.com/seo/Great-Value-Honey-12-oz-Plastic-Bear_c07e5a16-fb71-4313-a8e2-5a5561a9b3d3.9f104c3a50f0a5278dd722c470f6b9a9.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Honey</b>
+      <div class="q">16 oz bottle<span class="pr">$3.54</span></div>
+      <div class="d">Buy: One 16 oz bottle</div>
+      <div class="m">Matched: Great Value Honey, 12 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/20647992" target="_blank" rel="noopener">Walmart match</a><code>honey</code></div></div></div><div class="it" id="salt"><img src="https://i5.walmartimages.com/seo/Great-Value-Iodized-Salt-26-oz_73067e33-f3b6-4aea-955e-cf46835e1c80.f060ce334083b8e7502e236a2c0bf449.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Salt</b>
+      <div class="q">8 oz<span class="pr">$0.94</span></div>
+      <div class="d">Buy: 26 oz canister = 3 months</div>
+      <div class="m">Matched: Great Value Iodized Salt, 26 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10448316" target="_blank" rel="noopener">Walmart match</a><code>salt</code></div></div></div><div class="it" id="baking-soda"><img src="https://i5.walmartimages.com/seo/ARM-HAMMER-Pure-Baking-Soda-For-Baking-Cleaning-Deodorizing-8-oz-Box_f63b1c10-84e5-4f7e-b840-b0732371ec7c.c4e481ca2cadbfa9f37f0bc1c8cce3ec.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Baking soda</b>
+      <div class="q">2 oz<span class="pr">$0.87</span></div>
+      <div class="d">Buy: 1 lb box = 8 months</div>
+      <div class="m">Matched: Arm &amp; Hammer Baking Soda, 8 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10291026" target="_blank" rel="noopener">Walmart match</a><code>baking-soda</code></div></div></div><div class="it" id="baking-powder"><img src="https://i5.walmartimages.com/seo/Great-Value-Double-Acting-Baking-Powder-8-1-oz_dbffe4fd-8d8c-475a-a184-056c94f8b18d.a368106d1b0c280579ef5b47f8acb09b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Baking powder</b>
+      <div class="q">2 oz<span class="pr">$2.08</span></div>
+      <div class="d">Buy: 8 oz can = 4 months</div>
+      <div class="m">Matched: Great Value Baking Powder, 8.1 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/16627955" target="_blank" rel="noopener">Walmart match</a><code>baking-powder</code></div></div></div><div class="it" id="yeast"><img src="https://i5.walmartimages.com/seo/Fleischmann-s-Active-Dry-Yeast-4-oz_499f18a6-709f-4d47-9847-284034f7c564.64b353d3a205a978d5366ac4d1392197.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Yeast</b>
+      <div class="q">1 oz<span class="pr">$5.53</span></div>
+      <div class="d">Buy: 4 packets</div>
+      <div class="m">Matched: Fleischmann&#x27;s Active Dry Yeast, 4 oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10306743" target="_blank" rel="noopener">Walmart match</a><code>yeast</code></div></div></div><div class="it" id="bouillon-cubes"><img src="https://i5.walmartimages.com/seo/Wyler-s-Instant-Bouillon-Chicken-Flavored-Cubes-3-25-oz-Jar_7657be77-99b7-4a3d-893c-a68dc1d4ac46.7d0b1e711fe34399e1ba642edb094c2c.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Bouillon cubes</b>
+      <div class="q">15 cubes<span class="pr">$3.08</span></div>
+      <div class="d">Buy: 25-cube jar = 7 weeks</div>
+      <div class="m">Matched: Wyler&#x27;s Chicken Bouillon Cubes</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/15716561" target="_blank" rel="noopener">Walmart match</a><code>bouillon-cubes</code></div></div></div><div class="it" id="spices"><div class="noimg">No photo</div><div class="tx"><b>Spices</b>
+      <div class="q">2 oz</div>
+      <div class="d">Buy: Your favorites</div>
+      
+      <div class="ft"><code>spices</code></div></div></div><div class="it" id="vinegar"><img src="https://i5.walmartimages.com/seo/Great-Value-Distilled-White-Vinegar-64-fl-oz_4594ff97-1dd6-46c3-8e82-30da8ff2d7ab.8b6b8afea9caaa9fa3cbb0329fc40bcc.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Vinegar</b>
+      <div class="q">8 oz<span class="pr">$3.08</span></div>
+      <div class="d">Buy: 32 oz bottle = 4 months</div>
+      <div class="m">Matched: Great Value White Vinegar, 64 fl oz</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/10450989" target="_blank" rel="noopener">Walmart match</a><code>vinegar</code></div></div></div><div class="it" id="multivitamin"><img src="https://i5.walmartimages.com/seo/Equate-Complete-Multivitamin-Multimineral-Supplement-Tablets-Adults-200-Count_d0a0e219-faf5-4a12-b426-fe56af6b7a32.c1859395dddc718cc2c3db093d907503.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Multivitamin</b>
+      <div class="q">30 tablets<span class="pr">$9.88</span></div>
+      <div class="d">Buy: 100-count = 3 months</div>
+      <div class="m">Matched: Equate Complete Multivitamin, 200 ct</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/14711329" target="_blank" rel="noopener">Walmart match</a><code>multivitamin</code></div></div></div><div class="it" id="vitamin-c"><img src="https://i5.walmartimages.com/seo/Nature-s-Bounty-Vitamin-C-1000mg-Caplets-Immune-Support-Antioxidant-Health-Supplement-Non-GMO-Gluten-Free-100-Count_34269de3-d117-4872-a62b-2e504fba05b0.b4e5c232a4801336e4829d6b6ac5337b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Vitamin C</b>
+      <div class="q">30 tablets<span class="pr">$6.97</span></div>
+      <div class="d">Buy: 100-count = 3 months</div>
+      <div class="m">Matched: Nature&#x27;s Bounty Vitamin C 1000mg, 100 ct</div>
+      <div class="ft"><a href="https://www.walmart.com/ip/46108807" target="_blank" rel="noopener">Walmart match</a><code>vitamin-c</code></div></div></div><div class="it" id="coffee-or-tea-optional"><div class="noimg">No photo</div><div class="tx"><b>Coffee or tea (optional)</b>
+      <div class="q">1 lb</div>
+      <div class="d">Buy: One 1 lb bag</div>
+      
+      <div class="ft"><code>coffee-or-tea-optional</code></div></div></div></div><h3>After a power outage</h3><div class="grid"><div class="it" id="fridge-and-freezer-thermometers"><img src="https://i5.walmartimages.com/seo/Mainstays-Analog-Fridge-Freezer-Thermometer-ABS-for-Refrigerator-and-Cooler_4e437520-2c28-4a47-8379-82a9810b5596.2a5d9082affb4d0a3b0ac9659afd34f9.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Fridge and freezer thermometers</b>
+      <div class="q">2 per home<span class="pr">$9.88</span></div>
+      <div class="d">Tells you if food stayed cold enough.</div>
+      <div class="m">Matched: Mainstays Fridge/Freezer Thermometer</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=refrigerator+freezer+thermometer" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/16033614281" target="_blank" rel="noopener">Walmart match</a><code>fridge-and-freezer-thermometers</code></div></div></div></div><h2 id="t2">Medical and Hygiene</h2><h3>Medical</h3><div class="grid"><div class="it" id="prescriptions"><div class="noimg">No photo</div><div class="tx"><b>Prescriptions</b>
+      <div class="q">90 days per person</div>
+      <div class="d">Ask your doctor for a 90-day refill or mail-order.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>prescriptions</code></div></div></div><div class="it" id="medication-list"><div class="noimg">No photo</div><div class="tx"><b>Medication list</b>
+      <div class="q">1 card per person</div>
+      <div class="d">Each medicine, dose, and time. Carry it in your wallet.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>medication-list</code></div></div></div><div class="it" id="acetaminophen-500-mg"><img src="https://i5.walmartimages.com/seo/Equate-Extra-Strength-Acetaminophen-Pain-Reliever-Fever-Reducer-Caplets-500-mg-100-Count_88e0802d-06ac-4232-b0b1-961855c2939c.2072853afc969b2868c3f1f5c2c4e6e6.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Acetaminophen 500 mg</b>
+      <div class="q">100 tablets per home<span class="pr">$1.98</span></div>
+      <div class="d">Tylenol, or any store brand. Pain and fever.</div>
+      <div class="m">Matched: Equate Acetaminophen 500 mg, 100 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=acetaminophen+500+mg+100+caplets" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/334176131" target="_blank" rel="noopener">Walmart match</a><code>acetaminophen-500-mg</code></div></div></div><div class="it" id="ibuprofen-200-mg"><img src="https://i5.walmartimages.com/seo/Equate-Ibuprofen-Tablets-200-mg-Pain-Reliever-and-Fever-Reducer-100-Count_96936c15-3050-4c8b-9d4d-73cc10f31108.3f3a163514bf42a43183d104846cb6ef.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Ibuprofen 200 mg</b>
+      <div class="q">100 tablets per home<span class="pr">$2.08</span></div>
+      <div class="d">Advil, Motrin, or store brand. Pain, fever, swelling.</div>
+      <div class="m">Matched: Equate Ibuprofen 200 mg, 100 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=ibuprofen+200+mg+100+tablets" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/10403770" target="_blank" rel="noopener">Walmart match</a><code>ibuprofen-200-mg</code></div></div></div><div class="it" id="loperamide-2-mg"><img src="https://i5.walmartimages.com/seo/Imodium-A-D-Anti-Diarrheal-Caplets-2mg-Loperamide-Hydrochloride-Diarrhea-Relief-Caplets-24-Count_2b6dfe66-a0aa-4b80-a9f2-164ccbc8e93a.54eb066d85eaf0f8d1eddd0b895a01b8.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Loperamide 2 mg</b>
+      <div class="q">24 caplets per home<span class="pr">$11.48</span></div>
+      <div class="d">Imodium, or store brand. For diarrhea.</div>
+      <div class="m">Matched: Imodium A-D 2 mg, 24 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=loperamide+2+mg+24+caplets" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/45809353" target="_blank" rel="noopener">Walmart match</a><code>loperamide-2-mg</code></div></div></div><div class="it" id="allergy-medicine"><img src="https://i5.walmartimages.com/seo/Equate-Allergy-Relief-Diphenhydramine-HCl-25-mg-Antihistamine-Tablets-365-Count-Compare-to-Benadryl-Allergy-Ultra-tab-Active-Ingredient_fe65f23b-c689-445f-873f-1f6da4ab0ec7.958a6073b083d3a1a386d12d973320ad.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Allergy medicine</b>
+      <div class="q">48 + 30 per home<span class="pr">$7.27</span></div>
+      <div class="d">Diphenhydramine 25 mg (Benadryl) and cetirizine 10 mg (Zyrtec).</div>
+      <div class="m">Matched: Equate Diphenhydramine 25 mg, 365 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=diphenhydramine+25+mg" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/40816795" target="_blank" rel="noopener">Walmart match</a><code>allergy-medicine</code></div></div></div><div class="it" id="oral-rehydration-packets"><img src="https://i5.walmartimages.com/seo/DripDrop-Zero-Sugar-Fast-Hydration-Sampler-Variety-Electrolyte-Powder-Drink-Mix-10-Count_f31081b3-c5c4-4e2c-984a-f8b876882805.e9acbea478fa2913dfd9adaa3290fdac.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Oral rehydration packets</b>
+      <div class="q">20 packets per person<span class="pr">$8.98</span></div>
+      <div class="d">DripDrop ORS, Liquid I.V., or Pedialyte powder. Not sports drinks.</div>
+      <div class="m">Matched: DripDrop Electrolyte Powder, 10 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=DripDrop+ORS+electrolyte+powder" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/18645924656" target="_blank" rel="noopener">Walmart match</a><code>oral-rehydration-packets</code></div></div></div><div class="it" id="first-aid-kit"><img src="https://i5.walmartimages.com/seo/300-Piece-Comprehensive-First-Aid-Kit-Durable-Organizer-Storage-Bag-Multi-Scene-Emergency-Medical-Supply-Set-Household-Business-Office-Workplace_5b3270e3-0aa1-467f-8f13-fb5c3d8ac205.4d2f2ed134f0b4288fa198c2f804f644.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>First aid kit</b>
+      <div class="q">1 kit per home<span class="pr">$48.99</span></div>
+      <div class="d">200+ pieces, plus extra 4x4 gauze, rolled gauze, tape, and nitrile gloves.</div>
+      <div class="m">Matched: 300 Piece First Aid Kit</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=first+aid+kit+300+piece" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/20983573822" target="_blank" rel="noopener">Walmart match</a><code>first-aid-kit</code></div></div></div><div class="it" id="tourniquet"><div class="noimg">No photo</div><div class="tx"><b>Tourniquet</b>
+      <div class="q">1 per adult, plus 1 in the car</div>
+      <div class="d">CAT Gen 7 by North American Rescue. Fakes are common: buy from the maker or an authorized dealer.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=North+American+Rescue+CAT+Gen+7+tourniquet" target="_blank" rel="noopener">Shop (in app)</a><code>tourniquet</code></div></div></div><div class="it" id="pressure-bandage"><img src="https://i5.walmartimages.com/seo/Endure-Military-First-Aid-Bandage-5-Pack-Israeli-Style-Battle-Wound-Dressing-First-Aid-Essential-Emergency-Trauma-Bandage-6-inch-Combat-Military-Styl_15110c08-938f-47da-a6db-fb54ad9f4046.44640783e3371b1912833b0e49f4c2e4.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Pressure bandage</b>
+      <div class="q">2 per home<span class="pr">$23.99</span></div>
+      <div class="d">Israeli bandage, 6 inch.</div>
+      <div class="m">Matched: Israeli-Style Bandage 6 inch, 5 Pack</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Israeli+bandage+6+inch" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/2884029733" target="_blank" rel="noopener">Walmart match</a><code>pressure-bandage</code></div></div></div><div class="it" id="clotting-gauze"><img src="https://i5.walmartimages.com/seo/Adventure-Medical-Kits-QuikClot-Advanced-Clotting-Gauze-Stops-Bleeding-5x-Faster-Standard-Gauze-Kaolin-Hemostatic-Dressing-First-Aid-Kits-Survival-Ge_cdebf31f-938d-430b-bddc-e7c50bad8e2d.ae122eb471b1dc58bbf6bfde8d13e186.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Clotting gauze</b>
+      <div class="q">2 per home<span class="pr">$31.49</span></div>
+      <div class="d">QuikClot Bleeding Control gauze.</div>
+      <div class="m">Matched: QuikClot Advanced Clotting Gauze</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=QuikClot+bleeding+control+gauze" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/38251462" target="_blank" rel="noopener">Walmart match</a><code>clotting-gauze</code></div></div></div><div class="it" id="splint"><img src="https://i5.walmartimages.com/seo/SAM-Rolled-Splint-36-Orange-Blue_0cbb9839-511e-48f7-a731-25fad857428c.01a1dc60bcb7d0f9eb4c8d7fd9c8b7ae.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Splint</b>
+      <div class="q">1 per home<span class="pr">$19.95</span></div>
+      <div class="d">SAM Splint, 36 inch.</div>
+      <div class="m">Matched: SAM Rolled Splint 36 inch</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=SAM+Splint+36+inch" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/952039594" target="_blank" rel="noopener">Walmart match</a><code>splint</code></div></div></div><div class="it" id="thermometer"><img src="https://i5.walmartimages.com/seo/Equate-Digital-Thermometer-Oral-Rectal-or-Underarm-30-Second-Reading_f0169b39-d081-424b-aacf-bfd42b616d02.ea46cb9d63cc00bcbdaaa219999e29f2.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Thermometer</b>
+      <div class="q">1 per home<span class="pr">$5.74</span></div>
+      <div class="d">Any digital thermometer, with spare battery.</div>
+      <div class="m">Matched: Equate Digital Thermometer</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=digital+thermometer" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/535753605" target="_blank" rel="noopener">Walmart match</a><code>thermometer</code></div></div></div><div class="it" id="glasses-and-hearing-aid-batteries"><div class="noimg">No photo</div><div class="tx"><b>Glasses and hearing aid batteries</b>
+      <div class="q">1 pair; 3-month supply</div>
+      <div class="d">A spare pair of glasses. Batteries in your exact size.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>glasses-and-hearing-aid-batteries</code></div></div></div><div class="it" id="bleeding-control-class"><div class="noimg">No photo</div><div class="tx"><b>Bleeding control class</b>
+      <div class="q">Each adult</div>
+      <div class="d">Free, about one hour. Teaches tourniquets and wound packing.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.stopthebleed.org/find-a-course/" target="_blank" rel="noopener">Classes (in app)</a><code>bleeding-control-class</code></div></div></div><div class="it" id="potassium-iodide-tablets"><div class="noimg">No photo</div><div class="tx"><b>Potassium iodide (KI) tablets</b>
+      <div class="q">1 pack per person under 40</div>
+      <div class="d">Only if you live within about 10 miles of a nuclear plant. FDA-approved iOSAT or ThyroSafe. Take only when officials say to.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html" target="_blank" rel="noopener">Info (in app)</a><code>potassium-iodide-tablets</code></div></div></div></div><h3>Hygiene and toilet</h3><div class="grid"><div class="it" id="bucket-toilet"><img src="https://i5.walmartimages.com/seo/Reliance-Luggable-Loo-Portable-Toilet_18c03cb0-89a6-4b6b-8f4f-79d2cad061bb.51b4c73308c4c30a5355c78dbf78cf99.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Bucket toilet</b>
+      <div class="q">1 per home</div>
+      <div class="d">Reliance Luggable Loo, or a snap-on toilet seat for any 5-gallon bucket.</div>
+      <div class="m">Matched: Reliance Luggable Loo Portable Toilet</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Reliance+Luggable+Loo" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/1423141801" target="_blank" rel="noopener">Walmart match</a><code>bucket-toilet</code></div></div></div><div class="it" id="toilet-bags"><div class="noimg">No photo</div><div class="tx"><b>Toilet bags</b>
+      <div class="q">60 per home</div>
+      <div class="d">Reliance Double Doodie, or heavy 13-gallon bags (2 mil or thicker).</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Reliance+Double+Doodie+toilet+waste+bags" target="_blank" rel="noopener">Shop (in app)</a><code>toilet-bags</code></div></div></div><div class="it" id="kitty-litter-or-pine-shavings"><img src="https://i5.walmartimages.com/seo/ARM-HAMMER-Double-Duty-Cat-Litter-Advanced-Odor-Control-Clumping-Cat-Litter-Scented-40-lb_b875a656-e803-4425-af62-51ec96fbabb2.888e511935b9f1b44fec9ad6facbdf61.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Kitty litter or pine shavings</b>
+      <div class="q">40 lb per home<span class="pr">$21.50</span></div>
+      <div class="d">Clumping litter works best. Covers waste and odor.</div>
+      <div class="m">Matched: Arm &amp; Hammer Clumping Cat Litter, 40 lb</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=clumping+cat+litter+40+lb" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/43462127" target="_blank" rel="noopener">Walmart match</a><code>kitty-litter-or-pine-shavings</code></div></div></div><div class="it" id="soap-and-hand-sanitizer"><img src="https://i5.walmartimages.com/seo/PURELL-Advanced-Hand-sanitizer-gel-pump-bottle-23-9-fl-oz-antibacterial_2e924be0-c101-4fe0-8e1b-19e8d5ba61f1.4d94526c6e33958442e69d2dca65b350.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Soap and hand sanitizer</b>
+      <div class="q">4 bars + 8 oz per person<span class="pr">$5.97</span></div>
+      <div class="d">Any bar soap. Sanitizer must be 60% alcohol or more.</div>
+      <div class="m">Matched: Purell Hand Sanitizer, 23.9 oz</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.walmart.com/ip/483345773" target="_blank" rel="noopener">Walmart match</a><code>soap-and-hand-sanitizer</code></div></div></div><div class="it" id="toilet-paper"><img src="https://i5.walmartimages.com/seo/Angel-Soft-2-Ply-Toilet-Paper-9-Mega-Rolls_a44abad2-13e1-4d20-a373-514e06307102.427436a0a965a80498e4dfaba18f03e1.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Toilet paper</b>
+      <div class="q">10 rolls per person<span class="pr">$7.48</span></div>
+      <div class="d">Any brand.</div>
+      <div class="m">Matched: Angel Soft Toilet Paper, 9 Mega Rolls</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.walmart.com/ip/708542578" target="_blank" rel="noopener">Walmart match</a><code>toilet-paper</code></div></div></div><div class="it" id="feminine-products"><img src="https://i5.walmartimages.com/seo/Always-Infinity-Feminine-Pads-with-wings-Size-3-Extra-Heavy-Absorbency-unscented-28-Ct_8fd8ca5a-e8c9-41f9-bee1-25febe3d570a.e631f331f43c3773a603ce8dbd9583b1.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Feminine products</b>
+      <div class="q">1 month per woman<span class="pr">$9.97</span></div>
+      <div class="d">Usual brand, or a reusable menstrual cup.</div>
+      <div class="m">Matched: Always Infinity Pads, 28 ct</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.walmart.com/ip/158914975" target="_blank" rel="noopener">Walmart match</a><code>feminine-products</code></div></div></div><div class="it" id="toothbrush-and-toothpaste"><div class="noimg">No photo</div><div class="tx"><b>Toothbrush and toothpaste</b>
+      <div class="q">1 each per person</div>
+      <div class="d">Any brand.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>toothbrush-and-toothpaste</code></div></div></div><div class="it" id="wet-wipes"><img src="https://i5.walmartimages.com/seo/Equate-Flushable-Wet-Wipes-Fresh-Scent-144-Wipes-3-Pack_f8887987-0e38-4a4a-acd2-e6b10ccb07e8.60f97187fe353b3a3c85ecb8d32cfefc.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Wet wipes</b>
+      <div class="q">1 pack (80) per person<span class="pr">$4.97</span></div>
+      <div class="d">Any unscented wipes.</div>
+      <div class="m">Matched: Equate Wet Wipes, 3 x 48</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.walmart.com/ip/873057" target="_blank" rel="noopener">Walmart match</a><code>wet-wipes</code></div></div></div><div class="it" id="heavy-trash-bags"><img src="https://i5.walmartimages.com/seo/PAMI-42-Gallon-Contractor-Trash-Bags-3-Mil-Black-Garbage-Bags-32-x-50-Inch-20-Count-with-Twist-Ties-for-Home-Garage-and-Jobsite-Cleanup_9e3017d4-ee6e-4a88-8a4a-6859be00ca5f.69fd959e9dd81ee414c571b5c8e74cf4.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Heavy trash bags</b>
+      <div class="q">1 box (20) per home<span class="pr">$24.99</span></div>
+      <div class="d">Contractor bags, 42 gallon, 3 mil.</div>
+      <div class="m">Matched: Contractor Trash Bags 42 gal, 3 mil, 20 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=contractor+trash+bags+42+gallon+3+mil" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21215323060" target="_blank" rel="noopener">Walmart match</a><code>heavy-trash-bags</code></div></div></div></div><h3>Sickness at home</h3><div class="grid"><div class="it" id="n95-masks"><img src="https://i5.walmartimages.com/seo/WellBefore-N95-Respirator-Masks-NIOSH-Approved-White-Universal-Fit-Lightweight-Pack-of-10_775fd09c-9d7a-4965-99f2-cf8456689167.6e346e0c2c6ad2596fa8e9617d55ee03.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>N95 masks</b>
+      <div class="q">10 per person<span class="pr">$19.57</span></div>
+      <div class="d">NIOSH-approved. For a caregiver, wildfire smoke, or cleanup dust.</div>
+      <div class="m">Matched: WellBefore N95 Masks, NIOSH, 10 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=NIOSH+N95+masks" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/2740545868" target="_blank" rel="noopener">Walmart match</a><code>n95-masks</code></div></div></div><div class="it" id="disposable-gloves"><img src="https://i5.walmartimages.com/seo/Great-Value-Nitrile-Disposable-Gloves-One-Size-100-Ct_a58acb21-ac3b-4297-98dd-c43ba0650308.6a5648c52624367ed66f2940e0a356f0.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Disposable gloves</b>
+      <div class="q">1 box (100) per home<span class="pr">$14.97</span></div>
+      <div class="d">Nitrile, for caregiving and cleanup.</div>
+      <div class="m">Matched: Great Value Nitrile Gloves, 100 ct</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=nitrile+gloves+100" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/442318613" target="_blank" rel="noopener">Walmart match</a><code>disposable-gloves</code></div></div></div><div class="it" id="separate-dishes-and-towels-for-a-sick-person"><div class="noimg">No photo</div><div class="tx"><b>Separate dishes and towels for a sick person</b>
+      <div class="q">1 set per home</div>
+      <div class="d">Keep them apart from the rest of the household.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>separate-dishes-and-towels-for-a-sick-person</code></div></div></div></div><h3>Long-term sanitation and care</h3><div class="grid"><div class="it" id="where-there-is-no-doctor-print-copy"><div class="noimg">No photo</div><div class="tx"><b>Where There Is No Doctor (print copy)</b>
+      <div class="q">1 per home</div>
+      <div class="d">The best medical book for when help is far away. Keep a paper copy.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://hesperian.org/" target="_blank" rel="noopener">Get it (in app)</a><code>where-there-is-no-doctor-print-copy</code></div></div></div><div class="it" id="dental-first-aid-kit"><img src="https://i5.walmartimages.com/seo/Dentemp-Maximum-Strength-Loose-Cap-Lost-Filling-Repair-14-Repairs_ca88e516-32e4-4a6c-9037-46eab1e1fd61.3309daec0addc66f0ba0b56854f17161.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Dental first aid kit</b>
+      <div class="q">1 per home<span class="pr">$8.18</span></div>
+      <div class="d">Temporary filling material, like Dentemp, plus clove oil for pain.</div>
+      <div class="m">Matched: Dentemp Lost Filling Repair</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Dentemp+temporary+filling" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/551102025" target="_blank" rel="noopener">Walmart match</a><code>dental-first-aid-kit</code></div></div></div><div class="it" id="bucket-and-plunger-washer"><img src="https://i5.walmartimages.com/seo/Manual-Clothes-Washer-Plunger-Portable-Washing-Agitator-For-Bucket-Sink-Or-Tub_f08903f1-a39c-4308-9d54-fd6a924c021b.f5abf0084ead08f760940054083de089.png?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Bucket and plunger washer</b>
+      <div class="q">1 per home<span class="pr">$89.96</span></div>
+      <div class="d">Washes laundry by hand in a 5-gallon bucket.</div>
+      <div class="m">Matched: Manual Plunger Clothes Washer</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=plunger+washer+bucket+laundry" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21083515067" target="_blank" rel="noopener">Walmart match</a><code>bucket-and-plunger-washer</code></div></div></div><div class="it" id="rodent-traps-and-sealed-bins"><img src="https://i5.walmartimages.com/seo/Victor-Metal-Pedal-Mouse-Trap-2-Pack_35e27ded-ecf1-4afa-8696-5958245bae1b.b0cdc39a45fab45c7e30783162437227.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Rodent traps and sealed bins</b>
+      <div class="q">6 traps + bins<span class="pr">$1.98</span></div>
+      <div class="d">Mice and rats spread disease and eat stored food.</div>
+      <div class="m">Matched: Victor Mouse Traps, 2 Pack</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=snap+mouse+traps" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/23501982" target="_blank" rel="noopener">Walmart match</a><code>rodent-traps-and-sealed-bins</code></div></div></div></div><h2 id="t3">Power, Light, and Heat</h2><h3>Power and light</h3><div class="grid"><div class="it" id="headlamp"><img src="https://i5.walmartimages.com/seo/OADUKQ-K351-LED-Headlamp-300-400-Lumens-Type-C-Rechargeable-Black_4979c9f5-069e-459f-b9c4-0e5388325c36.5f02f9f0b4d5a4c32c5aa6162fbf7020.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Headlamp</b>
+      <div class="q">1 per person<span class="pr">$5.60</span></div>
+      <div class="d">Runs on AA or AAA, 300+ lumens. Black Diamond Spot 400 or Energizer Vision.</div>
+      <div class="m">Matched: LED Headlamp, rechargeable (app names Black Diamond Spot 400)</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Black+Diamond+Spot+400+headlamp" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21258706766" target="_blank" rel="noopener">Walmart match</a><code>headlamp</code></div></div></div><div class="it" id="lanterns"><img src="https://i5.walmartimages.com/seo/1-Pack-Solar-USB-Rechargeable-3-AA-Power-Brightest-COB-LED-Camping-Lantern-Magnetic-Base-Charging-Android-Waterproof-Collapsible-Emergency-LED-Light_6eccba05-40ad-45b4-a2b5-ad31f807f5ec.3afe36036f808707167b8d87328feb0d.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Lanterns</b>
+      <div class="q">2 per home<span class="pr">$9.99</span></div>
+      <div class="d">Any LED lantern. Goal Zero Lighthouse or Coleman.</div>
+      <div class="m">Matched: LED Camping Lantern, AA or USB</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=LED+camping+lantern+AA" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/409478638" target="_blank" rel="noopener">Walmart match</a><code>lanterns</code></div></div></div><div class="it" id="power-banks"><img src="https://i5.walmartimages.com/seo/Anker-20-000mAh-Power-Bank-30W-Fast-Charging-Digital-Display-3-Port-Portable-Charger_9c34c2e2-8985-4cdd-8c11-46b2fab94169.09f4f1ad9682db621ba0ef7716693fd3.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Power banks</b>
+      <div class="q">1 per person<span class="pr">$49.97</span></div>
+      <div class="d">20,000 mAh, like Anker. Charges a phone 3 to 4 times.</div>
+      <div class="m">Matched: Anker 20,000mAh Power Bank</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Anker+power+bank+20000mAh" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/5245827264" target="_blank" rel="noopener">Walmart match</a><code>power-banks</code></div></div></div><div class="it" id="batteries"><img src="https://i5.walmartimages.com/seo/Energizer-Ultimate-Lithium-AA-Batteries-24-Pack-Double-A-Batteries_78f2cb01-d81b-42d4-bedb-8206d0891088.6ecabbb86f0d4f97dee800ca10b95c30.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Batteries</b>
+      <div class="q">48 AA + 24 AAA per home<span class="pr">$58.72</span></div>
+      <div class="d">Energizer Ultimate Lithium. 20-year shelf life and won&#x27;t leak.</div>
+      <div class="m">Matched: Energizer Ultimate Lithium AA, 24 pack</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Energizer+Ultimate+Lithium+AA+24+pack" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/19171967968" target="_blank" rel="noopener">Walmart match</a><code>batteries</code></div></div></div><div class="it" id="portable-power-station"><img src="https://i5.walmartimages.com/seo/EF-EcoFlow-Portable-Power-Station-DELTA-2-Max-Lite-1900Wh-Capacity-LFP-Battery-Full-Charge-1-Hr-Solar-Generator-Home-Backup-Power-Camping-RV-Solar-Pa_25d9896b-6c65-41cc-b80a-4655bf34a11b.90c0310435f1b9dabea458fde9401c82.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Portable power station</b>
+      <div class="q">1 per home<span class="pr">$1049.00</span></div>
+      <div class="d">500 Wh or more, LiFePO4 battery. EcoFlow Delta 2, Jackery Explorer 1000, or Anker SOLIX C1000.</div>
+      <div class="m">Matched: EcoFlow DELTA 2 Max Lite 1900Wh (app names DELTA 2)</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=EcoFlow+Delta+2+power+station" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/3985147346" target="_blank" rel="noopener">Walmart match</a><code>portable-power-station</code></div></div></div><div class="it" id="solar-panel"><img src="https://i5.walmartimages.com/seo/SOLPOWBEN-100W-Portable-Solar-Panel-24-High-Efficiency-Foldable-Solar-Charger-Power-Station-Generator-Phones-IP65-Waterproof-Camping-RV-Off-Grid-Emer_e070f217-e461-4b10-8882-4943e205c2d5.18c1249908ed3d60228708ca1b7360ea.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Solar panel</b>
+      <div class="q">1 per home<span class="pr">$80.99</span></div>
+      <div class="d">Folding, 100 to 200 watts, matched to your power station brand.</div>
+      <div class="m">Matched: 100W Portable Solar Panel</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=100W+portable+solar+panel+power+station" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/19966964831" target="_blank" rel="noopener">Walmart match</a><code>solar-panel</code></div></div></div><div class="it" id="generator-optional"><img src="https://i5.walmartimages.com/seo/Honda-EU2200i-2200-Watt-Super-Quiet-Portable-Inverter-Generator-with-CO-MINDER-Bluetooth-Model-EU2200TAN4_f17192f7-000e-48a0-8e0c-ee45f953022f.30062ec4e12061cf1f736cf93595bd73.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Generator (optional)</b>
+      <div class="q">1 per home<span class="pr">$1199.00</span></div>
+      <div class="d">Inverter type, quiet. Honda EU2200i or a Champion dual-fuel inverter. Never run indoors.</div>
+      <div class="m">Matched: Honda EU2200i Inverter Generator</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Honda+EU2200i+generator" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/21463957570" target="_blank" rel="noopener">Walmart match</a><code>generator-optional</code></div></div></div><div class="it" id="gas-cans-and-stabilizer"><img src="https://i5.walmartimages.com/seo/STA-BIL-Storage-Fuel-Stabilizer-Keeps-Fuel-Fresh-Two-Years-Effective-Gasoline-Including-Ethanol-Blended-Fuels-Quick-Easy-Starts-Treats-80-Gallons-32o_8a610537-8c0a-4b72-a1be-317c4d0b2c39.279ae7cbd659eea0703ad057ba6dedee.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Gas cans and stabilizer</b>
+      <div class="q">4 cans (20 gal) per home<span class="pr">$13.58</span></div>
+      <div class="d">5-gallon cans plus STA-BIL. Rotate fuel every 6 to 12 months.</div>
+      <div class="m">Matched: STA-BIL Fuel Stabilizer, 32 oz</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=STA-BIL+fuel+stabilizer" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/16645039" target="_blank" rel="noopener">Walmart match</a><code>gas-cans-and-stabilizer</code></div></div></div></div><h3>Heat, cooling, and fire safety</h3><div class="grid"><div class="it" id="indoor-safe-propane-heater"><img src="https://i5.walmartimages.com/seo/Mr-Heater-Indoor-Portable-Propane-Heater-Deluxe-Kit-MH9BX-9-000-BTU_09b8204c-7d37-4cbb-aa24-78fa05957e76.5dd4370f0012def20e04d67660ec3b0b.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Indoor-safe propane heater</b>
+      <div class="q">1 per home<span class="pr">$129.99</span></div>
+      <div class="d">Mr. Heater Buddy (MH9BX). Crack a window when in use.</div>
+      <div class="m">Matched: Mr. Heater Buddy MH9BX</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Mr.+Heater+Buddy+MH9BX" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/5712813" target="_blank" rel="noopener">Walmart match</a><code>indoor-safe-propane-heater</code></div></div></div><div class="it" id="heater-fuel"><img src="https://i5.walmartimages.com/seo/Propane-Fuel-Filter-6FT-Propane-Adapter-Hose-Propane-Adapter-Hose-Fuel-Filter-Connect-20-45-Lb-Propane-Tanks-Mr-Heater-Buddy-Portable-Buddy-Weber-Q-C_f5638cdb-4bea-4576-b5a7-1dcb95142ecb.017969bd43869a1cf532642214112f70.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Heater fuel</b>
+      <div class="q">30 cylinders or 2 tanks per month<span class="pr">$40.02</span></div>
+      <div class="d">1 lb propane cylinders, or a 20 lb tank with the Mr. Heater hose and fuel filter.</div>
+      <div class="m">Matched: Propane Adapter Hose with Fuel Filter, 6 ft</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Mr.+Heater+hose+and+fuel+filter" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/18872550012" target="_blank" rel="noopener">Walmart match</a><code>heater-fuel</code></div></div></div><div class="it" id="sleeping-bags"><img src="https://i5.walmartimages.com/seo/0-Degree-Sleeping-Bag-Cotton-Flannel-Winter-Cold-Weather-Adults-XXL-waterproof-Sleeping-Bag-4-Season-Big-Tall-Pillow-Compression-Sack-Right-Zippers_c6e24be4-d0a7-47f8-8a6a-aa815f68bb12.32a12623752226d80345d531f508c986.webp?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Sleeping bags</b>
+      <div class="q">1 per person<span class="pr">$65.99</span></div>
+      <div class="d">Rated 0 to 20 degrees F.</div>
+      <div class="m">Matched: 0 Degree Sleeping Bag</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=0+degree+sleeping+bag" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/5296063470" target="_blank" rel="noopener">Walmart match</a><code>sleeping-bags</code></div></div></div><div class="it" id="wool-blankets"><img src="https://i5.walmartimages.com/seo/Ever-Ready-First-Aid-Warm-Fire-Retardant-Blanket-66-x-90-80-Wool-US-Military-Style-Olive-Drab-Green_07b1c95a-278c-4046-9eec-a02a38d79f06.98178c0e65f80c34e22716eafe83f91f.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Wool blankets</b>
+      <div class="q">2 per person<span class="pr">$27.95</span></div>
+      <div class="d">Any wool blanket. Wool stays warm when damp.</div>
+      <div class="m">Matched: 80% Wool Blanket, 66 x 90</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=wool+blanket" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/2249268886" target="_blank" rel="noopener">Walmart match</a><code>wool-blankets</code></div></div></div><div class="it" id="battery-fans"><img src="https://i5.walmartimages.com/seo/O2COOL-10-inch-Battery-or-Electric-Portable-Fan-Camping-Fan-Tent-Accessory_33f02895-3950-4fde-8a9a-ed0fa4254cd3.ef4c5f48c6d5b326fcd9b444a2ddf188.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Battery fans</b>
+      <div class="q">1 per bedroom<span class="pr">$24.84</span></div>
+      <div class="d">O2COOL 10 inch, or a fan that uses your power tool batteries.</div>
+      <div class="m">Matched: O2COOL 10 inch Battery Fan</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=O2COOL+10+inch+battery+fan" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/49332866" target="_blank" rel="noopener">Walmart match</a><code>battery-fans</code></div></div></div><div class="it" id="carbon-monoxide-detector"><img src="https://i5.walmartimages.com/seo/First-Alert-Standard-Battery-Operated-Smoke-Alarm-and-CO-Alarm-Value-2-Pack-with-Models-SMI100-and-CO400-1046718PT_7e5bfb20-d527-4e5c-980c-ed63a6c47473.a26b3ca76bd088e5dd0154343a1f6276.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Carbon monoxide detector</b>
+      <div class="q">1 per floor + 1 by heater<span class="pr">$44.99</span></div>
+      <div class="d">Battery-powered. First Alert CO400 or Kidde.</div>
+      <div class="m">Matched: First Alert Smoke Alarm + CO400 CO Alarm, 2 pack</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=First+Alert+CO400+carbon+monoxide+detector" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/17616356915" target="_blank" rel="noopener">Walmart match</a><code>carbon-monoxide-detector</code></div></div></div><div class="it" id="fire-extinguisher"><img src="https://i5.walmartimages.com/seo/1-Pack-OYEEICE-ABC-Dry-Chemical-Fire-Extinguisher-Home-Kitchen-Car-RV-5lb-Portable-Fire-Extinguisher-Mount-2A-10-B-C-Portable-Fire-Extinguisher-Mount_0b86e8f2-0b3c-4731-8e33-79703c1f76c6.5d507f1f6ed495be0fa861788e14c20c.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Fire extinguisher</b>
+      <div class="q">1 per floor + kitchen<span class="pr">$54.99</span></div>
+      <div class="d">ABC type, 5 lb (2-A:10-B:C).</div>
+      <div class="m">Matched: 5 lb ABC Fire Extinguisher</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=ABC+fire+extinguisher+5+lb" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/20830650930" target="_blank" rel="noopener">Walmart match</a><code>fire-extinguisher</code></div></div></div></div><h3>Long-term energy and heat</h3><div class="grid"><div class="it" id="wood-stove"><div class="noimg">No photo</div><div class="tx"><b>Wood stove</b>
+      <div class="q">1 per home</div>
+      <div class="d">EPA-certified, installed by a professional, with a chimney inspection.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.epa.gov/burnwise" target="_blank" rel="noopener">Info (in app)</a><code>wood-stove</code></div></div></div><div class="it" id="firewood"><div class="noimg">No photo</div><div class="tx"><b>Firewood</b>
+      <div class="q">2 to 4 cords per winter</div>
+      <div class="d">Seasoned (dried) at least 6 months. Stack off the ground, covered.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><code>firewood</code></div></div></div><div class="it" id="chainsaw-bar-oil-and-spare-chains"><img src="https://i5.walmartimages.com/seo/Super-Tech-High-Performance-Chainsaw-Bar-and-Chain-Oil-1-Quart_e4ca51af-fcb5-4f44-bb08-f64dc4f6767a.c8501ba662de89503ef36b800cc3ec32.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Chainsaw, bar oil, and spare chains</b>
+      <div class="q">1 per home<span class="pr">$6.46</span></div>
+      <div class="d">Plus a hand saw as backup.</div>
+      <div class="m">Matched: Chainsaw Bar and Chain Oil, 1 qt</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=chainsaw+bar+oil+chain" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/17556602594" target="_blank" rel="noopener">Walmart match</a><code>chainsaw-bar-oil-and-spare-chains</code></div></div></div><div class="it" id="splitting-maul"><img src="https://i5.walmartimages.com/seo/Collins-8-lb-Single-Bit-Splitting-Maul-36-in-Wood-Handle_7079c119-80b5-4eff-8626-54c1be5f5ac5.ebbc6bc80e49f4c466aa2df2abd19a8a.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Splitting maul</b>
+      <div class="q">1 per home<span class="pr">$40.58</span></div>
+      
+      <div class="m">Matched: Collins 8 lb Splitting Maul</div>
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=splitting+maul" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/189982649" target="_blank" rel="noopener">Walmart match</a><code>splitting-maul</code></div></div></div><div class="it" id="oil-lamps-and-lamp-oil"><img src="https://i5.walmartimages.com/seo/Crown-Ultra-Refined-Lamp-Oil-32-oz-Clear-and-Unscented-Weight-1-75-lb_343a4251-9fad-49a2-b3e9-6a47e34aac16.13a8585b8f7f16e6dbb4e0924dd261ef.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Oil lamps and lamp oil</b>
+      <div class="q">2 lamps + 1 gallon oil<span class="pr">$5.84</span></div>
+      <div class="d">Light that doesn&#x27;t need batteries.</div>
+      <div class="m">Matched: Ultra-Refined Lamp Oil, 32 oz</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=oil+lamp+lamp+oil" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/610186055" target="_blank" rel="noopener">Walmart match</a><code>oil-lamps-and-lamp-oil</code></div></div></div><div class="it" id="generator-upkeep-kit"><div class="noimg">No photo</div><div class="tx"><b>Generator upkeep kit</b>
+      <div class="q">1 per generator</div>
+      <div class="d">Oil, spark plugs, and air filter for your model.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>generator-upkeep-kit</code></div></div></div></div><h2 id="t4">Contact and Cash</h2><h3>Official alerts</h3><div class="grid"><div class="it" id="sign-up-for-your-county-s-emergency-alerts"><div class="noimg">No photo</div><div class="tx"><b>Sign up for your county&#x27;s emergency alerts</b>
+      <div class="q">Each adult</div>
+      <div class="d">Search the web for your county name plus “emergency alerts.”</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>sign-up-for-your-county-s-emergency-alerts</code></div></div></div><div class="it" id="turn-on-emergency-alerts-on-every-phone"><div class="noimg">No photo</div><div class="tx"><b>Turn on emergency alerts on every phone</b>
+      <div class="q">Each phone</div>
+      <div class="d">Phone settings, Notifications, Emergency alerts. Free, no sign-up.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.ready.gov/alerts" target="_blank" rel="noopener">How (in app)</a><code>turn-on-emergency-alerts-on-every-phone</code></div></div></div><div class="it" id="set-the-weather-radio-to-your-county"><div class="noimg">No photo</div><div class="tx"><b>Set the weather radio to your county</b>
+      <div class="q">1 per home</div>
+      <div class="d">Enter your county code so it wakes you only for local alerts.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.weather.gov/nwr/" target="_blank" rel="noopener">Codes (in app)</a><code>set-the-weather-radio-to-your-county</code></div></div></div><div class="it" id="know-where-the-nearest-shelter-is"><div class="noimg">No photo</div><div class="tx"><b>Know where the nearest shelter is</b>
+      <div class="q">Each adult</div>
+      <div class="d">Shelters open during disasters. The Red Cross map shows which are open.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.redcross.org/get-help/disaster-relief-and-recovery/find-an-open-shelter" target="_blank" rel="noopener">Map (in app)</a><code>know-where-the-nearest-shelter-is</code></div></div></div></div><h3>Staying in touch</h3><div class="grid"><div class="it" id="emergency-weather-radio"><img src="https://i5.walmartimages.com/seo/Midland-MROWR120B-WR120B-Weather-Alert-1-White_01e65324-1fe1-4daa-a6cc-34de4b3208ef.0827ba75c728d8034212dbbca6ee5746.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Emergency weather radio</b>
+      <div class="q">1 per home<span class="pr">$49.99</span></div>
+      <div class="d">Midland ER310 or Kaito KA500. NOAA alerts, hand crank, solar.</div>
+      <div class="m">Matched: Midland WR120B Weather Alert Radio (app names ER310)</div>
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Midland+ER310+emergency+radio" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/16451519" target="_blank" rel="noopener">Walmart match</a><code>emergency-weather-radio</code></div></div></div><div class="it" id="two-way-radios-no-license"><div class="noimg">No photo</div><div class="tx"><b>Two-way radios (no license)</b>
+      <div class="q">1 per adult</div>
+      <div class="d">FRS radios. Motorola Talkabout T470.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Motorola+Talkabout+T470" target="_blank" rel="noopener">Shop (in app)</a><code>two-way-radios-no-license</code></div></div></div><div class="it" id="two-way-radios-longer-range"><div class="noimg">No photo</div><div class="tx"><b>Two-way radios (longer range)</b>
+      <div class="q">1 per adult</div>
+      <div class="d">GMRS radios, Midland GXT1000. Needs an FCC license: $35, no test, 10 years, covers family.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://wireless2.fcc.gov/UlsEntry/licManager/login.jsp" target="_blank" rel="noopener">License (in app)</a><code>two-way-radios-longer-range</code></div></div></div><div class="it" id="phone-number-card"><div class="noimg">No photo</div><div class="tx"><b>Phone number card</b>
+      <div class="q">1 per person</div>
+      <div class="d">Laminated card with family, doctors, and neighbors.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>phone-number-card</code></div></div></div><div class="it" id="family-plan"><div class="noimg">No photo</div><div class="tx"><b>Family plan</b>
+      <div class="q">1 per home</div>
+      <div class="d">Meeting place, out-of-town contact, who picks up whom.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.ready.gov/plan" target="_blank" rel="noopener">Form (in app)</a><code>family-plan</code></div></div></div></div><h3>Money and documents</h3><div class="grid"><div class="it" id="cash"><div class="noimg">No photo</div><div class="tx"><b>Cash</b>
+      <div class="q">$500 to $1,000 per home</div>
+      <div class="d">Small bills: $1, $5, $10, $20.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><code>cash</code></div></div></div><div class="it" id="document-copies"><div class="noimg">No photo</div><div class="tx"><b>Document copies</b>
+      <div class="q">1 set per home</div>
+      <div class="d">IDs, Social Security cards, insurance, deeds, titles, wills, prescriptions.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>document-copies</code></div></div></div><div class="it" id="fireproof-waterproof-pouch"><div class="noimg">No photo</div><div class="tx"><b>Fireproof, waterproof pouch</b>
+      <div class="q">1 per home</div>
+      <div class="d">Any document pouch, sized for letter paper.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=fireproof+waterproof+document+bag" target="_blank" rel="noopener">Shop (in app)</a><code>fireproof-waterproof-pouch</code></div></div></div><div class="it" id="encrypted-usb-drive"><div class="noimg">No photo</div><div class="tx"><b>Encrypted USB drive</b>
+      <div class="q">2 per home</div>
+      <div class="d">Apricorn Aegis Secure Key or Kingston IronKey Keypad 200.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Kingston+IronKey+Keypad+200" target="_blank" rel="noopener">Shop (in app)</a><code>encrypted-usb-drive</code></div></div></div><div class="it" id="paper-maps"><div class="noimg">No photo</div><div class="tx"><b>Paper maps</b>
+      <div class="q">1 set per home</div>
+      <div class="d">South Carolina Atlas and Gazetteer, plus your county road map.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=South+Carolina+Atlas+and+Gazetteer" target="_blank" rel="noopener">Shop (in app)</a><code>paper-maps</code></div></div></div></div><h3>Signaling for help</h3><div class="grid"><div class="it" id="whistle"><div class="noimg">No photo</div><div class="tx"><b>Whistle</b>
+      <div class="q">1 per person</div>
+      <div class="d">Three short blasts means help. Carries farther than a voice.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=emergency+whistle" target="_blank" rel="noopener">Shop (in app)</a><code>whistle</code></div></div></div><div class="it" id="ok-and-help-window-signs"><div class="noimg">No photo</div><div class="tx"><b>OK and HELP window signs</b>
+      <div class="q">1 set per home</div>
+      <div class="d">Write each on paper in big letters. Rescuers check windows.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>ok-and-help-window-signs</code></div></div></div><div class="it" id="bright-cloth-or-small-flag"><div class="noimg">No photo</div><div class="tx"><b>Bright cloth or small flag</b>
+      <div class="q">1 per home</div>
+      <div class="d">Tie outside to show you need help.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>bright-cloth-or-small-flag</code></div></div></div></div><h3>Long-distance radio</h3><div class="grid"><div class="it" id="amateur-ham-radio-license"><div class="noimg">No photo</div><div class="tx"><b>Amateur (ham) radio license</b>
+      <div class="q">1 adult per home</div>
+      <div class="d">Technician class. A short multiple-choice exam. Reaches much farther than GMRS.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.arrl.org/getting-licensed" target="_blank" rel="noopener">How (in app)</a><code>amateur-ham-radio-license</code></div></div></div><div class="it" id="handheld-ham-radio"><div class="noimg">No photo</div><div class="tx"><b>Handheld ham radio</b>
+      <div class="q">1 per licensed adult</div>
+      <div class="d">Yaesu FT-65R or similar 2-meter/70-centimeter radio.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Yaesu+FT-65R" target="_blank" rel="noopener">Shop (in app)</a><code>handheld-ham-radio</code></div></div></div></div><h2 id="t5">Go-Bag, Car, and Leaving</h2><h3>Go-bag</h3><div class="grid"><div class="it" id="backpack"><div class="noimg">No photo</div><div class="tx"><b>Backpack</b>
+      <div class="q">1 per person</div>
+      <div class="d">30 to 40 liter, comfortable straps.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=40+liter+backpack" target="_blank" rel="noopener">Shop (in app)</a><code>backpack</code></div></div></div><div class="it" id="water-filter"><img src="https://i5.walmartimages.com/seo/Sawyer-Products-SP129-Squeeze-Water-Filtration-System-w-Two-32-Oz-Squeeze-Pouches-Straw-and-Hydration-Pack-Adapter_47bdfdad-aed4-4e63-b277-2667203bad01.c55498e98c3dec9bec50d72c0bd32a0e.jpeg?odnHeight=300&amp;odnWidth=300" alt="" loading="lazy"><div class="tx"><b>Water filter</b>
+      <div class="q">1 per person<span class="pr">$45.99</span></div>
+      <div class="d">Sawyer Squeeze or LifeStraw. Filters 0.1 micron.</div>
+      <div class="m">Matched: Sawyer SP129 Squeeze Water Filtration System</div>
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Sawyer+Squeeze+water+filter" target="_blank" rel="noopener">Shop (in app)</a> <a href="https://www.walmart.com/ip/24689330" target="_blank" rel="noopener">Walmart match</a><code>water-filter</code></div></div></div><div class="it" id="emergency-food-bars"><div class="noimg">No photo</div><div class="tx"><b>Emergency food bars</b>
+      <div class="q">1 package per person</div>
+      <div class="d">ER Bar or Datrex 3600-calorie bars. 5-year shelf life.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Datrex+3600+calorie+emergency+food+bar" target="_blank" rel="noopener">Shop (in app)</a><code>emergency-food-bars</code></div></div></div><div class="it" id="water-bottles"><div class="noimg">No photo</div><div class="tx"><b>Water bottles</b>
+      <div class="q">3 per person</div>
+      <div class="d">Any 1-liter bottles.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>water-bottles</code></div></div></div><div class="it" id="clothes-and-shoes"><div class="noimg">No photo</div><div class="tx"><b>Clothes and shoes</b>
+      <div class="q">1 set per person</div>
+      <div class="d">Sturdy shoes, wool socks, rain poncho, a change of clothes.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>clothes-and-shoes</code></div></div></div><div class="it" id="fuel-in-the-car"><div class="noimg">No photo</div><div class="tx"><b>Fuel in the car</b>
+      <div class="q">Half tank, always</div>
+      <div class="d">Never let the tank drop below half.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>fuel-in-the-car</code></div></div></div><div class="it" id="where-to-go"><div class="noimg">No photo</div><div class="tx"><b>Where to go</b>
+      <div class="q">1 plan per home</div>
+      <div class="d">A destination and two different routes to get there.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>where-to-go</code></div></div></div></div><h3>Car kit</h3><div class="grid"><div class="it" id="blanket"><div class="noimg">No photo</div><div class="tx"><b>Blanket</b>
+      <div class="q">1 per car</div>
+      <div class="d">Wool or a thick fleece.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>blanket</code></div></div></div><div class="it" id="water"><div class="noimg">No photo</div><div class="tx"><b>Water</b>
+      <div class="q">1 gallon per car</div>
+      <div class="d">Bottles or a jug. Replace every 6 months.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>water</code></div></div></div><div class="it" id="jump-starter"><div class="noimg">No photo</div><div class="tx"><b>Jump starter</b>
+      <div class="q">1 per car</div>
+      <div class="d">Portable battery, like NOCO Boost. Works without a second car.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=NOCO+Boost+jump+starter" target="_blank" rel="noopener">Shop (in app)</a><code>jump-starter</code></div></div></div><div class="it" id="flashlight-and-spare-batteries"><div class="noimg">No photo</div><div class="tx"><b>Flashlight and spare batteries</b>
+      <div class="q">1 per car</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>flashlight-and-spare-batteries</code></div></div></div><div class="it" id="snacks"><div class="noimg">No photo</div><div class="tx"><b>Snacks</b>
+      <div class="q">1 box per car</div>
+      <div class="d">Energy bars or the emergency food bars.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>snacks</code></div></div></div><div class="it" id="phone-charging-cable"><div class="noimg">No photo</div><div class="tx"><b>Phone charging cable</b>
+      <div class="q">1 per car</div>
+      <div class="d">One that fits your car&#x27;s plug.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>phone-charging-cable</code></div></div></div><div class="it" id="small-first-aid-kit"><div class="noimg">No photo</div><div class="tx"><b>Small first aid kit</b>
+      <div class="q">1 per car</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=car+first+aid+kit" target="_blank" rel="noopener">Shop (in app)</a><code>small-first-aid-kit</code></div></div></div><div class="it" id="ice-scraper-and-small-shovel"><div class="noimg">No photo</div><div class="tx"><b>Ice scraper and small shovel</b>
+      <div class="q">1 per car</div>
+      <div class="d">For ice storms and getting unstuck.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>ice-scraper-and-small-shovel</code></div></div></div><div class="it" id="reflective-triangles"><div class="noimg">No photo</div><div class="tx"><b>Reflective triangles</b>
+      <div class="q">1 set per car</div>
+      <div class="d">Set behind the car if you break down.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=reflective+warning+triangles" target="_blank" rel="noopener">Shop (in app)</a><code>reflective-triangles</code></div></div></div><div class="it" id="tire-inflator"><div class="noimg">No photo</div><div class="tx"><b>Tire inflator</b>
+      <div class="q">1 per car</div>
+      <div class="d">Plugs into the car. Fixes a slow leak enough to get home.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=12V+portable+tire+inflator" target="_blank" rel="noopener">Shop (in app)</a><code>tire-inflator</code></div></div></div></div><h2 id="t6">Family, Pets, and Skills</h2><h3>Babies and children</h3><div class="grid"><div class="it" id="formula"><div class="noimg">No photo</div><div class="tx"><b>Formula</b>
+      <div class="q">1 month per baby</div>
+      <div class="d">Your baby&#x27;s usual formula. Ready-to-feed needs no water.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>formula</code></div></div></div><div class="it" id="bottles-and-nipples"><div class="noimg">No photo</div><div class="tx"><b>Bottles and nipples</b>
+      <div class="q">6 per baby</div>
+      <div class="d">Extra, so you can wash less.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>bottles-and-nipples</code></div></div></div><div class="it" id="diapers"><div class="noimg">No photo</div><div class="tx"><b>Diapers</b>
+      <div class="q">About 250 per baby per month</div>
+      <div class="d">In the next size up too.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><code>diapers</code></div></div></div><div class="it" id="baby-wipes"><div class="noimg">No photo</div><div class="tx"><b>Baby wipes</b>
+      <div class="q">4 packs per baby</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>baby-wipes</code></div></div></div><div class="it" id="children-s-fever-medicine"><div class="noimg">No photo</div><div class="tx"><b>Children&#x27;s fever medicine</b>
+      <div class="q">1 bottle per child</div>
+      <div class="d">Children&#x27;s acetaminophen or ibuprofen. Dose by weight, from the label.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=children%27s+acetaminophen" target="_blank" rel="noopener">Shop (in app)</a><code>children-s-fever-medicine</code></div></div></div><div class="it" id="comfort-items"><div class="noimg">No photo</div><div class="tx"><b>Comfort items</b>
+      <div class="q">A few per child</div>
+      <div class="d">Favorite toy, blanket, books, games.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>comfort-items</code></div></div></div></div><h3>Older adults and medicines that need cold</h3><div class="grid"><div class="it" id="cooler-and-ice-packs"><div class="noimg">No photo</div><div class="tx"><b>Cooler and ice packs</b>
+      <div class="q">1 per home</div>
+      <div class="d">For medicines that must stay cold.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=insulated+cooler+ice+packs" target="_blank" rel="noopener">Shop (in app)</a><code>cooler-and-ice-packs</code></div></div></div><div class="it" id="insulin-cooling-wallet"><div class="noimg">No photo</div><div class="tx"><b>Insulin cooling wallet</b>
+      <div class="q">1 per person on insulin</div>
+      <div class="d">Frio-type wallet. Stays cool with water, no ice or power.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Frio+insulin+cooling+wallet" target="_blank" rel="noopener">Shop (in app)</a><code>insulin-cooling-wallet</code></div></div></div><div class="it" id="spare-mobility-aids-and-batteries"><div class="noimg">No photo</div><div class="tx"><b>Spare mobility aids and batteries</b>
+      <div class="q">As needed</div>
+      <div class="d">Cane, walker, hearing aid, or scooter batteries.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>spare-mobility-aids-and-batteries</code></div></div></div><div class="it" id="list-of-medical-devices-and-how-to-power-them"><div class="noimg">No photo</div><div class="tx"><b>List of medical devices and how to power them</b>
+      <div class="q">1 per person</div>
+      <div class="d">Keep it with the medication list.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>list-of-medical-devices-and-how-to-power-them</code></div></div></div></div><h3>Pets and special needs</h3><div class="grid"><div class="it" id="pet-food"><div class="noimg">No photo</div><div class="tx"><b>Pet food</b>
+      <div class="q">30 days per pet</div>
+      <div class="d">Usual brand, sealed bag or bin.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><code>pet-food</code></div></div></div><div class="it" id="pet-water"><div class="noimg">No photo</div><div class="tx"><b>Pet water</b>
+      <div class="q">1 month per pet</div>
+      <div class="d">About 1 oz per pound of body weight per day.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>pet-water</code></div></div></div><div class="it" id="pet-medicine-and-records"><div class="noimg">No photo</div><div class="tx"><b>Pet medicine and records</b>
+      <div class="q">30 days per pet</div>
+      <div class="d">Medicines, vaccination records, carrier, leash.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>pet-medicine-and-records</code></div></div></div><div class="it" id="medical-equipment-backup"><div class="noimg">No photo</div><div class="tx"><b>Medical equipment backup</b>
+      <div class="q">Per device</div>
+      <div class="d">Battery backup for CPAP or oxygen. Ask your equipment supplier.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><code>medical-equipment-backup</code></div></div></div><div class="it" id="tell-your-power-company"><div class="noimg">No photo</div><div class="tx"><b>Tell your power company</b>
+      <div class="q">1 call</div>
+      <div class="d">Ask about their medical needs list if someone depends on equipment.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>tell-your-power-company</code></div></div></div></div><h3>Skills</h3><div class="grid"><div class="it" id="canning"><div class="noimg">No photo</div><div class="tx"><b>Canning</b>
+      <div class="q">Learn</div>
+      <div class="d">USDA Complete Guide to Home Canning (free).</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://nchfp.uga.edu/" target="_blank" rel="noopener">Guide (in app)</a><code>canning</code></div></div></div><div class="it" id="gardening"><div class="noimg">No photo</div><div class="tx"><b>Gardening</b>
+      <div class="q">Learn</div>
+      <div class="d">Clemson Extension guides for South Carolina.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://hgic.clemson.edu/" target="_blank" rel="noopener">Guides (in app)</a><code>gardening</code></div></div></div><div class="it" id="first-aid-and-cpr"><div class="noimg">No photo</div><div class="tx"><b>First aid and CPR</b>
+      <div class="q">Learn</div>
+      <div class="d">American Red Cross classes.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.redcross.org/take-a-class" target="_blank" rel="noopener">Classes (in app)</a><code>first-aid-and-cpr</code></div></div></div><div class="it" id="fire-starting"><div class="noimg">No photo</div><div class="tx"><b>Fire starting</b>
+      <div class="q">10 lighters + 1 rod per home</div>
+      <div class="d">Bic lighters plus a ferro rod as backup.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=ferro+rod+fire+starter" target="_blank" rel="noopener">Shop (in app)</a><code>fire-starting</code></div></div></div><div class="it" id="cooking-without-power"><div class="noimg">No photo</div><div class="tx"><b>Cooking without power</b>
+      <div class="q">Practice</div>
+      <div class="d">Practice once with your camp stove before you need it.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>cooking-without-power</code></div></div></div></div><h3>Morale and faith</h3><div class="grid"><div class="it" id="daily-routine"><div class="noimg">No photo</div><div class="tx"><b>Daily routine</b>
+      <div class="q">Household</div>
+      <div class="d">Set times to eat, work, pray, and sleep.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>daily-routine</code></div></div></div><div class="it" id="bible-and-devotional-reading"><div class="noimg">No photo</div><div class="tx"><b>Bible and devotional reading</b>
+      <div class="q">1 per person</div>
+      <div class="d">Prayer books and devotionals you use.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>bible-and-devotional-reading</code></div></div></div><div class="it" id="books-cards-and-games"><div class="noimg">No photo</div><div class="tx"><b>Books, cards, and games</b>
+      <div class="q">A shelf&#x27;s worth</div>
+      <div class="d">Anything that doesn&#x27;t need power.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>books-cards-and-games</code></div></div></div><div class="it" id="one-person-in-charge"><div class="noimg">No photo</div><div class="tx"><b>One person in charge</b>
+      <div class="q">Household</div>
+      <div class="d">Agree now on who makes the final call.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>one-person-in-charge</code></div></div></div></div><h2 id="t7">House and Tools</h2><h3>Utility shutoffs</h3><div class="grid"><div class="it" id="gas-and-water-shutoff-wrench"><div class="noimg">No photo</div><div class="tx"><b>Gas and water shutoff wrench</b>
+      <div class="q">1 per home</div>
+      <div class="d">Keep it tied near the gas meter.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=gas+water+shutoff+wrench" target="_blank" rel="noopener">Shop (in app)</a><code>gas-and-water-shutoff-wrench</code></div></div></div></div><h3>Fire safety</h3><div class="grid"><div class="it" id="smoke-alarms"><div class="noimg">No photo</div><div class="tx"><b>Smoke alarms</b>
+      <div class="q">1 per bedroom + 1 per level</div>
+      <div class="d">10-year sealed battery. In every bedroom, outside sleeping areas, and on every level.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=10+year+smoke+alarm" target="_blank" rel="noopener">Shop (in app)</a><code>smoke-alarms</code></div></div></div><div class="it" id="escape-ladder"><div class="noimg">No photo</div><div class="tx"><b>Escape ladder</b>
+      <div class="q">1 per upstairs bedroom</div>
+      <div class="d">For every upstairs bedroom.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=fire+escape+ladder+2+story" target="_blank" rel="noopener">Shop (in app)</a><code>escape-ladder</code></div></div></div></div><h3>Basic tools</h3><div class="grid"><div class="it" id="duct-tape"><div class="noimg">No photo</div><div class="tx"><b>Duct tape</b>
+      <div class="q">2 rolls per home</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>duct-tape</code></div></div></div><div class="it" id="heavy-tarps"><div class="noimg">No photo</div><div class="tx"><b>Heavy tarps</b>
+      <div class="q">2 per home</div>
+      <div class="d">8 by 10 feet or bigger. Covers a damaged roof or window.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=heavy+duty+tarp+8x10" target="_blank" rel="noopener">Shop (in app)</a><code>heavy-tarps</code></div></div></div><div class="it" id="plastic-sheeting"><div class="noimg">No photo</div><div class="tx"><b>Plastic sheeting</b>
+      <div class="q">1 roll per home</div>
+      <div class="d">6 mil. Seals a room in a chemical emergency.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=6+mil+plastic+sheeting" target="_blank" rel="noopener">Shop (in app)</a><code>plastic-sheeting</code></div></div></div><div class="it" id="work-gloves"><div class="noimg">No photo</div><div class="tx"><b>Work gloves</b>
+      <div class="q">1 pair per adult</div>
+      <div class="d">Leather.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=leather+work+gloves" target="_blank" rel="noopener">Shop (in app)</a><code>work-gloves</code></div></div></div><div class="it" id="multi-tool"><div class="noimg">No photo</div><div class="tx"><b>Multi-tool</b>
+      <div class="q">1 per home</div>
+      <div class="d">Pliers, knife, screwdrivers in one.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=multi+tool" target="_blank" rel="noopener">Shop (in app)</a><code>multi-tool</code></div></div></div><div class="it" id="rope-or-paracord"><div class="noimg">No photo</div><div class="tx"><b>Rope or paracord</b>
+      <div class="q">100 feet per home</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=paracord+100+ft" target="_blank" rel="noopener">Shop (in app)</a><code>rope-or-paracord</code></div></div></div><div class="it" id="basic-tool-kit"><div class="noimg">No photo</div><div class="tx"><b>Basic tool kit</b>
+      <div class="q">1 per home</div>
+      <div class="d">Hammer, screwdrivers, pliers, adjustable wrench, nails, screws.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=home+tool+kit" target="_blank" rel="noopener">Shop (in app)</a><code>basic-tool-kit</code></div></div></div><div class="it" id="shovel-and-hand-saw"><div class="noimg">No photo</div><div class="tx"><b>Shovel and hand saw</b>
+      <div class="q">1 each per home</div>
+      <div class="d">For debris, snow, and fallen branches.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>shovel-and-hand-saw</code></div></div></div><div class="it" id="zip-ties-and-utility-knife"><div class="noimg">No photo</div><div class="tx"><b>Zip ties and utility knife</b>
+      <div class="q">1 pack + 1 knife</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>zip-ties-and-utility-knife</code></div></div></div></div><h3>Repairs and getting around</h3><div class="grid"><div class="it" id="plumbing-repair-kit"><div class="noimg">No photo</div><div class="tx"><b>Plumbing repair kit</b>
+      <div class="q">1 per home</div>
+      <div class="d">Push-fit fittings, pipe tape, a pipe cutter, and clamps.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=push+fit+plumbing+repair+kit" target="_blank" rel="noopener">Shop (in app)</a><code>plumbing-repair-kit</code></div></div></div><div class="it" id="plywood-sheets"><div class="noimg">No photo</div><div class="tx"><b>Plywood sheets</b>
+      <div class="q">4 sheets per home</div>
+      <div class="d">For broken windows and doors.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>plywood-sheets</code></div></div></div><div class="it" id="screws-and-nails-assortment"><div class="noimg">No photo</div><div class="tx"><b>Screws and nails assortment</b>
+      <div class="q">1 box each</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>screws-and-nails-assortment</code></div></div></div><div class="it" id="roof-patch-and-window-plastic"><div class="noimg">No photo</div><div class="tx"><b>Roof patch and window plastic</b>
+      <div class="q">1 each</div>
+      <div class="d">Roof sealant and clear plastic film.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=roof+patch+sealant" target="_blank" rel="noopener">Shop (in app)</a><code>roof-patch-and-window-plastic</code></div></div></div><div class="it" id="bicycle-with-tire-repair-kit-and-pump"><div class="noimg">No photo</div><div class="tx"><b>Bicycle with tire repair kit and pump</b>
+      <div class="q">1 per adult</div>
+      <div class="d">For when gas runs out.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=bike+tire+repair+kit+pump" target="_blank" rel="noopener">Shop (in app)</a><code>bicycle-with-tire-repair-kit-and-pump</code></div></div></div><div class="it" id="garden-cart-or-wagon"><div class="noimg">No photo</div><div class="tx"><b>Garden cart or wagon</b>
+      <div class="q">1 per home</div>
+      <div class="d">Moves water, wood, and supplies.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=garden+cart+wagon" target="_blank" rel="noopener">Shop (in app)</a><code>garden-cart-or-wagon</code></div></div></div></div><h2 id="t8">Growing and Preserving Food</h2><h3>Survival garden</h3><div class="grid"><div class="it" id="heirloom-seed-kit"><div class="noimg">No photo</div><div class="tx"><b>Heirloom seed kit</b>
+      <div class="q">1 per home</div>
+      <div class="d">Open-pollinated seeds you can save and replant. Pick a kit for zones 7 and 8.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=heirloom+seed+kit+zone+7" target="_blank" rel="noopener">Shop (in app)</a><code>heirloom-seed-kit</code></div></div></div><div class="it" id="garden-tools"><div class="noimg">No photo</div><div class="tx"><b>Garden tools</b>
+      <div class="q">1 set per home</div>
+      <div class="d">Shovel, hoe, rake, hand trowel, and a hose or watering can.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>garden-tools</code></div></div></div><div class="it" id="planting-calendar-for-your-area"><div class="noimg">No photo</div><div class="tx"><b>Planting calendar for your area</b>
+      <div class="q">1 per home</div>
+      <div class="d">Clemson Extension guides for South Carolina.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://hgic.clemson.edu/" target="_blank" rel="noopener">Guides (in app)</a><code>planting-calendar-for-your-area</code></div></div></div></div><h3>Preserving the harvest</h3><div class="grid"><div class="it" id="water-bath-canner"><div class="noimg">No photo</div><div class="tx"><b>Water-bath canner</b>
+      <div class="q">1 per home</div>
+      <div class="d">For fruit, jams, pickles, and tomatoes with added acid.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=water+bath+canner" target="_blank" rel="noopener">Shop (in app)</a><code>water-bath-canner</code></div></div></div><div class="it" id="pressure-canner"><div class="noimg">No photo</div><div class="tx"><b>Pressure canner</b>
+      <div class="q">1 per home</div>
+      <div class="d">Required for vegetables, beans, and meat. Presto or All American.</div>
+      
+      <div class="ft"><span class="t EXACT">This brand matters</span><a href="https://www.amazon.com/s?k=Presto+pressure+canner+23+quart" target="_blank" rel="noopener">Shop (in app)</a><code>pressure-canner</code></div></div></div><div class="it" id="canning-jars-and-extra-lids"><div class="noimg">No photo</div><div class="tx"><b>Canning jars and extra lids</b>
+      <div class="q">4 dozen jars + 10 dozen lids</div>
+      <div class="d">Jars reuse. Lids are one-time use, so stock plenty.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=Ball+canning+jars+lids" target="_blank" rel="noopener">Shop (in app)</a><code>canning-jars-and-extra-lids</code></div></div></div><div class="it" id="food-dehydrator"><div class="noimg">No photo</div><div class="tx"><b>Food dehydrator</b>
+      <div class="q">1 per home</div>
+      <div class="d">Or dry on screens in the sun.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=food+dehydrator" target="_blank" rel="noopener">Shop (in app)</a><code>food-dehydrator</code></div></div></div><div class="it" id="usda-canning-guide"><div class="noimg">No photo</div><div class="tx"><b>USDA canning guide</b>
+      <div class="q">1 per home</div>
+      <div class="d">Free. Follow tested recipes exactly.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://nchfp.uga.edu/" target="_blank" rel="noopener">Guide (in app)</a><code>usda-canning-guide</code></div></div></div></div><h3>Small livestock, fishing, and hunting</h3><div class="grid"><div class="it" id="laying-hens"><div class="noimg">No photo</div><div class="tx"><b>Laying hens</b>
+      <div class="q">4 to 6 per home</div>
+      <div class="d">A few hens give eggs most days. Need a coop, feed, and water.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>laying-hens</code></div></div></div><div class="it" id="stored-chicken-feed"><div class="noimg">No photo</div><div class="tx"><b>Stored chicken feed</b>
+      <div class="q">50 lb per month for 6 hens</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>stored-chicken-feed</code></div></div></div><div class="it" id="fishing-gear"><div class="noimg">No photo</div><div class="tx"><b>Fishing gear</b>
+      <div class="q">1 kit per home</div>
+      <div class="d">Rod, line, hooks, and sinkers.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.amazon.com/s?k=fishing+kit" target="_blank" rel="noopener">Shop (in app)</a><code>fishing-gear</code></div></div></div><div class="it" id="fishing-and-hunting-licenses"><div class="noimg">No photo</div><div class="tx"><b>Fishing and hunting licenses</b>
+      <div class="q">Each adult</div>
+      <div class="d">South Carolina DNR.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://www.dnr.sc.gov/" target="_blank" rel="noopener">SC DNR (in app)</a><code>fishing-and-hunting-licenses</code></div></div></div></div><h2 id="t9">Community and Neighbors</h2><h3>Barter and trade</h3><div class="grid"><div class="it" id="extra-salt-coffee-and-sugar"><div class="noimg">No photo</div><div class="tx"><b>Extra salt, coffee, and sugar</b>
+      <div class="q">A few pounds each</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>extra-salt-coffee-and-sugar</code></div></div></div><div class="it" id="extra-batteries-lighters-and-matches"><div class="noimg">No photo</div><div class="tx"><b>Extra batteries, lighters, and matches</b>
+      <div class="q">A few packs</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>extra-batteries-lighters-and-matches</code></div></div></div><div class="it" id="extra-soap-toothpaste-and-toilet-paper"><div class="noimg">No photo</div><div class="tx"><b>Extra soap, toothpaste, and toilet paper</b>
+      <div class="q">A few of each</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>extra-soap-toothpaste-and-toilet-paper</code></div></div></div><div class="it" id="extra-seeds"><div class="noimg">No photo</div><div class="tx"><b>Extra seeds</b>
+      <div class="q">A few packets</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>extra-seeds</code></div></div></div></div><h2 id="t10">Library and Learning</h2><h3>Ready at Home Library</h3><div class="grid"><div class="it" id="ready-at-home-library-folder"><div class="noimg">No photo</div><div class="tx"><b>Ready at Home Library folder</b>
+      <div class="q">1 copy on each device</div>
+      <div class="d">Free medical and survival manuals plus classic books. Download them now, while you have internet.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://drive.google.com/drive/folders/1P1n9CGBXVRGDMGFtRRVqDuK2L6INaadO" target="_blank" rel="noopener">Open (in app)</a><code>ready-at-home-library-folder</code></div></div></div><div class="it" id="start-here-guide"><div class="noimg">No photo</div><div class="tx"><b>Start Here guide</b>
+      <div class="q">Read first</div>
+      <div class="d">How to put the books on a phone, tablet, or e-reader, and what else to add.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://docs.google.com/document/d/1o06ghbWWoiyDPv0skT0WCj6RqNNV1gKmzY9di3kVkxc/view" target="_blank" rel="noopener">Read (in app)</a><code>start-here-guide</code></div></div></div></div><h3>Paper copies</h3><div class="grid"><div class="it" id="fm-21-76-survival-print"><div class="noimg">No photo</div><div class="tx"><b>FM 21-76 Survival (print)</b>
+      <div class="q">1 per home</div>
+      <div class="d">Print it or buy a bound copy.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>fm-21-76-survival-print</code></div></div></div><div class="it" id="regional-edible-plants-guide"><div class="noimg">No photo</div><div class="tx"><b>Regional edible plants guide</b>
+      <div class="q">1 per home</div>
+      <div class="d">For the Southeast. Buy in print.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=edible+wild+plants+southeast+field+guide" target="_blank" rel="noopener">Shop (in app)</a><code>regional-edible-plants-guide</code></div></div></div><div class="it" id="a-bible"><div class="noimg">No photo</div><div class="tx"><b>A Bible</b>
+      <div class="q">1 per person</div>
+      
+      
+      <div class="ft"><span class="t ANY">Any brand</span><code>a-bible</code></div></div></div></div><h3>Offline Wikipedia</h3><div class="grid"><div class="it" id="kiwix-app"><div class="noimg">No photo</div><div class="tx"><b>Kiwix app</b>
+      <div class="q">1 per device</div>
+      <div class="d">Runs Wikipedia and other references with no internet.</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://kiwix.org/" target="_blank" rel="noopener">Get it (in app)</a><code>kiwix-app</code></div></div></div><div class="it" id="wikimed-and-ifixit-archives"><div class="noimg">No photo</div><div class="tx"><b>WikiMed and iFixit archives</b>
+      <div class="q">1 each</div>
+      <div class="d">Medical articles (about 2 GB) and repair guides (about 3 GB).</div>
+      
+      <div class="ft"><span class="t ANY">Any brand</span><a href="https://library.kiwix.org/" target="_blank" rel="noopener">Library (in app)</a><code>wikimed-and-ifixit-archives</code></div></div></div><div class="it" id="large-memory-card"><div class="noimg">No photo</div><div class="tx"><b>Large memory card</b>
+      <div class="q">1 per device</div>
+      <div class="d">256 GB microSD, if your device takes one.</div>
+      
+      <div class="ft"><span class="t TYPE">Type matters</span><a href="https://www.amazon.com/s?k=256GB+microSD+card" target="_blank" rel="noopener">Shop (in app)</a><code>large-memory-card</code></div></div></div></div><h2 id="levels">Plan levels (Good, Better, Best, Major build)</h2><table><tr><th>Need</th><th>No cost</th><th>Good</th><th>Better</th><th>Best</th><th>Major build</th></tr><tr><td><b>Water storage</b></td><td>Fill clean containers you already have, date them<br><small>$0</small></td><td>Jugs with spigots (7 gal) for 2 weeks, bathtub bladder<br><small>$80 to $120</small></td><td>55-gallon drums with pump and wrench, or stackable bricks<br><small>$150 to $300</small></td><td>Food-grade 275-gallon tote with cover, adapter, 12-volt pump<br><small>$200 to $400 used, $600+ new</small></td><td>Rain catchment with gutters, first-flush, and 1,000+ gallon cistern<br><small>$2,000 to $8,000</small></td></tr><tr><td><b>Water treatment</b></td><td>Plain bleach you have, boiling<br><small>$0</small></td><td>Fresh unscented bleach, dropper, Sawyer Squeeze per person<br><small>$50 to $80</small></td><td>Countertop gravity filter with carbon, Micropur tablets<br><small>$150 to $350</small></td><td>Gravity filter plus spare elements, travel kit (bags, carbon add-on, GRAYL)<br><small>$400 to $600</small></td><td>Whole-house filtration with UV for a well<br><small>$1,500 to $4,000 installed</small></td></tr><tr><td><b>Medical and medicine</b></td><td>List of medicines and doses, doctor and pharmacy numbers in the app<br><small>$0</small></td><td>First aid kit, pain relievers, tourniquet, 2 weeks of medicines<br><small>$60 to $120</small></td><td>Trauma kit, 30 days of medicines (ask doctor about 90-day fills), thermometer, blood pressure cuff<br><small>$150 to $300</small></td><td>Stop the Bleed or first aid class, 90 days of medicines, fridge medicine cooler<br><small>$300 to $600</small></td><td>Backup power sized for medical devices (see Power)<br><small>see Power</small></td></tr><tr><td><b>Power and light</b></td><td>Find flashlights and batteries, charge everything before storms<br><small>$0</small></td><td>Headlamp per person, lanterns, power bank per phone<br><small>$60 to $120</small></td><td>Battery power station (about 1,000 Wh)<br><small>$400 to $800</small></td><td>Power station plus solar panels, or dual-fuel generator with fuel stored safely and CO alarms<br><small>$1,000 to $2,500</small></td><td>Standby generator with transfer switch, or solar with home battery<br><small>$8,000 to $30,000+</small></td></tr><tr><td><b>Food</b></td><td>Count your pantry. In the Food topic, enter about how many days the food you already have would last.<br><small>$0</small></td><td>Start of the Food list: rice, dried beans, cooking oil, and sugar. About 2 weeks of food for your household.<br><small>$20 to $40 per person</small></td><td>The rest of the Food list. Together that makes 1 month of food for your household.<br><small>$250 to $400 per person</small></td><td>Buy the Food list 3 times over (3 months), packed in buckets with Mylar bags and oxygen absorbers.<br><small>$700 to $1,200 per person</small></td><td>6 to 12 months stored, plus a garden (see Growing food)<br><small>$2,000+ per person</small></td></tr><tr><td><b>Sanitation</b></td><td>Trash bags and a bucket you have<br><small>$0</small></td><td>Bucket toilet kit with bags and kitty litter, wipes, hand sanitizer<br><small>$40 to $70</small></td><td>Extra supplies for 1 month, bleach for cleaning<br><small>$80 to $150</small></td><td>Composting toilet<br><small>$900 to $1,200</small></td><td>Septic-safe backup plan or outhouse (check local rules)<br><small>varies</small></td></tr><tr><td><b>Heat and cooling</b></td><td>Pick one room to keep warm, blankets, close off other rooms<br><small>$0</small></td><td>Sleeping bags rated cold, hand warmers, battery fans<br><small>$100 to $200</small></td><td>Indoor-safe propane heater, fuel, CO alarm<br><small>$200 to $350</small></td><td>Wood stove (check insurance) or power station that runs a fan and electric blanket<br><small>$1,500 to $5,000</small></td><td>Whole-home backup heat on the standby generator<br><small>with generator</small></td></tr><tr><td><b>Cooking</b></td><td>Foods that need no cooking<br><small>$0</small></td><td>Butane camp stove with fuel (outdoors or well vented)<br><small>$40 to $80</small></td><td>Propane camp stove, larger tank, lighters, manual can opener<br><small>$100 to $200</small></td><td>Outdoor rocket stove or grill with backup fuel, pressure cooker to save fuel<br><small>$200 to $400</small></td><td>Outdoor kitchen with wood or propane<br><small>$1,000+</small></td></tr><tr><td><b>Communication and news</b></td><td>Family contact list in the app, out-of-town contact<br><small>$0</small></td><td>Hand-crank weather radio<br><small>$30 to $60</small></td><td>Two-way radios (GMRS or FRS) for family<br><small>$80 to $200</small></td><td>GMRS license and base station, neighborhood channel<br><small>$250 to $500</small></td><td>Ham radio license and station<br><small>$500 to $2,000</small></td></tr><tr><td><b>Documents and cash</b></td><td>Photos of IDs and insurance on your phone, list of accounts<br><small>$0</small></td><td>Cash in small bills (2 weeks of basics), fireproof pouch<br><small>$25 plus cash</small></td><td>Encrypted USB drive with documents, copies in go-bags<br><small>$40 to $80</small></td><td>Fireproof safe, home inventory video<br><small>$150 to $400</small></td><td>Safe bolted down in a safe room<br><small>with Home security</small></td></tr><tr><td><b>Go-bag and leaving</b></td><td>Plan where you&#x27;d go and two ways to get there<br><small>$0</small></td><td>Backpack per person with water, food, light, first aid<br><small>$60 to $120 each</small></td><td>Car kit, paper maps, full tank habit<br><small>$100 to $200</small></td><td>Complete bags with water filter, shelter, medicines, cash<br><small>$250 to $400 each</small></td><td>Second location stocked (family or land)<br><small>varies</small></td></tr><tr><td><b>Home security</b></td><td>Know your neighbors, lock routine, porch light habit<br><small>$0</small></td><td>Door reinforcement kit, motion lights<br><small>$60 to $150</small></td><td>Security film on ground-floor glass, cameras with battery backup<br><small>$200 to $500</small></td><td>Solid core doors, upgraded locks, safe room setup<br><small>$800 to $2,000</small></td><td>Storm shelter or hardened safe room<br><small>$5,000 to $20,000</small></td></tr><tr><td><b>Water access for wells</b></td><td>Know your pump size and starting watts (ask a well company)<br><small>$0</small></td><td>Fill tub and jugs before storms (uses Water storage)<br><small>$0</small></td><td>Generator sized to start the pump, with safe hookup<br><small>$1,000 to $2,500</small></td><td>Hand pump installed beside the electric pump<br><small>$1,500 to $3,500 installed</small></td><td>Solar well pump system with battery<br><small>$5,000 to $15,000</small></td></tr><tr><td><b>Growing food</b></td><td>Save seeds, start a few pots<br><small>$0</small></td><td>Seeds, soil, two raised beds<br><small>$100 to $250</small></td><td>Canning gear, more beds, fruit trees<br><small>$300 to $700</small></td><td>Small flock of hens with coop<br><small>$800 to $2,000</small></td><td>Greenhouse, root cellar, larger livestock<br><small>$5,000+</small></td></tr></table></main></body></html>
