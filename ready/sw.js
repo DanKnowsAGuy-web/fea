@@ -1,6 +1,6 @@
 // Ready at Home: keeps the app working with no internet.
 // Network first, so people get updates when online; cached copy when offline.
-const CACHE = "ready-2026-12-05";
+const CACHE = "ready-2026-12-06";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

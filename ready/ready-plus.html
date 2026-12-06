@@ -8,23 +8,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
 <title>Ready Plus</title>
-<script>
-/* Soft password gate (not encryption). Shown only on the website, never on a downloaded copy. */
-(function(){var ok=false;try{ok=localStorage.getItem("rah-ok")==="1"}catch(e){}
-if(!ok&&/danknowsaguy\.org$|^127\.0\.0\.1$|^localhost$/.test(location.hostname))document.documentElement.classList.add("rah-locked");})();
-</script>
-<style>
-html.rah-locked body>*:not(#rah-gate){display:none!important}
-#rah-gate{display:none}
-html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#f6f5f1;color:#16181a;font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-#rah-gate form{width:100%;max-width:420px;background:#fff;border:2px solid #dedbd3;border-radius:20px;padding:28px}
-#rah-gate h1{font-size:1.6rem;margin:0 0 8px;line-height:1.2}
-#rah-gate p{margin:0 0 18px;color:#474c51;font-size:1.05rem;line-height:1.5}
-#rah-gate input{width:100%;min-height:60px;border-radius:14px;border:2px solid #16181a;padding:0 16px;font-size:1.15rem;font-family:inherit}
-#rah-gate button{width:100%;min-height:60px;margin-top:12px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer}
-#rah-gate .err{color:#b0244f;font-weight:700;margin:10px 0 0;min-height:1.4em}
-</style>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -375,17 +358,6 @@ html.rah-locked #rah-gate{display:flex;min-height:100vh;align-items:center;justi
 </style>
 </head>
 <body>
-<div id="rah-gate"><form id="rah-form" autocomplete="off">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px"><img src="/assets/brand/dkag-logo-light.svg" alt="Dan Knows a Guy" style="height:46px;width:auto"><img src="/ready/readyplus-wordmark.svg" alt="Ready Plus" style="height:28px;width:auto"></div><p>Password</p>
-<input id="rah-pw" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="" aria-label="Password">
-<button type="submit">Open</button><p class="err" id="rah-err" role="alert"></p></form></div>
-<script>
-document.getElementById("rah-form").addEventListener("submit",function(e){e.preventDefault();
-var v=document.getElementById("rah-pw").value.trim().toLowerCase();
-if(v==="ready"){try{localStorage.setItem("rah-ok","1")}catch(x){}document.documentElement.classList.remove("rah-locked");window.scrollTo(0,0);}
-else{document.getElementById("rah-err").textContent="That's not it. Check the password and try again.";}});
-</script>
-
 <header class="top"><div class="bar" id="bar"></div></header>
 <main id="app"></main>
 <nav class="bottom"><div class="in" id="nav"></div></nav>
@@ -880,7 +852,8 @@ const D = {
           "n": 6.0,
           "unit": "",
           "tail": "per month"
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=WtKGKnfzJ4o"
         },
         {
          "id": "large-jugs-with-spigot",
@@ -894,7 +867,8 @@ const D = {
           "n": 3.0,
           "unit": "",
           "tail": "per month"
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=uJLerhld0e4"
         },
         {
          "id": "55-gallon-drum-optional",
@@ -903,7 +877,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=55+gallon+water+drum+kit+bung+wrench+pump"
+         "url": "https://www.amazon.com/s?k=55+gallon+water+drum+kit+bung+wrench+pump",
+         "video": "https://www.youtube.com/watch?v=OerWJgH-Vtk"
         },
         {
          "id": "bathtub-bladder",
@@ -912,7 +887,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=WaterBOB+bathtub+water+storage"
+         "url": "https://www.amazon.com/s?k=WaterBOB+bathtub+water+storage",
+         "video": "https://www.youtube.com/watch?v=nWhCVeMCG2Q"
         },
         {
          "id": "water-preserver-optional",
@@ -921,7 +897,8 @@ const D = {
          "qty": "Per label",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=water+preserver+concentrate+5+year"
+         "url": "https://www.amazon.com/s?k=water+preserver+concentrate+5+year",
+         "video": "https://www.youtube.com/watch?v=CVULQxujrAk"
         },
         {
          "id": "ibc-tote",
@@ -931,7 +908,8 @@ const D = {
          "badge": "TYPE",
          "linkLabel": "Find locally",
          "url": "https://www.facebook.com/marketplace/search/?query=ibc%20tote%20food%20grade",
-         "best": true
+         "best": true,
+         "video": "https://www.youtube.com/watch?v=YxKo66_DhOE"
         },
         {
          "id": "ibc-cover",
@@ -940,7 +918,8 @@ const D = {
          "qty": "1 per tote",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=IBC+tote+cover+275+gallon+UV"
+         "url": "https://www.amazon.com/s?k=IBC+tote+cover+275+gallon+UV",
+         "video": "https://www.youtube.com/watch?v=cA4jRqvPTQI"
         },
         {
          "id": "ibc-adapter",
@@ -949,7 +928,8 @@ const D = {
          "qty": "1 per tote",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=IBC+tote+adapter+garden+hose+S60x6"
+         "url": "https://www.amazon.com/s?k=IBC+tote+adapter+garden+hose+S60x6",
+         "video": "https://www.youtube.com/watch?v=YykHD_mM4Yk"
         }
        ]
       },
@@ -967,7 +947,8 @@ const D = {
          "qty": "1 gallon per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=regular+unscented+bleach"
+         "url": "https://www.amazon.com/s?k=regular+unscented+bleach",
+         "video": "https://www.youtube.com/watch?v=OR-yu0oKN-I"
         },
         {
          "id": "medicine-dropper",
@@ -990,7 +971,8 @@ const D = {
           "n": 1.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=2CD4fjiQbIk"
         },
         {
          "id": "gravity-filter-countertop",
@@ -999,7 +981,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Alexapure+Pro+water+filtration+system"
+         "url": "https://www.amazon.com/s?k=Alexapure+Pro+water+filtration+system",
+         "video": "https://www.youtube.com/watch?v=BYNiBsvOTSk"
         },
         {
          "id": "purification-tablets",
@@ -1008,7 +991,8 @@ const D = {
          "qty": "50 tablets per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Katadyn+Micropur+MP1+tablets"
+         "url": "https://www.amazon.com/s?k=Katadyn+Micropur+MP1+tablets",
+         "video": "https://www.youtube.com/watch?v=ICWTseScg5Y"
         },
         {
          "id": "coffee-filters-or-cloth",
@@ -1026,7 +1010,8 @@ const D = {
          "qty": "1 bottle per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=free+chlorine+test+strips+drinking+water"
+         "url": "https://www.amazon.com/s?k=free+chlorine+test+strips+drinking+water",
+         "video": "https://www.youtube.com/watch?v=xNAikyMZFhc"
         },
         {
          "id": "carbon-inline-filter",
@@ -1035,7 +1020,8 @@ const D = {
          "qty": "1 per kit",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Katadyn+BeFree+AC"
+         "url": "https://www.amazon.com/s?k=Katadyn+BeFree+AC",
+         "video": "https://www.youtube.com/watch?v=snxPmIMyVOk"
         },
         {
          "id": "collapsible-water-bag",
@@ -1044,7 +1030,8 @@ const D = {
          "qty": "2 per person",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=CNOC+Vecto+2L+28mm"
+         "url": "https://www.amazon.com/s?k=CNOC+Vecto+2L+28mm",
+         "video": "https://www.youtube.com/watch?v=6wJfUGC-6es"
         },
         {
          "id": "purifier-bottle",
@@ -1053,7 +1040,8 @@ const D = {
          "qty": "1 per person",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=GRAYL+GeoPress+purifier"
+         "url": "https://www.amazon.com/s?k=GRAYL+GeoPress+purifier",
+         "video": "https://www.youtube.com/watch?v=i_QxvtNrfQE"
         }
        ]
       }
@@ -1407,7 +1395,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=12V+water+transfer+pump+drinking+water"
+         "url": "https://www.amazon.com/s?k=12V+water+transfer+pump+drinking+water",
+         "video": "https://www.youtube.com/watch?v=vXg5DJWypzA"
         },
         {
          "id": "siphon-hose",
@@ -1416,7 +1405,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=jiggler+siphon+hose+food+grade"
+         "url": "https://www.amazon.com/s?k=jiggler+siphon+hose+food+grade",
+         "video": "https://www.youtube.com/watch?v=mjVpbYDOEp8"
         }
        ]
       }
@@ -1445,7 +1435,8 @@ const D = {
          "qty": "1 per year (well owners)",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=well+water+test+kit+bacteria"
+         "url": "https://www.amazon.com/s?k=well+water+test+kit+bacteria",
+         "video": "https://www.youtube.com/watch?v=7zjbpEOJZGQ"
         }
        ]
       }
@@ -1466,7 +1457,8 @@ const D = {
          "qty": "2 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=rain+barrel+55+gallon+food+grade+spigot"
+         "url": "https://www.amazon.com/s?k=rain+barrel+55+gallon+food+grade+spigot",
+         "video": "https://www.youtube.com/watch?v=g0y0BmEFUcs"
         },
         {
          "id": "first-flush-diverter",
@@ -1475,7 +1467,8 @@ const D = {
          "qty": "1 per barrel",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=rain+barrel+first+flush+diverter"
+         "url": "https://www.amazon.com/s?k=rain+barrel+first+flush+diverter",
+         "video": "https://www.youtube.com/watch?v=zn1np4_EGaY"
         },
         {
          "id": "spare-filter-elements",
@@ -1484,7 +1477,8 @@ const D = {
          "qty": "2 sets per year",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Alexapure+Pro+replacement+filter"
+         "url": "https://www.amazon.com/s?k=Alexapure+Pro+replacement+filter",
+         "video": "https://www.youtube.com/watch?v=0u1F5ugUx1k"
         },
         {
          "id": "well-hand-pump-if-you-have-a-well",
@@ -1493,7 +1487,8 @@ const D = {
          "qty": "1 per well",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=well+hand+pump"
+         "url": "https://www.amazon.com/s?k=well+hand+pump",
+         "video": "https://www.youtube.com/watch?v=txJS0pekzQM"
         }
        ]
       },
@@ -1547,6 +1542,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=b-UbD3EiqrM",
          "unit": "10 lb bag",
          "kcal": 16300
         },
@@ -1561,6 +1557,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=DXIp9QenGdA",
          "unit": "5 lb bag",
          "kcal": 8250
         },
@@ -1575,6 +1572,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=jY9mm8CrS2s",
          "unit": "2 lb bag",
          "kcal": 3440
         },
@@ -1612,6 +1610,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=2zEzN4s-KGw",
          "unit": "2 lb bag",
          "kcal": 3100
         },
@@ -1663,6 +1662,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=3WZCEHW-5pw",
          "unit": "16 oz jar",
          "kcal": 4000
         },
@@ -1714,6 +1714,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=l2jVGy-k-rY",
          "unit": "1 lb pouch",
          "kcal": 2700
         },
@@ -1728,6 +1729,7 @@ const D = {
           "unit": "lb",
           "tail": ""
          },
+         "video": "https://www.youtube.com/watch?v=s9lAFTdJdF0",
          "unit": "1 lb pouch",
          "kcal": 1630
         }
@@ -1860,7 +1862,8 @@ const D = {
           "n": 1.0,
           "unit": "oz",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=A9vAiWmiNVc"
         },
         {
          "id": "bouillon-cubes",
@@ -1977,7 +1980,8 @@ const D = {
           "n": 2.0,
           "unit": "per home",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=MV8fRcg6OMI"
         }
        ]
       }
@@ -2114,7 +2118,8 @@ const D = {
           "n": 20.0,
           "unit": "packets",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=XG8olDy4aaU"
         },
         {
          "id": "first-aid-kit",
@@ -2123,7 +2128,8 @@ const D = {
          "qty": "1 kit per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Adventure+Medical+Kits+first+aid+kit"
+         "url": "https://www.amazon.com/s?k=Adventure+Medical+Kits+first+aid+kit",
+         "video": "https://www.youtube.com/watch?v=e5fwcGI9qw8"
         },
         {
          "id": "tourniquet",
@@ -2132,7 +2138,8 @@ const D = {
          "qty": "1 per adult, plus 1 in the car",
          "badge": "EXACT",
          "linkLabel": "Buy from maker",
-         "url": "https://www.narescue.com/combat-application-tourniquet-c-a-t"
+         "url": "https://www.narescue.com/combat-application-tourniquet-c-a-t",
+         "video": "https://www.youtube.com/watch?v=jRG1P4mHPO4"
         },
         {
          "id": "pressure-bandage",
@@ -2141,7 +2148,8 @@ const D = {
          "qty": "2 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Israeli+bandage+6+inch"
+         "url": "https://www.amazon.com/s?k=Israeli+bandage+6+inch",
+         "video": "https://www.youtube.com/watch?v=1OZoCufx1XM"
         },
         {
          "id": "clotting-gauze",
@@ -2150,7 +2158,8 @@ const D = {
          "qty": "2 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=QuikClot+bleeding+control+gauze"
+         "url": "https://www.amazon.com/s?k=QuikClot+bleeding+control+gauze",
+         "video": "https://www.youtube.com/watch?v=wEc4tYpxSig"
         },
         {
          "id": "splint",
@@ -2159,7 +2168,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=SAM+Splint+36+inch"
+         "url": "https://www.amazon.com/s?k=SAM+Splint+36+inch",
+         "video": "https://www.youtube.com/watch?v=fMs0qsbE9Ms"
         },
         {
          "id": "thermometer",
@@ -2195,7 +2205,8 @@ const D = {
          "qty": "1 pack per person under 40",
          "badge": "EXACT",
          "linkLabel": "Info",
-         "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html"
+         "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html",
+         "video": "https://www.youtube.com/watch?v=n9GXz-PY2Lw"
         }
        ]
       }
@@ -2216,7 +2227,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Reliance+Luggable+Loo"
+         "url": "https://www.amazon.com/s?k=Reliance+Luggable+Loo",
+         "video": "https://www.youtube.com/watch?v=r7ExwNCcLuE"
         },
         {
          "id": "toilet-bags",
@@ -2225,7 +2237,8 @@ const D = {
          "qty": "60 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Reliance+Double+Doodie+toilet+waste+bags"
+         "url": "https://www.amazon.com/s?k=Reliance+Double+Doodie+toilet+waste+bags",
+         "video": "https://www.youtube.com/watch?v=U_XiP2ZKfNk"
         },
         {
          "id": "kitty-litter-or-pine-shavings",
@@ -2234,7 +2247,8 @@ const D = {
          "qty": "40 lb per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=clumping+cat+litter+40+lb"
+         "url": "https://www.amazon.com/s?k=clumping+cat+litter+40+lb",
+         "video": "https://www.youtube.com/watch?v=OoggUfX_06c"
         },
         {
          "id": "soap-and-hand-sanitizer",
@@ -2329,7 +2343,8 @@ const D = {
           "n": 10.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=ucmx_hj1SW8"
         },
         {
          "id": "disposable-gloves",
@@ -2368,7 +2383,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Get it",
-         "url": "https://hesperian.org/"
+         "url": "https://hesperian.org/",
+         "video": "https://www.youtube.com/watch?v=l1MyM19FVeY"
         },
         {
          "id": "dental-first-aid-kit",
@@ -2377,7 +2393,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Dentemp+temporary+filling"
+         "url": "https://www.amazon.com/s?k=Dentemp+temporary+filling",
+         "video": "https://www.youtube.com/watch?v=SdcqWhplJZQ"
         },
         {
          "id": "bucket-and-plunger-washer",
@@ -2386,7 +2403,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Rapid+Washer+plunger"
+         "url": "https://www.amazon.com/s?k=Rapid+Washer+plunger",
+         "video": "https://www.youtube.com/watch?v=8jDhA2beOrc"
         },
         {
          "id": "rodent-traps-and-sealed-bins",
@@ -2395,7 +2413,8 @@ const D = {
          "qty": "6 traps + bins",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=snap+mouse+traps"
+         "url": "https://www.amazon.com/s?k=snap+mouse+traps",
+         "video": "https://www.youtube.com/watch?v=vBeo0RlaWiQ"
         }
        ]
       },
@@ -2438,7 +2457,8 @@ const D = {
           "n": 1.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=f-gyzMORHkM"
         },
         {
          "id": "lanterns",
@@ -2447,7 +2467,8 @@ const D = {
          "qty": "2 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=LED+camping+lantern+AA"
+         "url": "https://www.amazon.com/s?k=LED+camping+lantern+AA",
+         "video": "https://www.youtube.com/watch?v=pSlT8LqCWjs"
         },
         {
          "id": "power-banks",
@@ -2461,7 +2482,8 @@ const D = {
           "n": 1.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=73gv-fiwwi8"
         },
         {
          "id": "batteries",
@@ -2470,7 +2492,8 @@ const D = {
          "qty": "48 AA + 24 AAA per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Energizer+Ultimate+Lithium+AA+24+pack"
+         "url": "https://www.amazon.com/s?k=Energizer+Ultimate+Lithium+AA+24+pack",
+         "video": "https://www.youtube.com/watch?v=kPFeDfWHS8g"
         },
         {
          "id": "portable-power-station",
@@ -2479,7 +2502,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Anker+Solix+C1000"
+         "url": "https://www.amazon.com/s?k=Anker+Solix+C1000",
+         "video": "https://www.youtube.com/watch?v=VadYsrjOusY"
         },
         {
          "id": "solar-panel",
@@ -2488,7 +2512,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=100W+portable+solar+panel+power+station"
+         "url": "https://www.amazon.com/s?k=100W+portable+solar+panel+power+station",
+         "video": "https://www.youtube.com/watch?v=7nYRJAc7FTY"
         },
         {
          "id": "generator-optional",
@@ -2497,7 +2522,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Honda+EU2200i+generator"
+         "url": "https://www.amazon.com/s?k=Honda+EU2200i+generator",
+         "video": "https://www.youtube.com/watch?v=Unk0i9wCGII"
         },
         {
          "id": "gas-cans-and-stabilizer",
@@ -2506,7 +2532,8 @@ const D = {
          "qty": "4 cans (20 gal) per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=STA-BIL+fuel+stabilizer"
+         "url": "https://www.amazon.com/s?k=STA-BIL+fuel+stabilizer",
+         "video": "https://www.youtube.com/watch?v=6Z5zte0mGU8"
         }
        ]
       }
@@ -2527,7 +2554,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Mr.+Heater+Buddy+MH9BX"
+         "url": "https://www.amazon.com/s?k=Mr.+Heater+Buddy+MH9BX",
+         "video": "https://www.youtube.com/watch?v=AJKqMzUsz9w"
         },
         {
          "id": "heater-fuel",
@@ -2536,7 +2564,8 @@ const D = {
          "qty": "30 cylinders or 2 tanks per month",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Mr.+Heater+hose+and+fuel+filter"
+         "url": "https://www.amazon.com/s?k=Mr.+Heater+hose+and+fuel+filter",
+         "video": "https://www.youtube.com/watch?v=QN4uB7_ED5E"
         },
         {
          "id": "sleeping-bags",
@@ -2550,7 +2579,8 @@ const D = {
           "n": 1.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=xciuMljlcZI"
         },
         {
          "id": "wool-blankets",
@@ -2564,7 +2594,8 @@ const D = {
           "n": 2.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=jHeQP7vemX8"
         },
         {
          "id": "battery-fans",
@@ -2573,7 +2604,8 @@ const D = {
          "qty": "1 per bedroom",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=O2COOL+10+inch+battery+fan"
+         "url": "https://www.amazon.com/s?k=O2COOL+10+inch+battery+fan",
+         "video": "https://www.youtube.com/watch?v=GGrbkBquhvQ"
         },
         {
          "id": "carbon-monoxide-detector",
@@ -2582,7 +2614,8 @@ const D = {
          "qty": "1 per floor + 1 by heater",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=First+Alert+CO400+carbon+monoxide+detector"
+         "url": "https://www.amazon.com/s?k=First+Alert+CO400+carbon+monoxide+detector",
+         "video": "https://www.youtube.com/watch?v=ji4w7vl41LM"
         },
         {
          "id": "fire-extinguisher",
@@ -2591,7 +2624,8 @@ const D = {
          "qty": "1 per floor + kitchen",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=ABC+fire+extinguisher+5+lb"
+         "url": "https://www.amazon.com/s?k=ABC+fire+extinguisher+5+lb",
+         "video": "https://www.youtube.com/watch?v=PQV71INDaqY"
         }
        ]
       }
@@ -2612,7 +2646,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Info",
-         "url": "https://www.epa.gov/burnwise"
+         "url": "https://www.epa.gov/burnwise",
+         "video": "https://www.youtube.com/watch?v=YNidEAavLlo"
         },
         {
          "id": "firewood",
@@ -2621,7 +2656,8 @@ const D = {
          "qty": "2 to 4 cords per winter",
          "badge": "TYPE",
          "linkLabel": null,
-         "url": null
+         "url": null,
+         "video": "https://www.youtube.com/watch?v=eUqS-KfYfyc"
         },
         {
          "id": "chainsaw-bar-oil-and-spare-chains",
@@ -2630,7 +2666,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=chainsaw+bar+oil+chain"
+         "url": "https://www.amazon.com/s?k=chainsaw+bar+oil+chain",
+         "video": "https://www.youtube.com/watch?v=PAktcofve00"
         },
         {
          "id": "splitting-maul",
@@ -2639,7 +2676,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Fiskars+X27"
+         "url": "https://www.amazon.com/s?k=Fiskars+X27",
+         "video": "https://www.youtube.com/watch?v=TOxKdtZwHMM"
         },
         {
          "id": "oil-lamps-and-lamp-oil",
@@ -2648,7 +2686,8 @@ const D = {
          "qty": "2 lamps + 1 gallon oil",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=oil+lamp+lamp+oil"
+         "url": "https://www.amazon.com/s?k=oil+lamp+lamp+oil",
+         "video": "https://www.youtube.com/watch?v=J5Zf4DRCMPc"
         },
         {
          "id": "generator-upkeep-kit",
@@ -2657,7 +2696,8 @@ const D = {
          "qty": "1 per generator",
          "badge": "EXACT",
          "linkLabel": null,
-         "url": null
+         "url": null,
+         "video": "https://www.youtube.com/watch?v=4RKDUAEbqvw"
         }
        ]
       },
@@ -2742,7 +2782,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Midland+ER310+emergency+radio"
+         "url": "https://www.amazon.com/s?k=Midland+ER310+emergency+radio",
+         "video": "https://www.youtube.com/watch?v=meY7ky1KPpI"
         },
         {
          "id": "two-way-radios-no-license",
@@ -2751,7 +2792,8 @@ const D = {
          "qty": "1 per adult",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Motorola+Talkabout+T470"
+         "url": "https://www.amazon.com/s?k=Motorola+Talkabout+T470",
+         "video": "https://www.youtube.com/watch?v=6hIvRFQc-bo"
         },
         {
          "id": "two-way-radios-longer-range",
@@ -2760,7 +2802,8 @@ const D = {
          "qty": "1 per adult",
          "badge": "TYPE",
          "linkLabel": "License",
-         "url": "https://wireless2.fcc.gov/UlsEntry/licManager/login.jsp"
+         "url": "https://wireless2.fcc.gov/UlsEntry/licManager/login.jsp",
+         "video": "https://www.youtube.com/watch?v=A-7ArQRKNcE"
         },
         {
          "id": "phone-number-card",
@@ -2822,7 +2865,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=SentrySafe+fire+water+chest"
+         "url": "https://www.amazon.com/s?k=SentrySafe+fire+water+chest",
+         "video": "https://www.youtube.com/watch?v=8gqKFqRLqiQ"
         },
         {
          "id": "encrypted-usb-drive",
@@ -2831,7 +2875,8 @@ const D = {
          "qty": "2 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Kingston+IronKey+Keypad+200"
+         "url": "https://www.amazon.com/s?k=Kingston+IronKey+Keypad+200",
+         "video": "https://www.youtube.com/watch?v=RfDLDsd_9wU"
         },
         {
          "id": "paper-maps",
@@ -2840,7 +2885,8 @@ const D = {
          "qty": "1 set per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=South+Carolina+Atlas+and+Gazetteer"
+         "url": "https://www.amazon.com/s?k=South+Carolina+Atlas+and+Gazetteer",
+         "video": "https://www.youtube.com/watch?v=Iyp3umjFMaE"
         }
        ]
       }
@@ -2946,7 +2992,8 @@ const D = {
          "qty": "1 per licensed adult",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Yaesu+FT-65R"
+         "url": "https://www.amazon.com/s?k=Yaesu+FT-65R",
+         "video": "https://www.youtube.com/watch?v=O9Z1asXuzJg"
         }
        ]
       },
@@ -3130,7 +3177,8 @@ const D = {
           "n": 1.0,
           "unit": "",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=2CD4fjiQbIk"
         },
         {
          "id": "emergency-food-bars",
@@ -3144,7 +3192,8 @@ const D = {
           "n": 1.0,
           "unit": "package",
           "tail": ""
-         }
+         },
+         "video": "https://www.youtube.com/watch?v=ZV5ABKMuNt0"
         },
         {
          "id": "water-bottles",
@@ -3229,7 +3278,8 @@ const D = {
          "qty": "1 per car",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=NOCO+Boost+jump+starter"
+         "url": "https://www.amazon.com/s?k=NOCO+Boost+jump+starter",
+         "video": "https://www.youtube.com/watch?v=ctP4fvzI5JY"
         },
         {
          "id": "flashlight-and-spare-batteries",
@@ -3283,7 +3333,8 @@ const D = {
          "qty": "1 set per car",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=reflective+warning+triangles"
+         "url": "https://www.amazon.com/s?k=reflective+warning+triangles",
+         "video": "https://www.youtube.com/watch?v=iUUtUkmmMMo"
         },
         {
          "id": "tire-inflator",
@@ -3292,7 +3343,8 @@ const D = {
          "qty": "1 per car",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=12V+portable+tire+inflator"
+         "url": "https://www.amazon.com/s?k=12V+portable+tire+inflator",
+         "video": "https://www.youtube.com/watch?v=TcK0hzJ8npc"
         }
        ]
       }
@@ -3388,7 +3440,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=insulated+cooler+ice+packs"
+         "url": "https://www.amazon.com/s?k=insulated+cooler+ice+packs",
+         "video": "https://www.youtube.com/watch?v=QKDASx3uIeU"
         },
         {
          "id": "insulin-cooling-wallet",
@@ -3397,7 +3450,8 @@ const D = {
          "qty": "1 per person on insulin",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Frio+insulin+cooling+wallet"
+         "url": "https://www.amazon.com/s?k=Frio+insulin+cooling+wallet",
+         "video": "https://www.youtube.com/watch?v=xjt19lvEwQY"
         },
         {
          "id": "spare-mobility-aids-and-batteries",
@@ -3531,7 +3585,8 @@ const D = {
          "qty": "10 lighters + 1 rod per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=ferro+rod+fire+starter"
+         "url": "https://www.amazon.com/s?k=ferro+rod+fire+starter",
+         "video": "https://www.youtube.com/watch?v=wzRfKoM_hVc"
         },
         {
          "id": "cooking-without-power",
@@ -3644,7 +3699,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=gas+water+shutoff+wrench"
+         "url": "https://www.amazon.com/s?k=gas+water+shutoff+wrench",
+         "video": "https://www.youtube.com/watch?v=W8OKKu0dVUA"
         }
        ]
       },
@@ -3677,7 +3733,8 @@ const D = {
          "qty": "1 per bedroom + 1 per level",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=10+year+smoke+alarm"
+         "url": "https://www.amazon.com/s?k=10+year+smoke+alarm",
+         "video": "https://www.youtube.com/watch?v=Y8duhoCdDz4"
         },
         {
          "id": "escape-ladder",
@@ -3686,7 +3743,8 @@ const D = {
          "qty": "1 per upstairs bedroom",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=fire+escape+ladder+2+story"
+         "url": "https://www.amazon.com/s?k=fire+escape+ladder+2+story",
+         "video": "https://www.youtube.com/watch?v=_C3GL_4Jp7s"
         }
        ]
       },
@@ -3739,7 +3797,8 @@ const D = {
          "qty": "2 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=heavy+duty+tarp+8x10"
+         "url": "https://www.amazon.com/s?k=heavy+duty+tarp+8x10",
+         "video": "https://www.youtube.com/watch?v=vXWMj_TbDp4"
         },
         {
          "id": "plastic-sheeting",
@@ -3748,7 +3807,8 @@ const D = {
          "qty": "1 roll per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=6+mil+plastic+sheeting"
+         "url": "https://www.amazon.com/s?k=6+mil+plastic+sheeting",
+         "video": "https://www.youtube.com/watch?v=g2l-6_oKy9c"
         },
         {
          "id": "work-gloves",
@@ -3766,7 +3826,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=multi+tool"
+         "url": "https://www.amazon.com/s?k=multi+tool",
+         "video": "https://www.youtube.com/watch?v=VZi1RagHvaU"
         },
         {
          "id": "rope-or-paracord",
@@ -3784,7 +3845,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=home+tool+kit"
+         "url": "https://www.amazon.com/s?k=home+tool+kit",
+         "video": "https://www.youtube.com/watch?v=Q878zqC2HEI"
         },
         {
          "id": "shovel-and-hand-saw",
@@ -3793,7 +3855,8 @@ const D = {
          "qty": "1 each per home",
          "badge": "ANY",
          "linkLabel": null,
-         "url": null
+         "url": null,
+         "video": "https://www.youtube.com/watch?v=c6Dn25qxTCA"
         },
         {
          "id": "zip-ties-and-utility-knife",
@@ -3823,7 +3886,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=push+fit+plumbing+repair+kit"
+         "url": "https://www.amazon.com/s?k=push+fit+plumbing+repair+kit",
+         "video": "https://www.youtube.com/watch?v=N4w2q8Ust7U"
         },
         {
          "id": "plywood-sheets",
@@ -3850,7 +3914,8 @@ const D = {
          "qty": "1 each",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=roof+patch+sealant"
+         "url": "https://www.amazon.com/s?k=roof+patch+sealant",
+         "video": "https://www.youtube.com/watch?v=UKUUqvp5VW0"
         },
         {
          "id": "bicycle-with-tire-repair-kit-and-pump",
@@ -3859,7 +3924,8 @@ const D = {
          "qty": "1 per adult",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=bike+tire+repair+kit+pump"
+         "url": "https://www.amazon.com/s?k=bike+tire+repair+kit+pump",
+         "video": "https://www.youtube.com/watch?v=58STtUM-Wow"
         },
         {
          "id": "garden-cart-or-wagon",
@@ -3868,7 +3934,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=garden+cart+wagon"
+         "url": "https://www.amazon.com/s?k=garden+cart+wagon",
+         "video": "https://www.youtube.com/watch?v=bFIiYtiqLnk"
         }
        ]
       }
@@ -3898,7 +3965,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=heirloom+seed+kit+zone+7"
+         "url": "https://www.amazon.com/s?k=heirloom+seed+kit+zone+7",
+         "video": "https://www.youtube.com/watch?v=iMErBLSyxBk"
         },
         {
          "id": "garden-tools",
@@ -3946,7 +4014,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=water+bath+canner"
+         "url": "https://www.amazon.com/s?k=water+bath+canner",
+         "video": "https://www.youtube.com/watch?v=ABzE2jI3YpM"
         },
         {
          "id": "pressure-canner",
@@ -3955,7 +4024,8 @@ const D = {
          "qty": "1 per home",
          "badge": "EXACT",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Presto+pressure+canner+23+quart"
+         "url": "https://www.amazon.com/s?k=Presto+pressure+canner+23+quart",
+         "video": "https://www.youtube.com/watch?v=SLRbm9l_I58"
         },
         {
          "id": "canning-jars-and-extra-lids",
@@ -3964,7 +4034,8 @@ const D = {
          "qty": "4 dozen jars + 10 dozen lids",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=Ball+canning+jars+lids"
+         "url": "https://www.amazon.com/s?k=Ball+canning+jars+lids",
+         "video": "https://www.youtube.com/watch?v=gDt-0nYUHeA"
         },
         {
          "id": "food-dehydrator",
@@ -3973,7 +4044,8 @@ const D = {
          "qty": "1 per home",
          "badge": "ANY",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=food+dehydrator"
+         "url": "https://www.amazon.com/s?k=food+dehydrator",
+         "video": "https://www.youtube.com/watch?v=ygE6PlbZKGA"
         },
         {
          "id": "usda-canning-guide",
@@ -4019,7 +4091,8 @@ const D = {
          "qty": "50 lb per month for 6 hens",
          "badge": "ANY",
          "linkLabel": null,
-         "url": null
+         "url": null,
+         "video": "https://www.youtube.com/watch?v=tSXqIzvpZ74"
         },
         {
          "id": "fishing-gear",
@@ -4271,7 +4344,8 @@ const D = {
          "qty": "1 per home",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=edible+wild+plants+southeast+field+guide"
+         "url": "https://www.amazon.com/s?k=edible+wild+plants+southeast+field+guide",
+         "video": "https://www.youtube.com/watch?v=ew5yeWqsWY8"
         },
         {
          "id": "a-bible",
@@ -4330,7 +4404,8 @@ const D = {
          "qty": "1 per device",
          "badge": "TYPE",
          "linkLabel": "Shop",
-         "url": "https://www.amazon.com/s?k=256GB+microSD+card"
+         "url": "https://www.amazon.com/s?k=256GB+microSD+card",
+         "video": "https://www.youtube.com/watch?v=AhDStZ-wYbE"
         }
        ]
       },
@@ -6606,7 +6681,8 @@ function block(b) {
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">${checkBtn(k, checks[k])}<div class="tx2">${esc(it.text)}</div></div>`; }).join("")}</div>`;
     case "items": return `<div class="list">${b.items.map(it => { if (it.kcal) return foodRow(it); const k = "p:" + it.id;
       const meta = (it.best ? `<span class="tag BEST">Best value</span>` : "") + (it.badge === "EXACT" ? `<span class="tag ${it.badge}">${BADGE[it.badge]}</span>` : "") +
-                   (it.url ? `<a class="lk" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkLabel || "Open")} ${ic("ext", 'style="width:.9em;height:.9em"')}</a>` : "");
+                   (it.url ? `<a class="lk" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkLabel || "Open")} ${ic("ext", 'style="width:.9em;height:.9em"')}</a>` : "") +
+                   (it.video ? `<a class="lk" href="${esc(it.video)}" target="_blank" rel="noopener">Watch ${ic("ext", 'style="width:.9em;height:.9em"')}</a>` : "");
       const q = qtyHTML(it);
       return `<div class="row ${checks[k] ? "done" : ""}" id="i-${it.id}">
         <div class="nm">${esc(it.name)}</div>${it.detail ? `<div class="dt">${esc(it.detail)}</div>` : ""}${it.extra ? `<div class="dt">${esc(it.extra)}</div>` : ""}
