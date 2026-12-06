@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Dan files | Dan Knows a Guy</title>
+<meta name="description" content="Send Dan photos, videos and documents. No sign-in. Any size.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/dkag-icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--paper:#f6f1e9;--card:#fffdf9;--ink:#211b16;--muted:#6b6058;--line:#e6dccf;--clay:#b5622b;--clay-dk:#8f4a1e;--clay-lt:#f3e3d6;--navy:#23324d;--ok:#2f7a4b;--bad:#a8321f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.top{padding-top:22px}.top img{display:block;height:58px;width:auto}
+.kicker{font:600 13px/1 Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-top:26px}
+h1{font:650 clamp(30px,6vw,44px)/1.08 Sora,sans-serif;letter-spacing:-.02em;margin:12px 0 10px}
+.intro{font-size:19px;color:#3d342d;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 22px 50px -34px rgba(60,35,15,.5);margin-bottom:40px}
+.progress{display:flex;gap:6px;margin-bottom:18px}
+.progress i{height:4px;flex:1;border-radius:4px;background:var(--line)}
+.progress i.done{background:var(--clay)}
+h2{font:650 22px/1.25 Sora,sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:16px;margin:0 0 8px}
+label{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}
+label span{font-weight:400;color:var(--muted)}
+.tx{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.tx:focus{outline:none;border-color:var(--clay)}
+textarea.tx{min-height:84px;resize:vertical}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:22px;background:var(--clay);color:#fff;border:0;border-radius:999px;padding:16px 24px;font:600 17px/1 Sora,sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(143,74,30,.8)}
+.btn:hover{background:var(--clay-dk)}
+.btn:disabled{background:#cdbfb2;box-shadow:none;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--clay);background:none}
+.back{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+.err{background:#fbe9e4;color:var(--bad);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:16px}
+.dz{margin-top:14px;border:2px dashed #d8cab9;border-radius:18px;padding:34px 16px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .15s,background .15s}
+.dz:hover,.dz.drag{border-color:var(--clay);background:var(--clay-lt)}
+.dz b{display:block;font:650 19px/1.3 Sora,sans-serif}
+.dz span{color:var(--muted);font-size:15px}
+.dz svg{color:var(--clay);margin-bottom:6px}
+#fileInput{display:none}
+.files{margin-top:14px;display:grid;gap:10px}
+.f{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.f .t{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.f .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.f .s{color:var(--muted);white-space:nowrap}
+.f .b{display:flex;align-items:center;gap:10px;margin-top:6px}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .2s}
+.st{font-size:14px;color:var(--muted);min-width:64px;text-align:right}
+.st.ok{color:var(--ok);font-weight:600}
+.st.retry{background:none;border:0;color:var(--bad);font-weight:600;cursor:pointer;text-decoration:underline;padding:0}
+.total{color:var(--muted);font-size:15px;margin-top:10px}
+.done{text-align:center}
+.done .check{width:64px;height:64px;border-radius:50%;background:var(--clay-lt);display:grid;place-items:center;margin:4px auto 12px;color:var(--clay)}
+.ref{display:inline-block;margin-top:8px;font:600 14px/1 ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:15px}
+footer a{color:var(--muted)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="wrap top"><a href="/" aria-label="Dan Knows a Guy home"><img src="/assets/brand/dkag-logo-light.svg" alt="Dan Knows a Guy" height="58"></a></header>
+<main class="wrap">
+  <div class="kicker">Send Dan files</div>
+  <h1 id="h1">Photos, videos, documents. Any size.</h1>
+  <p class="intro" id="intro">No sign-in and nothing to install. Your files go straight to Dan.</p>
+  <div class="card" id="app"></div>
+</main>
+<footer><div class="wrap">Daniel E. Gutierrez · <a href="sms:+18647770688">864-777-0688</a> · <a href="mailto:dan@danknowsaguy.org">dan@danknowsaguy.org</a></div></footer>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  // Uploads run through Dan's file drop service, which saves them into his Google Drive.
+  var API = "https://drop.slashyourenergycost.com";
+  var MAX_FILES = 40;
+  var CHUNK_DEFAULT = 8388608;
+
+  var state = {
+    step: 1,
+    form: { repName: "", repEmail: "", repPhone: "", about: "", notes: "" },
+    token: null, ref: null, files: [], error: ""
+  };
+  var qs = new URLSearchParams(location.search);
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function announce(m){ var el = $("live"); el.textContent = ""; setTimeout(function(){ el.textContent = m; }, 30); }
+  function size(b){
+    if (b < 1e3) return b + " B";
+    if (b < 1e6) return (b / 1e3).toFixed(b < 1e5 ? 1 : 0) + " KB";
+    if (b < 1e9) return (b / 1e6).toFixed(1) + " MB";
+    return (b / 1e9).toFixed(2) + " GB";
+  }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem("dkagDropContact") || "{}");
+      ["repName","repEmail","repPhone"].forEach(function(k){ if (s[k]) state.form[k] = s[k]; });
+    } catch(e){}
+    if (qs.get("name")) state.form.repName = qs.get("name");
+    if (qs.get("about")) state.form.about = qs.get("about");
+  }
+  function save(){
+    try { localStorage.setItem("dkagDropContact", JSON.stringify({ repName: state.form.repName, repEmail: state.form.repEmail, repPhone: state.form.repPhone })); } catch(e){}
+  }
+
+  function progress(){
+    return '<div class="progress" aria-hidden="true">' + [1,2,3].map(function(n){ return '<i class="' + (n <= state.step ? "done" : "") + '"></i>'; }).join("") + '</div>';
+  }
+
+  function render(){
+    var app = $("app"), html = progress();
+    var err = state.error ? '<div class="err">' + esc(state.error) + '</div>' : "";
+    if (state.step === 1){
+      $("h1").textContent = "Photos, videos, documents. Any size.";
+      $("intro").textContent = "No sign-in and nothing to install. Your files go straight to Dan.";
+      html +=
+        '<h2>First, who are you?</h2>' +
+        '<p class="sub">So Dan knows who sent what.</p>' + err +
+        '<label for="repName">Your name</label><input class="tx" id="repName" autocomplete="name" placeholder="First and last name" value="' + esc(state.form.repName) + '">' +
+        '<label for="about">What is this? <span>(a few words)</span></label><input class="tx" id="about" placeholder="For example: wedding photos, signed contract" value="' + esc(state.form.about) + '">' +
+        '<label for="repEmail">Your email <span>(optional, for a copy and a reply)</span></label><input class="tx" id="repEmail" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(state.form.repEmail) + '">' +
+        '<label for="repPhone">Your phone <span>(optional)</span></label><input class="tx" id="repPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" value="' + esc(state.form.repPhone) + '">' +
+        '<label for="notes">Anything Dan should know? <span>(optional)</span></label><textarea class="tx" id="notes">' + esc(state.form.notes) + '</textarea>' +
+        '<button class="btn" id="next">Next: add files</button>';
+    } else if (state.step === 2){
+      $("h1").textContent = "Add your files.";
+      $("intro").textContent = "Add as many as you like, up to " + MAX_FILES + " at a time. Keep this page open until each one says Done.";
+      var total = state.files.reduce(function(s, f){ return s + f.size; }, 0);
+      var allDone = state.files.length > 0 && state.files.every(function(f){ return f.status === "Done"; });
+      html +=
+        '<h2>' + esc(state.form.about) + '</h2>' + err +
+        '<div class="dz" id="dz" tabindex="0" role="button" aria-label="Choose files to send">' +
+          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' +
+          '<b>Tap to choose files</b><span>or drag and drop them here</span></div>' +
+        '<input type="file" id="fileInput" multiple>' +
+        '<div class="files" id="files">' + state.files.map(row).join("") + '</div>' +
+        (state.files.length ? '<div class="total" id="total">' + state.files.length + (state.files.length === 1 ? " file, " : " files, ") + size(total) + '</div>' : '<div class="total" id="total"></div>') +
+        '<button class="btn" id="send" ' + (allDone ? "" : "disabled") + '>Send to Dan</button>' +
+        '<button class="back" id="back">Back</button>';
+    } else {
+      $("h1").textContent = "Dan has your files.";
+      $("intro").textContent = "They are saved in his Google Drive and he has been notified." + (state.form.repEmail ? " A copy of the note went to your email." : "");
+      html +=
+        '<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>' +
+        '<h2>Thank you, ' + esc(state.form.repName.split(" ")[0]) + '.</h2>' +
+        '<div class="ref">Reference ' + esc(state.ref || "") + '</div></div>' +
+        '<button class="btn" id="more">Send more files</button>' +
+        '<button class="btn ghost" id="fresh">Send something else</button>';
+    }
+    app.innerHTML = html;
+    bind();
+  }
+
+  function row(f){
+    var pct = f.size ? Math.round(f.sent / f.size * 100) : 0;
+    if (f.status === "Done") pct = 100;
+    var st = f.status === "Retry"
+      ? '<button class="st retry" data-retry="' + f.id + '">Retry</button>'
+      : '<span class="st' + (f.status === "Done" ? " ok" : "") + '">' + (f.status === "Sending" ? pct + "%" : esc(f.status)) + '</span>';
+    return '<div class="f" data-row="' + f.id + '"><div class="t"><span class="n">' + esc(f.name) + '</span><span class="s">' + size(f.size) + '</span></div>' +
+      '<div class="b"><div class="bar"><i style="width:' + pct + '%"></i></div>' + st + '</div></div>';
+  }
+  function update(f){
+    var el = document.querySelector('[data-row="' + f.id + '"]');
+    if (el){ el.outerHTML = row(f); bindRetry(); }
+    var allDone = state.files.length > 0 && state.files.every(function(x){ return x.status === "Done"; });
+    var b = $("send"); if (b) b.disabled = !allDone;
+  }
+  function bindRetry(){
+    document.querySelectorAll("[data-retry]").forEach(function(b){
+      b.onclick = function(){ var f = state.files.find(function(x){ return x.id === b.getAttribute("data-retry"); }); if (f){ f.status = "Waiting"; f.attempts = 0; update(f); pump(); } };
+    });
+  }
+
+  function bind(){
+    if (state.step === 1){
+      ["repName","repEmail","repPhone","about","notes"].forEach(function(k){ var el = $(k); el.addEventListener("input", function(){ state.form[k] = el.value; }); });
+      $("next").addEventListener("click", openDrop);
+    } else if (state.step === 2){
+      var dz = $("dz"), input = $("fileInput");
+      dz.addEventListener("click", function(){ input.click(); });
+      dz.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); input.click(); } });
+      dz.addEventListener("dragover", function(e){ e.preventDefault(); dz.classList.add("drag"); });
+      dz.addEventListener("dragleave", function(){ dz.classList.remove("drag"); });
+      dz.addEventListener("drop", function(e){ e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer && e.dataTransfer.files) add(e.dataTransfer.files); });
+      input.addEventListener("change", function(){ add(input.files); input.value = ""; });
+      $("send").addEventListener("click", complete);
+      $("back").addEventListener("click", function(){ if (busy()) return; state.error = ""; state.step = 1; render(); });
+      bindRetry();
+    } else {
+      $("more").addEventListener("click", function(){ openDrop(); });
+      $("fresh").addEventListener("click", function(){ state.form.about = ""; state.form.notes = ""; state.step = 1; state.error = ""; render(); });
+    }
+  }
+
+  function api(path, opts){
+    return fetch(API + path, opts).then(function(r){ return r.json().catch(function(){ return { ok: false }; }); });
+  }
+
+  function openDrop(){
+    var f = state.form;
+    state.error = "";
+    if (state.step === 1){
+      if (!f.repName.trim()) state.error = "Add your name.";
+      else if (!f.about.trim()) state.error = "Say in a few words what you are sending.";
+      else if (f.repEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.repEmail.trim())) state.error = "That email does not look right.";
+      if (state.error){ render(); return; }
+    }
+    save();
+    var btn = $("next") || $("more"); if (btn){ btn.disabled = true; btn.textContent = "One moment..."; }
+    api("/api/drops", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "personal", repName: f.repName.trim(), repEmail: f.repEmail.trim(), repPhone: f.repPhone.trim(), about: f.about.trim(), notes: f.notes.trim() })
+    }).then(function(d){
+      if (!d.ok){ state.error = d.error || "Something went wrong. Try again."; state.step = 1; render(); return; }
+      state.token = d.token; state.ref = d.ref; state.files = []; state.step = 2; render();
+    }).catch(function(){ state.error = "Could not connect. Check your internet and try again."; state.step = 1; render(); });
+  }
+
+  var counter = 0, running = false;
+  function add(list){
+    var room = MAX_FILES - state.files.length;
+    var arr = Array.prototype.slice.call(list);
+    if (arr.length > room){ state.error = "That is " + MAX_FILES + " files. Send these, then tap Send more files for the rest."; }
+    arr.slice(0, Math.max(0, room)).forEach(function(file){
+      state.files.push({ id: "f" + (++counter), file: file, name: file.name, size: file.size, status: "Waiting", sent: 0, fileId: null, chunk: CHUNK_DEFAULT, attempts: 0 });
+    });
+    render(); pump();
+  }
+  function busy(){ return state.files.some(function(f){ return f.status === "Sending" || f.status === "Waiting"; }); }
+  window.addEventListener("beforeunload", function(e){ if (state.step === 2 && busy()){ e.preventDefault(); e.returnValue = ""; } });
+
+  function pump(){
+    if (running) return;
+    var next = state.files.find(function(f){ return f.status === "Waiting"; });
+    if (!next) return;
+    running = true;
+    upload(next, function(){ running = false; pump(); });
+  }
+
+  function fail(f, done){ f.status = "Retry"; update(f); done(); }
+
+  function upload(f, done){
+    f.status = "Sending"; update(f); announce("Sending " + f.name);
+    if (f.fileId){ chunkFrom(f, f.sent, done); return; }
+    api("/api/drops/" + state.token + "/files", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: f.name, size: f.size, mime: f.file.type || "application/octet-stream" })
+    }).then(function(d){
+      if (!d.ok){ fail(f, done); return; }
+      f.fileId = d.fileId; f.chunk = d.chunkSize || CHUNK_DEFAULT; chunkFrom(f, 0, done);
+    }).catch(function(){ fail(f, done); });
+  }
+
+  function chunkFrom(f, start, done){
+    if (f.size === 0){ put(f, 0, 0, done); return; }
+    if (start >= f.size){ f.status = "Done"; update(f); done(); return; }
+    put(f, start, Math.min(start + f.chunk, f.size) - 1, done);
+  }
+
+  function put(f, start, end, done){
+    var xhr = new XMLHttpRequest();
+    xhr.open("PUT", API + "/api/drops/" + state.token + "/files/" + f.fileId + "/chunk");
+    xhr.setRequestHeader("Content-Type", "application/octet-stream");
+    xhr.setRequestHeader("Content-Range", "bytes " + start + "-" + end + "/" + f.size);
+    xhr.upload.onprogress = function(e){ if (e.lengthComputable){ f.sent = start + e.loaded; update(f); } };
+    xhr.onload = function(){
+      var d = null; try { d = JSON.parse(xhr.responseText); } catch(e){}
+      if (xhr.status >= 200 && xhr.status < 300 && d && d.ok){
+        f.attempts = 0; f.sent = d.received;
+        if (d.done){ f.status = "Done"; update(f); announce(f.name + " done"); done(); }
+        else { update(f); chunkFrom(f, d.received, done); }
+        return;
+      }
+      if (xhr.status === 410){ f.fileId = null; f.sent = 0; fail(f, done); return; }
+      retry(f, done);
+    };
+    xhr.onerror = function(){ retry(f, done); };
+    xhr.send(f.file.slice(start, end + 1));
+  }
+
+  function retry(f, done){
+    f.attempts += 1;
+    if (f.attempts >= 5){ fail(f, done); return; }
+    setTimeout(function(){
+      api("/api/drops/" + state.token + "/files/" + f.fileId + "/status").then(function(d){
+        var from = d && d.ok ? d.received : f.sent; f.sent = from; update(f); chunkFrom(f, from, done);
+      }).catch(function(){ fail(f, done); });
+    }, 1500 * f.attempts);
+  }
+
+  function complete(){
+    var b = $("send"); b.disabled = true; b.textContent = "Sending...";
+    api("/api/drops/" + state.token + "/complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function(d){
+        if (!d.ok){ state.error = d.error || "Something went wrong. Try again."; render(); return; }
+        state.ref = d.ref || state.ref; state.error = ""; state.step = 3; render();
+      }).catch(function(){ state.error = "Could not connect. Check your internet and try again."; render(); });
+  }
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
