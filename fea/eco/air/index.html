@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air | Eco Plus · Fitness Experts Alliance</title>
+<meta name="description" content="Fresh air, clean indoor air, and breathing through your nose.">
+<meta property="og:title" content="Air · Eco Plus">
+<meta property="og:description" content="Fresh air, clean indoor air, and breathing through your nose.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 58'%3E%3Cpolygon points='26,2 49,15 49,43 26,56 3,43 3,15' fill='none' stroke='%2366e0a3' stroke-width='3'/%3E%3Cpolygon points='26,8 44,18.5 44,39.5 26,50 8,39.5 8,18.5' fill='%2316264a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1714">
+<link rel="stylesheet" href="../../../fea.css">
+<style>
+  .crumb { font-size: 0.95rem; margin-bottom: 18px; }
+  .crumb a { text-decoration: none; }
+  a.card .tag { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+  .summary { margin-top: 20px; }
+  .summary p { font-size: 1.08rem; }
+  ul.res { list-style: none; }
+  ul.res li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  ul.res li:last-child { border-bottom: 0; }
+  ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
+  .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
+  .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
+  .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .pager a { text-decoration: none; font-family: var(--font-display); font-weight: 500; }
+
+  .brandbar { display:flex; align-items:center; gap:14px; margin-bottom: 8px; }
+  .eco-word { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .eco-word .p { color: var(--jade); }
+  .tagline { color: var(--muted); font-size: 0.98rem; }
+  .vids { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .vid { background: var(--surface); border:1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-lift); display:flex; flex-direction:column; gap:6px; }
+  .vid .n { font-family: var(--font-display); font-size: 0.8rem; color: var(--jade); font-weight:600; }
+  .vid b { font-family: var(--font-display); font-size: 1.08rem; }
+  .vid .d { color: var(--muted); font-size: 0.95rem; flex:1; }
+  .vid .st { font-family: var(--font-display); font-size: 0.82rem; font-weight:600; color: var(--muted); }
+  .vid a.watch { display:inline-block; margin-top:4px; padding: 8px 16px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; align-self:flex-start; }
+  .vid.main { grid-column: 1 / -1; border-left: 3px solid var(--jade); }
+  .dl b { display:block; }
+  .dl { display:flex; gap:16px; align-items:center; padding: 18px 20px; }
+  .dl .big { flex:none; width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; background: oklch(82% 0.155 158 / 0.12); border:1px solid oklch(82% 0.155 158 / 0.35); color: var(--jade); font-family: var(--font-display); font-weight:700; font-size:0.85rem; }
+  .dl a.btn2, .tool button { display:inline-block; padding: 12px 22px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; border:0; font-size: 1rem; cursor:pointer; }
+  .tool button.sec { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+  .soon { color: var(--muted); font-family: var(--font-display); font-size: 0.9rem; }
+  .tool { padding: 22px; }
+  .tool .clock { font-family: var(--font-display); font-size: 4.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 14px; font-variant-numeric: tabular-nums; }
+  .tool .clock small { font-size: 1.2rem; color: var(--muted); font-weight: 500; }
+  .tool .row2 { display:flex; gap:10px; flex-wrap:wrap; }
+  .tool .band { margin-top: 14px; font-size: 1.08rem; min-height: 1.6em; }
+  .tool ol { padding-left: 1.2em; margin: 6px 0 14px; color: var(--muted); }
+  .bands { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; font-size: 0.85rem; }
+  .bands div { padding: 8px 8px; border-radius: 10px; background: var(--surface-2); text-align:center; color: var(--muted); }
+  .bands div.on { background: var(--jade); color: var(--jade-ink); font-weight: 700; }
+  .log { margin-top: 18px; }
+  .log table { width:100%; border-collapse: collapse; font-size: 0.95rem; }
+  .log td { padding: 6px 4px; border-bottom: 1px solid var(--line-soft); }
+  .spark { margin-top: 10px; width:100%; height: 70px; }
+  .rules3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; }
+  .rules3 .pick { padding: 16px 18px; }
+  .rules3 .pick b { display:block; font-family: var(--font-display); margin-bottom: 4px; }
+  .warnbox { border-left: 3px solid var(--warn); }
+  .modgrid a.card.mod .st { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+</style>
+</head>
+<body data-mod="air">
+<header class="top"><div class="wrap">
+  <svg width="46" height="52" viewBox="0 0 52 58" aria-hidden="true"><polygon points="26,3 48,15.5 48,42.5 26,55 4,42.5 4,15.5" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="2.6"/><text x="26" y="34" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="600" font-size="13" fill="oklch(96.5% 0.012 150)">FEA</text></svg>
+  <div><div class="org">Eco <span class="acc">Plus</span></div><div class="dir">Your home ecosystem, optimized · A division of Fitness Experts Alliance</div></div>
+</div></header>
+<main class="wrap">
+
+  <p class="crumb"><a href="../">&larr; All Eco Plus modules</a></p>
+  <div class="eyebrow">Eco Plus · Module 1 of 6</div>
+  <div class="title-row"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><h1>Air</h1></div>
+  <div class="summary"><p>You take about 20,000 breaths a day, and indoor air is often dirtier than outdoor air. Air fresheners, scented candles, cleaning products, new carpet and furniture, mold, radon and neglected heating and cooling systems all add up. How you breathe matters as much as what you breathe: nose breathing, done slowly, delivers more oxygen to your tissues than big mouth breaths.</p>
+<p>Most of the fixes are free. Open your windows morning and evening, clean with three simple homemade sprays, drop the fragrances, add a HEPA filter and some houseplants, and practice breathing through your nose. Then measure your progress with the Control Pause test below.</p></div>
+  <h2>Videos</h2>
+<div class="vids">
+<div class="vid main"><span class="n">Start here · Overview · 15 min</span><b>Air Overview</b><span class="d">Why air matters, the 5 rules of good air, what to remove and add, and the Control Pause test.</span><span class="st">Video coming soon</span></div>
+<div class="vid"><span class="n">Short 1 · 5 min</span><b>Breathing: Safety and Practice</b><span class="d">Safety rules first, then the week-by-week breathing program.</span><span class="st">Video coming soon</span></div>
+<div class="vid"><span class="n">Short 2 · 5 min</span><b>Clean Home Recipes</b><span class="d">Three everyday sprays, the other recipes, and a room-by-room checklist.</span><span class="st">Video coming soon</span></div>
+<div class="vid"><span class="n">Short 3 · 5 min</span><b>Tools and Extras</b><span class="d">Air cleaners compared, air monitors, radon, essential oils and more.</span><span class="st">Video coming soon</span></div>
+</div>
+  <h2>Master handout</h2>
+  <div class="panel dl"><span class="big">PDF</span><span class="res-text" style="flex:1"><b>Eco Plus Air handout</b><span class="why">Everything from the four videos in one printable guide.</span></span><a class="btn2" href="eco-plus-air-handout.pdf" target="_blank" rel="noopener">Open</a></div>
+
+  <h2>Start tonight</h2>
+  <div class="rules3">
+    <div class="pick"><b>1. Pen by the bed</b>Take your Control Pause tomorrow before you get up, and write it down (or use the timer below).</div>
+    <div class="pick"><b>2. Lose the fragrance</b>Stop using air fresheners and scented candles.</div>
+    <div class="pick"><b>3. Open a window</b>Ten to fifteen minutes tomorrow morning swaps out stale indoor air.</div>
+  </div>
+  <h2>The 5 rules of good air</h2>
+  <div class="panel" style="padding:8px 22px"><ul class="res">
+    <li><b>Fresh.</b> <span class="why">Good air has no smell. Swap indoor air for outdoor air in every room you use.</span></li>
+    <li><b>Moving.</b> <span class="why">Still air goes stale. Circulation makes every other rule possible.</span></li>
+    <li><b>Clean.</b> <span class="why">Free of pollutants, including the ones that smell nice.</span></li>
+    <li><b>Oxygen-rich.</b> <span class="why">Closed, crowded rooms lose oxygen without you noticing.</span></li>
+    <li><b>Lungs and skin both take things in.</b> <span class="why">Your lungs absorb chemicals, fine dust and microbes, not just oxygen.</span></li>
+  </ul></div>
+
+  <h2 id="cp">Control Pause timer</h2>
+  <div class="panel tool">
+    <p>Your Control Pause (CP) is a simple breathing score. Take it every morning before you get out of bed and log it here.</p>
+    <ol>
+      <li>Sit or lie still. Take a small, normal breath in through your nose, and a small breath out.</li>
+      <li>Pinch your nose and tap <b>Start</b>.</li>
+      <li>Tap <b>Stop</b> at the <b>first clear urge</b> to breathe. It's not a contest.</li>
+      <li>Release and breathe calmly through your nose.</li>
+    </ol>
+    <div class="clock" id="cpClock" aria-live="off">0<small> sec</small></div>
+    <div class="row2">
+      <button id="cpStart">Start</button>
+      <button id="cpStop" class="sec" disabled>Stop</button>
+      <button id="cpSave" class="sec" disabled>Save as today's morning score</button>
+    </div>
+    <div class="band" id="cpBand" aria-live="polite"></div>
+    <div class="bands" id="cpBands"><div data-min="0">Under 10<br>Very poor</div><div data-min="10">10 to 20<br>Poor</div><div data-min="20">20 to 40<br>Fair</div><div data-min="40">Over 40<br>Healthy</div></div>
+    <div class="log" id="cpLog"></div>
+    <p class="note">Scores save only on this device and browser. Most people gain 2 to 4 seconds a week with practice.</p>
+  </div>
+<script>
+(function(){
+  var t0=null, timer=null, last=null, K='ecoplus-cp-log';
+  var $=function(i){return document.getElementById(i)};
+  function load(){ try{ return JSON.parse(localStorage.getItem(K)||'[]'); }catch(e){ return []; } }
+  function store(a){ try{ localStorage.setItem(K, JSON.stringify(a)); return true; }catch(e){ return false; } }
+  function band(s){ return s>=40?['Healthy. This is the goal.',3]:s>=20?['Fair. Keep practicing; aim for 40.',2]:s>=10?['Poor. Start with the beginner exercises.',1]:['Very poor. Start gently with the beginner exercises.',0]; }
+  function render(){
+    var a=load(); var el=$('cpLog'); if(!a.length){ el.innerHTML=''; return; }
+    var rows=a.slice(-14).reverse().map(function(r){return '<tr><td>'+r.d+'</td><td style="text-align:right"><b>'+r.s+' sec</b></td></tr>'}).join('');
+    var pts=a.slice(-30), mx=Math.max(45,Math.max.apply(null,pts.map(function(p){return p.s}))), w=600,h=70;
+    var path=pts.map(function(p,i){var x=pts.length>1?i*(w/(pts.length-1)):w/2; var y=h-6-(p.s/mx)*(h-12); return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
+    var g40=h-6-(40/mx)*(h-12);
+    el.innerHTML='<h3>Your morning scores</h3><svg class="spark" viewBox="0 0 600 70" preserveAspectRatio="none"><line x1="0" x2="600" y1="'+g40+'" y2="'+g40+'" stroke="oklch(82% 0.155 158 / .35)" stroke-dasharray="6 6"/><path d="'+path+'" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><table>'+rows+'</table>';
+  }
+  $('cpStart').onclick=function(){ t0=Date.now(); last=null; $('cpBand').textContent=''; this.disabled=true; $('cpStop').disabled=false; $('cpSave').disabled=true;
+    timer=setInterval(function(){ $('cpClock').innerHTML=Math.floor((Date.now()-t0)/1000)+'<small> sec</small>'; },200); };
+  $('cpStop').onclick=function(){ clearInterval(timer); last=Math.round((Date.now()-t0)/1000); $('cpClock').innerHTML=last+'<small> sec</small>';
+    var b=band(last); $('cpBand').textContent=b[0]; document.querySelectorAll('#cpBands div').forEach(function(d,i){d.classList.toggle('on',i===b[1])});
+    this.disabled=true; $('cpStart').disabled=false; $('cpStart').textContent='Again'; $('cpSave').disabled=false; };
+  $('cpSave').onclick=function(){ if(last==null) return; var a=load(); var d=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    a=a.filter(function(r){return r.d!==d}); a.push({d:d,s:last}); if(!store(a)){ $('cpBand').textContent='Could not save on this browser.'; return; } this.disabled=true; render(); };
+  render();
+})();
+</script>
+
+  <div class="panel warnbox" style="padding:16px 22px; margin-top:14px"><b>Before the breathing exercises:</b> skip Breath of Fire if your Control Pause is under 20; mouth-tape at night only once your morning score is 20 or more; if you have asthma or a heart condition, go gently and check with your doctor. The handout and the Breathing video have the full safety rules.</div>
+  <h2>Three everyday cleaning sprays</h2>
+  <div class="rules3">
+    <div class="pick"><b>All-purpose</b>Equal parts clear ammonia and 70% rubbing alcohol. Spray the cloth, not the surface.</div>
+    <div class="pick"><b>Disinfectant</b>3 oz bleach, then fill a 32 oz bottle with water. Wear gloves.</div>
+    <div class="pick"><b>Glass</b>Equal parts white vinegar and water.</div>
+  </div>
+  <p class="note" style="color:var(--warn)"><b style="color:var(--warn)">Never mix bleach and ammonia.</b> Together they make a toxic gas. Label every bottle.</p>
+
+  <p class="pick-legend"><span class="pick-badge" style="margin-left:0">&#9733; FEA pick</span> marks a replacement we chose, following the module's guidance, where the original product is no longer sold.</p>
+  <h2>Check your air</h2>
+  <div class="panel res-panel"><ul class="res">
+    <li><a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">AirNow: Air Quality Index basics</a><span class="why">U.S. EPA</span></li>
+    <li><a href="http://aqicn.org/map/usa/" target="_blank" rel="noopener">World Air Quality map (USA)</a><span class="why">Live readings</span></li>
+    <li><a href="https://earth.nullschool.net" target="_blank" rel="noopener">earth.nullschool.net</a><span class="why">Live global wind and pollution map</span></li>
+    <li><a href="https://www.lung.org/research/sota" target="_blank" rel="noopener">American Lung Association: State of the Air</a></li>
+    <li><a href="https://www.epa.gov/radon" target="_blank" rel="noopener">EPA: radon</a></li>
+    <li><a href="https://www.epa.gov/haps/health-effects-notebook-hazardous-air-pollutants" target="_blank" rel="noopener">EPA: health effects of hazardous air pollutants</a></li>
+    <li><a href="http://climateviewer.org" target="_blank" rel="noopener">ClimateViewer</a><span class="why">Live climate and pollution maps</span></li>
+  </ul></div>
+  <h2>Products</h2>
+  <div class="panel res-panel"><ul class="res">
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B003TJH3LI" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/51qdnF7F1SL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B003TJH3LI" target="_blank" rel="noopener">Pulse oximeter (Santamedical SM-110)</a><span class="why">Checks blood oxygen</span></span></li>
+    <li class="has-img"><span class="thumb none" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><span class="res-text"><a href="https://enviroklenz.com/ek-mobile-package/" target="_blank" rel="noopener">EnviroKlenz air purifier</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B016YSY8XQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/81RZ6NA1ohL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B016YSY8XQ" target="_blank" rel="noopener">Mold test kit for home</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00002N83E" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/812F3Hhfd-L._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00002N83E" target="_blank" rel="noopener">Radon test kit (First Alert RD1)</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B0013BKDO8" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71TfNCZtpML._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B0013BKDO8" target="_blank" rel="noopener">Indoor humidity monitor (AcuRite)</a><span class="why">Hygrometer</span></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B08DNJ8L55" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61CqVreMlgL._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B08DNJ8L55" target="_blank" rel="noopener">Air quality monitor (Temtop LKC-1000S+)</a><span class="pick-badge" title="Replacement chosen by FEA">&#9733; FEA pick</span><span class="why">Formaldehyde, VOCs, PM2.5 and PM10</span></span></li>
+  </ul></div>
+  <h2>Recommended reading</h2>
+  <div class="panel res-panel"><ul class="res">
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/B00RLU286G" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/71dwLD6mBML._AC_SL300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/B00RLU286G" target="_blank" rel="noopener">The Oxygen Advantage, Patrick McKeown</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/149631011X" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/149631011X.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/149631011X" target="_blank" rel="noopener">West&#x27;s Respiratory Physiology, John West</a></span></li>
+    <li class="has-img"><a class="thumb" href="https://www.amazon.com/dp/0471292400" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images-na.ssl-images-amazon.com/images/P/0471292400.01._SCLZZZZZZZ_SX300_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></a><span class="res-text"><a href="https://www.amazon.com/dp/0471292400" target="_blank" rel="noopener">Chemical Exposures: Low Levels and High Stakes, Ashford and Miller</a></span></li>
+    </ul></div>
+  <div class="pager"><span></span><a href="../water/">Water &rarr;</a></div>
+  <div class="credit">Adapted from the <b>Balance Protocol</b> modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries, videos and handouts are produced by Eco Plus, a division of Fitness Experts Alliance. Product links are plain links with no affiliate codes.</div>
+  <p class="note">For education only, not medical advice. Talk with your clinician before making health changes.</p>
+</main>
+<footer class="bot"><div class="wrap"><b>Eco Plus</b> · Fitness Experts Alliance · Clinical Director Daniel E. Gutierrez · <a href="mailto:dan@danknowsaguy.org">dan@danknowsaguy.org</a> · danknowsaguy.org/fea/eco</div></footer>
+<script src="../videos.js"></script>
+<script>
+(function(){
+  var v = (window.ECO_VIDEOS||{})[document.body.dataset.mod]||[];
+  document.querySelectorAll('.vid').forEach(function(el,i){
+    var u=v[i]; var st=el.querySelector('.st');
+    if(u){ st.outerHTML='<a class="watch" href="'+u+'" target="_blank" rel="noopener">Watch</a>'; }
+  });
+})();
+</script>
+</body>
+</html>

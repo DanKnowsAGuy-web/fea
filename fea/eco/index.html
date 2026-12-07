@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco Plus | Eco Plus · Fitness Experts Alliance</title>
+<meta name="description" content="Six everyday inputs in your home, air, water, light, sound, EMF and food, with videos, handouts, tools and recommended products.">
+<meta property="og:title" content="Eco Plus · Eco Plus">
+<meta property="og:description" content="Six everyday inputs in your home, air, water, light, sound, EMF and food, with videos, handouts, tools and recommended products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 58'%3E%3Cpolygon points='26,2 49,15 49,43 26,56 3,43 3,15' fill='none' stroke='%2366e0a3' stroke-width='3'/%3E%3Cpolygon points='26,8 44,18.5 44,39.5 26,50 8,39.5 8,18.5' fill='%2316264a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1714">
+<link rel="stylesheet" href="../../fea.css">
+<style>
+  .crumb { font-size: 0.95rem; margin-bottom: 18px; }
+  .crumb a { text-decoration: none; }
+  a.card .tag { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+  .summary { margin-top: 20px; }
+  .summary p { font-size: 1.08rem; }
+  ul.res { list-style: none; }
+  ul.res li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  ul.res li:last-child { border-bottom: 0; }
+  ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
+  .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
+  .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
+  .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .pager a { text-decoration: none; font-family: var(--font-display); font-weight: 500; }
+
+  .brandbar { display:flex; align-items:center; gap:14px; margin-bottom: 8px; }
+  .eco-word { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .eco-word .p { color: var(--jade); }
+  .tagline { color: var(--muted); font-size: 0.98rem; }
+  .vids { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .vid { background: var(--surface); border:1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-lift); display:flex; flex-direction:column; gap:6px; }
+  .vid .n { font-family: var(--font-display); font-size: 0.8rem; color: var(--jade); font-weight:600; }
+  .vid b { font-family: var(--font-display); font-size: 1.08rem; }
+  .vid .d { color: var(--muted); font-size: 0.95rem; flex:1; }
+  .vid .st { font-family: var(--font-display); font-size: 0.82rem; font-weight:600; color: var(--muted); }
+  .vid a.watch { display:inline-block; margin-top:4px; padding: 8px 16px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; align-self:flex-start; }
+  .vid.main { grid-column: 1 / -1; border-left: 3px solid var(--jade); }
+  .dl b { display:block; }
+  .dl { display:flex; gap:16px; align-items:center; padding: 18px 20px; }
+  .dl .big { flex:none; width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; background: oklch(82% 0.155 158 / 0.12); border:1px solid oklch(82% 0.155 158 / 0.35); color: var(--jade); font-family: var(--font-display); font-weight:700; font-size:0.85rem; }
+  .dl a.btn2, .tool button { display:inline-block; padding: 12px 22px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; border:0; font-size: 1rem; cursor:pointer; }
+  .tool button.sec { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+  .soon { color: var(--muted); font-family: var(--font-display); font-size: 0.9rem; }
+  .tool { padding: 22px; }
+  .tool .clock { font-family: var(--font-display); font-size: 4.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 14px; font-variant-numeric: tabular-nums; }
+  .tool .clock small { font-size: 1.2rem; color: var(--muted); font-weight: 500; }
+  .tool .row2 { display:flex; gap:10px; flex-wrap:wrap; }
+  .tool .band { margin-top: 14px; font-size: 1.08rem; min-height: 1.6em; }
+  .tool ol { padding-left: 1.2em; margin: 6px 0 14px; color: var(--muted); }
+  .bands { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; font-size: 0.85rem; }
+  .bands div { padding: 8px 8px; border-radius: 10px; background: var(--surface-2); text-align:center; color: var(--muted); }
+  .bands div.on { background: var(--jade); color: var(--jade-ink); font-weight: 700; }
+  .log { margin-top: 18px; }
+  .log table { width:100%; border-collapse: collapse; font-size: 0.95rem; }
+  .log td { padding: 6px 4px; border-bottom: 1px solid var(--line-soft); }
+  .spark { margin-top: 10px; width:100%; height: 70px; }
+  .rules3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; }
+  .rules3 .pick { padding: 16px 18px; }
+  .rules3 .pick b { display:block; font-family: var(--font-display); margin-bottom: 4px; }
+  .warnbox { border-left: 3px solid var(--warn); }
+  .modgrid a.card.mod .st { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <svg width="46" height="52" viewBox="0 0 52 58" aria-hidden="true"><polygon points="26,3 48,15.5 48,42.5 26,55 4,42.5 4,15.5" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="2.6"/><text x="26" y="34" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="600" font-size="13" fill="oklch(96.5% 0.012 150)">FEA</text></svg>
+  <div><div class="org">Eco <span class="acc">Plus</span></div><div class="dir">Your home ecosystem, optimized · A division of Fitness Experts Alliance</div></div>
+</div></header>
+<main class="wrap">
+
+  <p class="crumb"><a href="../">&larr; All Fitness Experts Alliance guides</a></p>
+  <div class="eyebrow">Eco Plus</div>
+  <h1>Your home ecosystem, optimized</h1>
+  <p class="lede">The air you breathe, the water you drink, the light you live under, the sound around you, the electrical fields in your home and the food on your plate all shape how you feel. Each module has a short overview video, three focused how-to videos, a master handout, and the tools and products we recommend.</p>
+  <h2>The six modules</h2>
+  <div class="modgrid">
+  <a class="card mod" href="air/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 h22 a5 5 0 1 0 -5 -5"/><path d="M6 25 h32 a5 5 0 1 1 -5 5"/><path d="M6 33 h14"/></svg></span><span class="res-text"><b>Air</b><span>Fresh air, clean indoor air, and breathing through your nose.</span><span class="st">Handout ready · Videos coming soon</span></span></a>
+  <a class="card mod" href="water/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 C24 5 11 20 11 29 a13 13 0 0 0 26 0 C37 20 24 5 24 5 z"/><path d="M18 30 a6 6 0 0 0 6 6"/></svg></span><span class="res-text"><b>Water</b><span>What&#x27;s in your tap water, how to test it, and how to filter and remineralize it.</span><span class="st">In production</span></span></a>
+  <a class="card mod" href="light/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></svg></span><span class="res-text"><b>Light</b><span>Morning sunlight, dark nights, and taming artificial light.</span><span class="st">In production</span></span></a>
+  <a class="card mod" href="sound/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19 h7 l9 -8 v26 l-9 -8 h-7 z"/><path d="M30 18 a8 8 0 0 1 0 12"/><path d="M35 13 a15 15 0 0 1 0 22"/></svg></span><span class="res-text"><b>Sound</b><span>Less noise, and sound used on purpose to calm the body.</span><span class="st">In production</span></span></a>
+  <a class="card mod" href="emf/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="3"/><path d="M24 33 v10"/><path d="M17 23 a10 10 0 0 1 14 0"/><path d="M12 18 a17 17 0 0 1 24 0"/><path d="M7 13 a24 24 0 0 1 34 0"/></svg></span><span class="res-text"><b>EMF</b><span>Electric fields, magnetic fields and wireless signals in your home.</span><span class="st">In production</span></span></a>
+  <a class="card mod" href="food/"><span class="mod-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 C10 18 22 8 40 8 C40 28 30 38 14 38 z"/><path d="M10 38 L28 20"/></svg></span><span class="res-text"><b>Food</b><span>Real food, matched to the way your own body works.</span><span class="st">In production</span></span></a>
+  </div>
+  <h2>How to use it</h2>
+  <ul class="big"><li>Start with <b>Air</b>. It is free to fix and you will feel it quickly.</li><li>Watch the overview, then the short videos when you are ready to act.</li><li>Keep the handout where you will see it, and work through one change at a time.</li><li><b>Food</b> comes last on purpose: it works best once the other five are in order.</li></ul>
+  <div class="credit">Adapted from the <b>Balance Protocol</b> modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries, videos and handouts are produced by Eco Plus, a division of Fitness Experts Alliance. Product links are plain links with no affiliate codes.</div>
+  <p class="note">For education only, not medical advice. Talk with your clinician before making health changes.</p>
+</main>
+<footer class="bot"><div class="wrap"><b>Eco Plus</b> · Fitness Experts Alliance · Clinical Director Daniel E. Gutierrez · <a href="mailto:dan@danknowsaguy.org">dan@danknowsaguy.org</a> · danknowsaguy.org/fea/eco</div></footer>
+<script src="videos.js"></script>
+<script>
+(function(){
+  var v = (window.ECO_VIDEOS||{})[document.body.dataset.mod]||[];
+  document.querySelectorAll('.vid').forEach(function(el,i){
+    var u=v[i]; var st=el.querySelector('.st');
+    if(u){ st.outerHTML='<a class="watch" href="'+u+'" target="_blank" rel="noopener">Watch</a>'; }
+  });
+})();
+</script>
+</body>
+</html>
