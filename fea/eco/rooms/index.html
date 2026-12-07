@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room by room | Eco Plus · Fitness Experts Alliance</title>
+<meta name="description" content="Every Eco Plus step, organized by room: bedroom, kitchen, bathroom and workspace, with checklists you can tick off.">
+<meta property="og:title" content="Room by room · Eco Plus">
+<meta property="og:description" content="Every Eco Plus step, organized by room: bedroom, kitchen, bathroom and workspace, with checklists you can tick off.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 58'%3E%3Cpolygon points='26,2 49,15 49,43 26,56 3,43 3,15' fill='none' stroke='%2366e0a3' stroke-width='3'/%3E%3Cpolygon points='26,8 44,18.5 44,39.5 26,50 8,39.5 8,18.5' fill='%2316264a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1714">
+<link rel="stylesheet" href="../../../fea.css">
+<style>
+  .crumb { font-size: 0.95rem; margin-bottom: 18px; }
+  .crumb a { text-decoration: none; }
+  a.card .tag { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+  .summary { margin-top: 20px; }
+  .summary p { font-size: 1.08rem; }
+  ul.res { list-style: none; }
+  ul.res li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  ul.res li:last-child { border-bottom: 0; }
+  ul.res a { font-weight: 600; font-size: 1.05rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  ul.res .why { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  .panel.res-panel { padding: 4px 22px; }
+  .ico { width: 100%; height: 100%; display:block; }
+  .mod-ico { width: 52px; height: 52px; flex: none; color: var(--jade); padding: 10px; border-radius: 14px; background: oklch(82% 0.155 158 / 0.12); border: 1px solid oklch(82% 0.155 158 / 0.35); }
+  a.card.mod { display: flex; gap: 18px; align-items: flex-start; }
+  a.card.mod .mod-ico { margin-top: 2px; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .title-row .mod-ico { width: 68px; height: 68px; padding: 13px; border-radius: 18px; }
+  ul.res li.has-img { display: flex; gap: 16px; align-items: center; }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+  .thumb img { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
+  .thumb.none { background: var(--surface-2); color: var(--muted); padding: 18px; }
+  .res-text { min-width: 0; }
+  .pick-badge { display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px; font-family:var(--font-display); font-size:0.72rem; font-weight:600; letter-spacing:0.02em; color:var(--ink); background:var(--warn); vertical-align:2px; white-space:nowrap; }
+  .pick-legend { margin-top: 26px; font-size: 0.95rem; color: var(--muted); }
+  .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .pager a { text-decoration: none; font-family: var(--font-display); font-weight: 500; }
+
+  .brandbar { display:flex; align-items:center; gap:14px; margin-bottom: 8px; }
+  .eco-word { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .eco-word .p { color: var(--jade); }
+  .tagline { color: var(--muted); font-size: 0.98rem; }
+  .vids { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .vid { background: var(--surface); border:1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-lift); display:flex; flex-direction:column; gap:6px; }
+  .vid .n { font-family: var(--font-display); font-size: 0.8rem; color: var(--jade); font-weight:600; }
+  .vid b { font-family: var(--font-display); font-size: 1.08rem; }
+  .vid .d { color: var(--muted); font-size: 0.95rem; flex:1; }
+  .vid .st { font-family: var(--font-display); font-size: 0.82rem; font-weight:600; color: var(--muted); }
+  .vid a.watch { display:inline-block; margin-top:4px; padding: 8px 16px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; align-self:flex-start; }
+  .vid.main { grid-column: 1 / -1; border-left: 3px solid var(--jade); }
+  .dl b { display:block; }
+  .dl { display:flex; gap:16px; align-items:center; padding: 18px 20px; }
+  .dl .big { flex:none; width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; background: oklch(82% 0.155 158 / 0.12); border:1px solid oklch(82% 0.155 158 / 0.35); color: var(--jade); font-family: var(--font-display); font-weight:700; font-size:0.85rem; }
+  .dl a.btn2, .tool button { display:inline-block; padding: 12px 22px; border-radius: 999px; background: var(--jade); color: var(--jade-ink); font-family: var(--font-display); font-weight:600; text-decoration:none; border:0; font-size: 1rem; cursor:pointer; }
+  .tool button.sec { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+  .soon { color: var(--muted); font-family: var(--font-display); font-size: 0.9rem; }
+  .tool { padding: 22px; }
+  .tool .clock { font-family: var(--font-display); font-size: 4.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 14px; font-variant-numeric: tabular-nums; }
+  .tool .clock small { font-size: 1.2rem; color: var(--muted); font-weight: 500; }
+  .tool .row2 { display:flex; gap:10px; flex-wrap:wrap; }
+  .tool .band { margin-top: 14px; font-size: 1.08rem; min-height: 1.6em; }
+  .tool ol { padding-left: 1.2em; margin: 6px 0 14px; color: var(--muted); }
+  .bands { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; font-size: 0.85rem; }
+  .bands div { padding: 8px 8px; border-radius: 10px; background: var(--surface-2); text-align:center; color: var(--muted); }
+  .bands div.on { background: var(--jade); color: var(--jade-ink); font-weight: 700; }
+  .log { margin-top: 18px; }
+  .log table { width:100%; border-collapse: collapse; font-size: 0.95rem; }
+  .log td { padding: 6px 4px; border-bottom: 1px solid var(--line-soft); }
+  .spark { margin-top: 10px; width:100%; height: 70px; }
+  .rules3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; }
+  .rules3 .pick { padding: 16px 18px; }
+  .rules3 .pick b { display:block; font-family: var(--font-display); margin-bottom: 4px; }
+  .warnbox { border-left: 3px solid var(--warn); }
+  .modgrid a.card.mod .st { display:inline-block; margin-top:8px; font-family:var(--font-display); font-size:0.8rem; font-weight:500; color:var(--jade); }
+</style>
+<style>
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 4px; }
+  .tabs a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line, #2a4a40); text-decoration:none; font-weight:600; }
+  .room { scroll-margin-top: 20px; }
+  .ck { list-style:none; padding:0; margin:0; }
+  .ck li { display:flex; gap:12px; align-items:flex-start; padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .ck input { width:22px; height:22px; margin-top:3px; flex:none; accent-color: oklch(82% 0.155 158); }
+  .ck .tag { font-size: .78em; opacity:.75; margin-left:6px; white-space:nowrap; }
+  .ck li.done b { text-decoration: line-through; opacity:.6; }
+  .prog { font-size:.9em; opacity:.8; margin: 4px 0 10px; }
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <svg width="46" height="52" viewBox="0 0 52 58" aria-hidden="true"><polygon points="26,3 48,15.5 48,42.5 26,55 4,42.5 4,15.5" fill="none" stroke="oklch(82% 0.155 158)" stroke-width="2.6"/><text x="26" y="34" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="600" font-size="13" fill="oklch(96.5% 0.012 150)">FEA</text></svg>
+  <div><div class="org">Eco <span class="acc">Plus</span></div><div class="dir">Your home ecosystem, optimized · A division of Fitness Experts Alliance</div></div>
+</div></header>
+<main class="wrap">
+
+  <p class="crumb"><a href="../">&larr; All Eco Plus modules</a></p>
+  <div class="eyebrow">Eco Plus · Room by room</div>
+  <h1>Room by room</h1>
+  <p class="lede">The same six modules, organized by where you apply them. Tick items off as you go; your progress saves on this device.</p>
+  <div class="tabs"><a href="#bedroom">Bedroom</a><a href="#kitchen">Kitchen</a><a href="#bathroom">Bathroom</a><a href="#workspace">Workspace</a></div>
+  <div class="panel dl"><span class="big">PDF</span><span class="res-text" style="flex:1"><b>Room by room handout</b><span class="why">All four checklists, printable.</span></span><a class="btn2" href="eco-plus-room-by-room-handout.pdf" target="_blank" rel="noopener">Open</a></div>
+  <section class="room" id="bedroom"><h2>Bedroom</h2><p>You spend a third of your life here, mostly asleep and unable to react. Set it up once so it works for you every night: cold, dark, quiet and free of electronics.</p>
+  <div class="rules3"><div class="pick"><b>1.</b>Phone in airplane mode and out of the room.</div><div class="pick"><b>2.</b>Tape over every indicator light.</div><div class="pick"><b>3.</b>Unplug everything within arm&#x27;s reach of the bed.</div></div>
+  <p class="prog" data-room="bedroom"></p>
+  <h3>Light</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bedroom:Dark at night" aria-label="Dark at night"><span><b>Dark at night.</b> No indicator lights, chargers or streetlight. Tape over small lights<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Block outside light" aria-label="Block outside light"><span><b>Block outside light.</b> Heavy curtains. Clip blinds shut with a pants hanger when traveling<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Dim and warm for 2 hours before bed" aria-label="Dim and warm for 2 hours before bed"><span><b>Dim and warm for 2 hours before bed.</b> Warm bulbs under 3,000K, candles, amber or red night lights<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Amber glasses before bed" aria-label="Amber glasses before bed"><span><b>Amber glasses before bed.</b> Block light under about 550 nm for the last 2 hours<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Open every blind in the morning" aria-label="Open every blind in the morning"><span><b>Open every blind in the morning.</b> Then get outside within minutes of waking<a class="tag" href="../light/">Light</a></span></li>
+  </ul></div>
+  <h3>Sound</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bedroom:Under 30 dB at night" aria-label="Under 30 dB at night"><span><b>Under 30 dB at night.</b> Never above 40. Measure with everything off, then your usual setup<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Move or unplug what hums" aria-label="Move or unplug what hums"><span><b>Move or unplug what hums.</b> Chargers, aquariums, a fridge on the other side of the wall<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="bedroom:No fan spinning overhead" aria-label="No fan spinning overhead"><span><b>No fan spinning overhead.</b> <a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Seal gaps if outside noise gets in" aria-label="Seal gaps if outside noise gets in"><span><b>Seal gaps if outside noise gets in.</b> Heavy curtains help with sound too<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Night sound on a mechanical timer" aria-label="Night sound on a mechanical timer"><span><b>Night sound on a mechanical timer.</b> Quiet is best. If you need masking sound, keep it low<a class="tag" href="../sound/">Sound</a></span></li>
+  </ul></div>
+  <h3>EMF</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bedroom:Phone in airplane mode, out of the room" aria-label="Phone in airplane mode, out of the room"><span><b>Phone in airplane mode, out of the room.</b> Not your alarm clock<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Nothing plugged in by your head" aria-label="Nothing plugged in by your head"><span><b>Nothing plugged in by your head.</b> No chargers, cords under the bed or electric blanket<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Wi-Fi router on a timer" aria-label="Wi-Fi router on a timer"><span><b>Wi-Fi router on a timer.</b> Off overnight<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Test body voltage in bed" aria-label="Test body voltage in bed"><span><b>Test body voltage in bed.</b> Aim under 1 V. Turn off the breaker behind the bed at night if it helps<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Measure the bed first" aria-label="Measure the bed first"><span><b>Measure the bed first.</b> Head, middle and feet, for magnetic, electric, radio frequency and dirty electricity<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Coil-free mattress" aria-label="Coil-free mattress"><span><b>Coil-free mattress.</b> The program prefers mattresses without metal coils<a class="tag" href="../emf/">EMF</a></span></li>
+  </ul></div>
+  <h3>Air</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bedroom:Natural bedding" aria-label="Natural bedding"><span><b>Natural bedding.</b> Cotton, linen or silk. No synthetic fibers, minimal laundry chemicals<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Fresh air every day" aria-label="Fresh air every day"><span><b>Fresh air every day.</b> Open the windows 10 to 15 minutes, morning or evening<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bedroom:No air fresheners or scented candles" aria-label="No air fresheners or scented candles"><span><b>No air fresheners or scented candles.</b> Beeswax with cotton wicks, or battery candles<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bedroom:HEPA air cleaner and a plant" aria-label="HEPA air cleaner and a plant"><span><b>HEPA air cleaner and a plant.</b> Snake plant, peace lily and others clean the air<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Pen and paper by the bed" aria-label="Pen and paper by the bed"><span><b>Pen and paper by the bed.</b> Take your Control Pause on waking, before you get up<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Mouth tape only at CP 20+" aria-label="Mouth tape only at CP 20+"><span><b>Mouth tape only at CP 20+.</b> Thin paper tape. Ask your doctor first if you have a condition<a class="tag" href="../air/">Air</a></span></li>
+  </ul></div>
+  <h3>Routine</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bedroom:Keep it cold" aria-label="Keep it cold"><span><b>Keep it cold.</b> Cold, dark, quiet and free of electronics<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bedroom:No food or drink 2 hours before bed" aria-label="No food or drink 2 hours before bed"><span><b>No food or drink 2 hours before bed.</b> <a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="bedroom:Wind-down" aria-label="Wind-down"><span><b>Wind-down.</b> Warm shower, stretching, calming audio<a class="tag" href="../light/">Light</a></span></li>
+  </ul></div>
+  <p class="note"><a href="eco-plus-bedroom-checklist.pdf" target="_blank" rel="noopener">Printable bedroom checklist (PDF)</a></p></section>
+  <section class="room" id="kitchen"><h2>Kitchen</h2><p>Most of what goes into your body passes through this room. Set up the water, the food you stock, the air while you cook, and what you clean with.</p>
+  <div class="rules3"><div class="pick"><b>1.</b>Find your water report at ewg.org/tapwater.</div><div class="pick"><b>2.</b>Move water and leftovers into glass.</div><div class="pick"><b>3.</b>Run the hood or open a window every time you cook.</div></div>
+  <p class="prog" data-room="kitchen"></p>
+  <h3>Water</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="kitchen:Reverse osmosis under the sink" aria-label="Reverse osmosis under the sink"><span><b>Reverse osmosis under the sink.</b> Removes 95 to 99% of contaminants<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Add minerals back" aria-label="Add minerals back"><span><b>Add minerals back.</b> Inline remineralizer, mineral drops or ¼ tsp natural salt per gallon. TDS 500+<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Check with a TDS meter" aria-label="Check with a TDS meter"><span><b>Check with a TDS meter.</b> Under $20<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Sanitize the RO tank every 6 months" aria-label="Sanitize the RO tank every 6 months"><span><b>Sanitize the RO tank every 6 months.</b> At filter change: a few drops of bleach, wait 1 to 2 hours, run it empty twice<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Glass, ceramic or stainless steel" aria-label="Glass, ceramic or stainless steel"><span><b>Glass, ceramic or stainless steel.</b> For water and storage. Never plastic, especially in heat<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Mineral water station" aria-label="Mineral water station"><span><b>Mineral water station.</b> SodaStream, magnesium hydroxide, salts (see the Water handout)<a class="tag" href="../water/">Water</a></span></li>
+  </ul></div>
+  <h3>Food</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="kitchen:Real food with no ingredient list" aria-label="Real food with no ingredient list"><span><b>Real food with no ingredient list.</b> Single-ingredient foods, cooked simply. Organic where you can<a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Keep these oils" aria-label="Keep these oils"><span><b>Keep these oils.</b> Butter, olive, avocado, coconut, tallow. Cold-pressed, organic<a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Clear out these oils" aria-label="Clear out these oils"><span><b>Clear out these oils.</b> Margarine, canola, soybean, shortening, anything hydrogenated<a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Less packaged and canned food" aria-label="Less packaged and canned food"><span><b>Less packaged and canned food.</b> Plastic and can linings leach into food<a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Eat somewhere peaceful" aria-label="Eat somewhere peaceful"><span><b>Eat somewhere peaceful.</b> Chew, and choose food that needs chewing<a class="tag" href="../food/">Food</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Home glucose meter" aria-label="Home glucose meter"><span><b>Home glucose meter.</b> Shows your own response to a meal<a class="tag" href="../food/">Food</a></span></li>
+  </ul></div>
+  <h3>Air</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="kitchen:Hood on, or a window open" aria-label="Hood on, or a window open"><span><b>Hood on, or a window open.</b> Gas stoves add combustion gases<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Air monitor while cooking" aria-label="Air monitor while cooking"><span><b>Air monitor while cooking.</b> Formaldehyde alarm at 0.1 mg/m³<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Three homemade sprays" aria-label="Three homemade sprays"><span><b>Three homemade sprays.</b> All-purpose, disinfectant, glass (see Clean Home)<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Scouring powder" aria-label="Scouring powder"><span><b>Scouring powder.</b> Baking soda, coarse sea salt and borax for pots and grime<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Produce wash" aria-label="Produce wash"><span><b>Produce wash.</b> About ½ tsp borax or baking soda per liter of water, then scrub<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Drains" aria-label="Drains"><span><b>Drains.</b> Baking soda, then white vinegar<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Never mix bleach and ammonia" aria-label="Never mix bleach and ammonia"><span><b>Never mix bleach and ammonia.</b> Label every bottle. One bottle, one purpose<a class="tag" href="../air/">Air</a></span></li>
+  </ul></div>
+  <h3>Sound and EMF</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="kitchen:Turn off what you aren&#x27;t using" aria-label="Turn off what you aren&#x27;t using"><span><b>Turn off what you aren&#x27;t using.</b> Don&#x27;t spend your day beside running appliances<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Keep the volume down" aria-label="Keep the volume down"><span><b>Keep the volume down.</b> Small, hard rooms build sound up<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Unplug idle appliances" aria-label="Unplug idle appliances"><span><b>Unplug idle appliances.</b> Measure the kitchen center when you test the house<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="kitchen:Skip filters on kitchen outlets" aria-label="Skip filters on kitchen outlets"><span><b>Skip filters on kitchen outlets.</b> Put dirty electricity filters where you spend time<a class="tag" href="../emf/">EMF</a></span></li>
+  </ul></div>
+  <p class="note"><a href="eco-plus-kitchen-checklist.pdf" target="_blank" rel="noopener">Printable kitchen checklist (PDF)</a></p></section>
+  <section class="room" id="bathroom"><h2>Bathroom</h2><p>Hot water opens the door. What&#x27;s in your water reaches you three ways here: you breathe it as steam, your skin absorbs it, and heat increases both. Then come the products you put on your body.</p>
+  <div class="rules3"><div class="pick"><b>1.</b>Order a shower filter.</div><div class="pick"><b>2.</b>Close the lid before you flush.</div><div class="pick"><b>3.</b>Throw out the air freshener.</div></div>
+  <p class="prog" data-room="bathroom"></p>
+  <h3>Water</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bathroom:Shower filter" aria-label="Shower filter"><span><b>Shower filter.</b> If you don&#x27;t have whole-house filtration. Replace every 2 to 3 months<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Carbon-only filters struggle" aria-label="Carbon-only filters struggle"><span><b>Carbon-only filters struggle.</b> With hot water and chloramines<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Water only as warm as you need" aria-label="Water only as warm as you need"><span><b>Water only as warm as you need.</b> Especially while it&#x27;s still unfiltered<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Finish hot and cold" aria-label="Finish hot and cold"><span><b>Finish hot and cold.</b> Contrast for circulation and lymph flow<a class="tag" href="../water/">Water</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Close the toilet lid before flushing" aria-label="Close the toilet lid before flushing"><span><b>Close the toilet lid before flushing.</b> <a class="tag" href="../water/">Water</a></span></li>
+  </ul></div>
+  <h3>Air</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bathroom:Use the fan" aria-label="Use the fan"><span><b>Use the fan.</b> Not sprays or matches<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bathroom:No air fresheners" aria-label="No air fresheners"><span><b>No air fresheners.</b> Good air has no smell<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Disinfectant spray" aria-label="Disinfectant spray"><span><b>Disinfectant spray.</b> 3 oz bleach, fill to 32 oz with water. For toilets and fixtures. Gloves on<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Fewer personal care products" aria-label="Fewer personal care products"><span><b>Fewer personal care products.</b> Perfume, nail polish, acrylic nails, hair dye. Don&#x27;t replace them as they run out<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Skin scrub" aria-label="Skin scrub"><span><b>Skin scrub.</b> Baking soda mixed into coconut oil<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Check for mold" aria-label="Check for mold"><span><b>Check for mold.</b> If health problems don&#x27;t add up, check your home and HVAC<a class="tag" href="../air/">Air</a></span></li>
+  </ul></div>
+  <h3>Light, Sound and EMF</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="bathroom:Red or amber night light" aria-label="Red or amber night light"><span><b>Red or amber night light.</b> Instead of the overhead light for night trips<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Keep volume down" aria-label="Keep volume down"><span><b>Keep volume down.</b> Bathrooms are small, hard rooms<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="bathroom:Include it in your RF walk-through" aria-label="Include it in your RF walk-through"><span><b>Include it in your RF walk-through.</b> Read every room, the bathroom too<a class="tag" href="../emf/">EMF</a></span></li>
+  </ul></div>
+  <p class="note"><a href="eco-plus-bathroom-checklist.pdf" target="_blank" rel="noopener">Printable bathroom checklist (PDF)</a></p></section>
+  <section class="room" id="workspace"><h2>Workspace</h2><p>Where you spend your working hours sets your light, your posture, your breathing and most of your device exposure. Wire it, light it, and build in breaks.</p>
+  <div class="rules3"><div class="pick"><b>1.</b>Install f.lux or Iris on your computer.</div><div class="pick"><b>2.</b>Plug in a wired keyboard and mouse.</div><div class="pick"><b>3.</b>Put a glass bottle of water on the desk.</div></div>
+  <p class="prog" data-room="workspace"></p>
+  <h3>Light</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="workspace:About 1,000 lux" aria-label="About 1,000 lux"><span><b>About 1,000 lux.</b> Daylight from a window, or bright light 10 a.m. to 2 p.m.<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="workspace:Screen filter on every screen" aria-label="Screen filter on every screen"><span><b>Screen filter on every screen.</b> f.lux or Iris on the computer, Night Shift on the phone<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="workspace:Screen never the brightest light" aria-label="Screen never the brightest light"><span><b>Screen never the brightest light.</b> Brightness down, room light up<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="workspace:Daytime lenses" aria-label="Daytime lenses"><span><b>Daytime lenses.</b> Trim artificial blue light<a class="tag" href="../light/">Light</a></span></li>
+<li><input type="checkbox" data-k="workspace:Warm bulbs" aria-label="Warm bulbs"><span><b>Warm bulbs.</b> Incandescent, halogen, or LEDs under 3,000K. No CFLs<a class="tag" href="../light/">Light</a></span></li>
+  </ul></div>
+  <h3>EMF</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="workspace:Wired internet" aria-label="Wired internet"><span><b>Wired internet.</b> Shielded CAT6. Wi-Fi on a timer<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Wired keyboard and mouse" aria-label="Wired keyboard and mouse"><span><b>Wired keyboard and mouse.</b> No Bluetooth headphones, keyboards or mice<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Grounded 3-prong computer cord" aria-label="Grounded 3-prong computer cord"><span><b>Grounded 3-prong computer cord.</b> <a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Laptop off your lap" aria-label="Laptop off your lap"><span><b>Laptop off your lap.</b> Power down when idle. A shielding pad helps on desks too<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Ferrite chokes on cords you sit near" aria-label="Ferrite chokes on cords you sit near"><span><b>Ferrite chokes on cords you sit near.</b> Bundle cords away from your legs<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Phone on speaker or an air-tube headset" aria-label="Phone on speaker or an air-tube headset"><span><b>Phone on speaker or an air-tube headset.</b> Text when you can. Good reception only<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Wired tablet adapter" aria-label="Wired tablet adapter"><span><b>Wired tablet adapter.</b> Ethernet to USB to camera adapter, Wi-Fi off<a class="tag" href="../emf/">EMF</a></span></li>
+<li><input type="checkbox" data-k="workspace:Measure the desk chair" aria-label="Measure the desk chair"><span><b>Measure the desk chair.</b> Filter dirty electricity where you sit, if it reads above 50 mV<a class="tag" href="../emf/">EMF</a></span></li>
+  </ul></div>
+  <h3>Air and breathing</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="workspace:Copiers and electronics" aria-label="Copiers and electronics"><span><b>Copiers and electronics.</b> Test with an air monitor. Ventilate, take outdoor breaks<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="workspace:A plant on the desk" aria-label="A plant on the desk"><span><b>A plant on the desk.</b> And a HEPA cleaner if the room is closed<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="workspace:Mouth closed, nose breathing" aria-label="Mouth closed, nose breathing"><span><b>Mouth closed, nose breathing.</b> Swallow instead of sighing or yawning<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="workspace:Balance Breathing when stressed" aria-label="Balance Breathing when stressed"><span><b>Balance Breathing when stressed.</b> In 5, hold 5, out 5, pause 5. Five rounds<a class="tag" href="../air/">Air</a></span></li>
+<li><input type="checkbox" data-k="workspace:Practice breaks" aria-label="Practice breaks"><span><b>Practice breaks.</b> About 8 a.m., 1 p.m. and 5 p.m.<a class="tag" href="../air/">Air</a></span></li>
+  </ul></div>
+  <h3>Sound and water</h3><div class="panel" style="padding:4px 18px"><ul class="ck">
+<li><input type="checkbox" data-k="workspace:Measure the workspace" aria-label="Measure the workspace"><span><b>Measure the workspace.</b> Find the one or two biggest sources<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="workspace:Music on purpose" aria-label="Music on purpose"><span><b>Music on purpose.</b> For focus. Brainwave audio at low volume, 15 minutes to start<a class="tag" href="../sound/">Sound</a></span></li>
+<li><input type="checkbox" data-k="workspace:Glass bottle at the desk" aria-label="Glass bottle at the desk"><span><b>Glass bottle at the desk.</b> Drink when thirsty, 8 to 16 oz at a time<a class="tag" href="../water/">Water</a></span></li>
+  </ul></div>
+  <p class="note"><a href="eco-plus-workspace-checklist.pdf" target="_blank" rel="noopener">Printable workspace checklist (PDF)</a></p></section>
+<script>
+(function(){ var K='ecoplus-rooms'; var st={}; try{ st=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
+ function prog(){ document.querySelectorAll('.prog').forEach(function(p){ var r=p.dataset.room, b=document.querySelectorAll('#'+r+' input'), n=0; b.forEach(function(x){ if(x.checked) n++; }); p.textContent=n+' of '+b.length+' done'; }); }
+ document.querySelectorAll('.ck input').forEach(function(x){ x.checked=!!st[x.dataset.k]; x.closest('li').classList.toggle('done',x.checked);
+  x.addEventListener('change',function(){ st[x.dataset.k]=x.checked; x.closest('li').classList.toggle('done',x.checked); try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} prog(); }); });
+ prog(); })();
+</script>
+  <div class="credit">Adapted from the <b>Balance Protocol</b> modules by Dr. Anthony G. Beck (Balance Protocol Institute LLC). Summaries, videos and handouts are produced by Eco Plus, a division of Fitness Experts Alliance. Product links are plain links with no affiliate codes.</div>
+  <p class="note">For education only, not medical advice. Talk with your clinician before making health changes.</p>
+</main>
+<footer class="bot"><div class="wrap"><b>Eco Plus</b> · Fitness Experts Alliance · Clinical Director Daniel E. Gutierrez · <a href="mailto:dan@danknowsaguy.org">dan@danknowsaguy.org</a> · danknowsaguy.org/fea/eco</div></footer>
+<script src="../videos.js"></script>
+<script>
+(function(){
+  var v = (window.ECO_VIDEOS||{})[document.body.dataset.mod]||[];
+  document.querySelectorAll('.vid').forEach(function(el,i){
+    var u=v[i]; var st=el.querySelector('.st');
+    if(u){ st.outerHTML='<a class="watch" href="'+u+'" target="_blank" rel="noopener">Watch</a>'; }
+  });
+})();
+</script>
+</body>
+</html>
