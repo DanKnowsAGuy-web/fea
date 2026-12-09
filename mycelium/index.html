@@ -3,541 +3,343 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mycelium Madness</title>
-<meta name="claude:search" content="Mycelium Madness, a game of the Wood Wide Web: a playable solo prototype of a bag-building board game. You are a young fungus saving a sick forest, drawing forest helpers from a bag, spending them on actions, travelling between trees and connecting them before Midwinter while managing Madness. Styled like a vintage field guide on a wooden game table, similar to Orléans.">
+<meta name="claude:search" content="Mycelium Madness, a game of the Wood Wide Web: a short solo board game about a young fungus saving a sick forest. Draw forest helpers from a bag, travel between trees, connect them, deliver food the trees ask for, grow mushrooms and manage Madness over twelve seasons. Styled like a vintage field guide on a wooden table.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
-@font-face{font-family:"IM Fell English";src:url(fonts/fell.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"IM Fell English";font-style:italic;src:url(fonts/fell-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"IM Fell English SC";src:url(fonts/fell-sc.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Meta;src:url(fonts/meta.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(fonts/fell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English SC";src:url(fonts/fell-sc.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(fonts/garamond.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"EB Garamond";font-style:italic;src:url(fonts/garamond-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"EB Garamond";font-weight:600;src:url(fonts/garamond-600.woff2) format("woff2");font-display:swap}
-</style>
-<style>
-/* VOICE: warm, playful field-guide naturalist. IDEA: a real tabletop: wooden table, parchment boards, stained wooden tokens.
-   PICTURE: the forest-floor map with root channels and trails. COLOUR: walnut wood, parchment, amanita red, token hues.
-   TYPE: IM Fell English for titles, EB Garamond for text. LAYOUT: map center, tracks left, grove and commons right, your board below. */
-:root{color-scheme:dark;--wood:#2b190d;--parch:#ead9b0;--ink:#2a1a0e;--ink2:#6b4f33;--red:#b8321c;--gold:#d9a945}
+/* VOICE: warm, playful naturalist. IDEA: a game laid out on a wooden table: one big map, your hand of wooden helpers, a few clear actions.
+   PICTURE: the forest map where gray trees turn green. COLOUR: walnut, parchment, amanita red, leaf green. TYPE: Metamorphous title, IM Fell headings, EB Garamond text.
+   LAYOUT: map left, your hand and actions right; stacks on narrow screens. */
+:root{color-scheme:dark;--parch:#ead9b0;--ink:#2a1a0e;--ink2:#6b4f33;--red:#b8321c;--gold:#d9a945;--green:#4f8a2e}
 *{box-sizing:border-box;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;color:var(--ink);font:16px/1.45 "EB Garamond",Georgia,serif;overflow-x:clip;min-height:100vh;
+body{margin:0;color:var(--ink);font:17px/1.45 "EB Garamond",Georgia,serif;overflow-x:clip;min-height:100vh;
  background:radial-gradient(ellipse at 55% 35%,rgba(255,200,130,.16),transparent 60%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.6)),
  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .08' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .05 0 0 0 0 .02 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E"),#3a2414}
 h1,h2,h3{font-family:"IM Fell English",serif;font-weight:400;margin:0}
-.sc{font-family:"IM Fell English SC",serif;letter-spacing:.06em}
 button{font:inherit;cursor:pointer}
 .parch{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4' seed='2'/%3E%3CfeDiffuseLighting surfaceScale='1.4' lighting-color='%23fff4dc'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)' opacity='.55'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,#f1e3bf,#dcc595);background-blend-mode:multiply;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(80,50,20,.35),inset 0 0 40px rgba(120,80,30,.25)}
-.btn{background:linear-gradient(#c54a2c,#8e2414);color:#fbe9cc;border:0;border-radius:10px;padding:10px 16px;min-height:44px;box-shadow:0 3px 0 #5a1208,0 6px 10px rgba(0,0,0,.4);font-family:"IM Fell English SC",serif;letter-spacing:.05em;font-size:17px}
+.btn{background:linear-gradient(#c54a2c,#8e2414);color:#fbe9cc;border:0;border-radius:10px;padding:8px 16px;min-height:44px;box-shadow:0 3px 0 #5a1208,0 6px 10px rgba(0,0,0,.4);font-family:"IM Fell English SC",serif;letter-spacing:.05em;font-size:17px}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5a1208}
 .btn.ghost{background:linear-gradient(#6b4f33,#4a321d);box-shadow:0 3px 0 #2a1a0e,0 6px 10px rgba(0,0,0,.4)}
-.btn:disabled{filter:grayscale(.8) brightness(.8);cursor:not-allowed}
+.btn.green{background:linear-gradient(#5f9a3a,#3d6a22);box-shadow:0 3px 0 #22400f,0 6px 10px rgba(0,0,0,.4)}
+.btn:disabled{filter:grayscale(1) brightness(.85);opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:14px;color:var(--ink2)}
 </style></head><body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 18px;color:#f3e3c0}
-.brand .tag{font-family:"IM Fell English SC",serif;letter-spacing:.18em;font-size:13px;color:#e8d3a8}
-.top h1{font-family:Meta,serif;font-size:36px;line-height:1.05;-webkit-text-stroke:1px #5a1208;background:linear-gradient(#fff0b8,#d9a945 45%,#a8761f 55%,#f2cf76);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 3px #000)}
-.season{display:flex;gap:10px;align-items:center;flex:1 1 320px}
-.season .card{padding:6px 14px;font-size:15px;color:var(--ink)}
-.season b{font-family:"IM Fell English",serif;font-size:20px;font-weight:400}
-.stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{background:rgba(0,0,0,.35);border:1px solid rgba(217,169,69,.4);border-radius:10px;padding:4px 10px;font-size:15px;white-space:nowrap}
-.stat b{color:#ffd98a;font-size:18px}
-.banner{margin:0 18px 10px;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:17px}
-.banner.hot{box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(0,0,0,.55)}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 16px;color:#f3e3c0}
+.brand h1{font-family:Meta,serif;font-size:36px;line-height:1;background:linear-gradient(#fff0b8,#d9a945 45%,#a8761f 55%,#f2cf76);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #5a1208;filter:drop-shadow(0 3px 3px #000)}
+.brand .tag{font-family:"IM Fell English SC",serif;letter-spacing:.16em;font-size:12px;color:#e8d3a8}
+.stats{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.stat{background:rgba(0,0,0,.35);border:1px solid rgba(217,169,69,.4);border-radius:10px;padding:3px 10px;font-size:15px;white-space:nowrap}
+.stat b{color:#ffd98a;font-size:19px;font-weight:600}
+.stat.goal{border-color:#7fb84a}.stat.goal b{color:#b8e07a}
+.hint{margin:0 16px 10px;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:18px}
+.hint .lead{flex:1}
 </style>
 <header class="top">
   <div class="brand"><h1>Mycelium Madness</h1><div class="tag">A game of the Wood Wide Web</div></div>
-  <div class="season" id="season"></div>
   <div class="stats" id="stats"></div>
   <button class="btn ghost" id="helpBtn">How to play</button>
 </header>
-<div class="banner parch" id="banner"></div>
+<div class="hint parch" id="hint"></div>
 
 <style>
-.table{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:14px;padding:0 18px 14px}
-@media(max-width:1180px){.table{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapbox{grid-column:1/-1;order:-1}}
-@media(max-width:640px){.table{grid-template-columns:minmax(0,1fr)}}
-.panel{padding:12px 14px}
-.panel h2{font-size:22px;margin-bottom:6px}
-.panel h3{font-size:17px}
-.trk{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;margin:7px 0}
-.pips{display:flex;gap:3px;flex-wrap:wrap}
-.pip{width:15px;height:15px;border-radius:50%;border:1px solid rgba(60,35,15,.5);background:rgba(255,255,255,.25);font-size:9px;text-align:center;line-height:13px}
-.pip.on{background:var(--c);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
-.small{font-size:14px;color:var(--ink2)}
-.mapbox{padding:8px;position:relative}
+.table{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:14px;padding:0 16px 16px;align-items:start}
+@media(max-width:900px){.table{grid-template-columns:minmax(0,1fr)}}
+.mapbox{padding:8px}
 .mapbox svg{width:100%;height:auto;display:block;border-radius:10px}
-.loc{cursor:default}.loc.tgt{cursor:pointer}
-.loc.tgt circle.ring{stroke:#ffd27a;stroke-width:5;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{stroke-opacity:.25}}
+.loc.tgt{cursor:pointer}
+.loc.tgt .ring{stroke:#ffd27a;stroke-width:5;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{stroke-opacity:.2}}
+.side{display:grid;gap:14px}
+.panel{padding:12px 14px}
+.panel h2{font-size:23px;line-height:1.1}
+.hand{display:flex;gap:8px;flex-wrap:wrap;min-height:56px;padding:8px;border-radius:12px;background:rgba(70,40,15,.16);box-shadow:inset 0 2px 6px rgba(0,0,0,.25);margin:8px 0 4px}
+.tok{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;
+ background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.45),transparent 42%),radial-gradient(circle at 65% 75%,rgba(0,0,0,.3),transparent 60%),repeating-linear-gradient(8deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),var(--c);
+ box-shadow:inset 0 -3px 5px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.45)}
+.tok svg{width:72%;height:72%;filter:drop-shadow(1px 1px 0 rgba(255,235,200,.45))}
+.tok.sm{width:28px;height:28px;display:inline-grid;vertical-align:middle;margin:0 1px}
+.tok.spent{opacity:.3;filter:grayscale(.6)}
+.act{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 10px;border-radius:12px;background:rgba(255,248,230,.45);box-shadow:inset 0 0 0 1px rgba(90,60,30,.3);margin-top:8px}
+.act.on{box-shadow:inset 0 0 0 2px #7a9a3a,0 0 12px rgba(160,200,90,.45)}
+.act h3{font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cost{display:inline-flex;gap:3px;align-items:center}
+.act .eff{font-size:15px;color:var(--ink2);grid-column:1}
+.act .btn{grid-row:1/3;grid-column:2;min-width:96px}
+.why{font-size:13px;color:#8a6a48;font-style:italic}
+.food{display:inline-grid;place-items:center;width:24px;height:24px;transform:rotate(45deg);border-radius:4px;box-shadow:inset 0 -2px 2px rgba(0,0,0,.35);vertical-align:middle;margin:0 3px}
+.food span{transform:rotate(-45deg);font-size:12px;font-weight:600;color:#fff}
+.order{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(255,248,230,.45);margin-top:8px;box-shadow:inset 0 0 0 1px rgba(90,60,30,.3)}
+.order b{font-family:"IM Fell English",serif;font-weight:400;font-size:18px}
+.order.here{box-shadow:inset 0 0 0 2px var(--gold)}
+.mush{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,248,230,.45);margin-top:8px;box-shadow:inset 0 0 0 1px rgba(90,60,30,.3)}
+.mush b{font-family:"IM Fell English",serif;font-weight:400;font-size:18px}
+.log{font-size:14px;color:var(--ink2);max-height:130px;overflow:auto;margin-top:6px}
+.new{display:inline-block;background:var(--red);color:#fbe9cc;font-family:"IM Fell English SC",serif;font-size:12px;padding:1px 7px;border-radius:8px;letter-spacing:.05em;vertical-align:middle}
+.modal{position:fixed;inset:0;background:rgba(10,5,2,.7);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .parch{max-width:560px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.modal h2{font-size:30px;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick{display:grid;gap:8px;margin-top:10px}
+.pick button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;border-radius:12px;border:0;background:rgba(255,248,230,.6);box-shadow:inset 0 0 0 1px rgba(90,60,30,.35);min-height:56px}
+.pick button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+.score td{padding:3px 8px}.score td:last-child{text-align:right;font-weight:600}
+.howto{display:grid;gap:8px;margin:8px 0}
+.howto div{display:grid;grid-template-columns:32px 1fr;gap:10px}
+.howto b.n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fbe9cc;display:grid;place-items:center;font-family:"IM Fell English",serif;font-weight:400}
 </style>
 <main class="table">
-  <aside class="panel parch" id="left"></aside>
   <section class="mapbox parch" id="map"></section>
-  <aside class="panel parch" id="right"></aside>
+  <aside class="side">
+    <section class="panel parch" id="handP"></section>
+    <section class="panel parch" id="ordersP"></section>
+    <section class="panel parch" id="mushP"></section>
+  </aside>
 </main>
-
-<style>
-.board{margin:0 18px 18px;padding:14px}
-.tray{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.stage{display:flex;gap:8px;flex-wrap:wrap;min-height:58px;padding:6px 10px;border-radius:12px;background:rgba(70,40,15,.18);box-shadow:inset 0 2px 6px rgba(0,0,0,.25);flex:1 1 320px}
-.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.act{border-radius:12px;padding:8px 10px;background:rgba(255,248,230,.45);box-shadow:inset 0 0 0 1px rgba(90,60,30,.3);display:flex;flex-direction:column;gap:6px}
-.act.ready{box-shadow:inset 0 0 0 2px #7a9a3a,0 0 14px rgba(160,200,90,.6)}
-.act.sp{background:rgba(230,200,140,.5)}
-.act.can{box-shadow:inset 0 0 0 2px rgba(217,169,69,.9)}
-.act .badge{font-size:13px;color:#7a5a12;font-style:italic}
-.act h3 button{all:unset;cursor:pointer;border-bottom:1px dotted rgba(90,60,30,.5)}
-.fillb{margin-left:auto;min-height:40px;padding:4px 12px;font-size:15px}
-.tut-hl{position:relative;z-index:5;outline:4px solid #ffd27a!important;outline-offset:4px;border-radius:14px;animation:hl 1.4s infinite}
-@keyframes hl{50%{outline-color:rgba(255,210,122,.35)}}
-#coach{position:fixed;z-index:8;max-width:400px;width:calc(100vw - 24px);padding:16px 18px;font-size:17px;line-height:1.45;transition:top .25s,left .25s}
-#coach .step{font-size:13px;color:var(--ink2)}
-#coach .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
-#coach .btn{min-height:40px;padding:6px 14px;font-size:15px}
-.howto{display:grid;gap:10px;margin:10px 0}
-.howto div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-.howto b.n{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fbe9cc;display:grid;place-items:center;font-family:"IM Fell English",serif;font-weight:400}
-.act h3{font-size:18px;line-height:1.1}
-.act .txt{font-size:14px;color:var(--ink2);flex:1}
-.slots{display:flex;gap:6px;align-items:center}
-.slot{width:46px;height:46px;border-radius:50%;border:2px dashed rgba(90,60,30,.55);display:grid;place-items:center;background:rgba(0,0,0,.06);padding:0;position:relative}
-.slot.ok{border-color:#3d8a2e;border-style:solid;background:rgba(120,190,80,.25);animation:pulse 1.2s infinite}
-.slot .need{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--c,#999);opacity:.42}.slot .need svg{width:78%;height:78%}.slot b{font-family:'IM Fell English',serif;font-size:22px;color:#6b4f33}
-.tok{width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;position:relative;flex:none;
- background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.45),transparent 42%),radial-gradient(circle at 65% 75%,rgba(0,0,0,.3),transparent 60%),
- repeating-linear-gradient(8deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),var(--c);
- box-shadow:inset 0 -3px 5px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.45);transition:transform .15s}
-.tok svg{width:72%;height:72%;filter:drop-shadow(1px 1px 0 rgba(255,235,200,.45))}
-.tok.sel{transform:translateY(-6px) scale(1.08);box-shadow:0 0 0 3px #ffd27a,0 8px 12px rgba(0,0,0,.5)}
-.tok.enzt{border-radius:9px;width:40px;height:40px}
-.bag{display:flex;gap:10px;align-items:center}
-.bagimg{width:58px;height:64px}
-.grovecard{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:7px;border-radius:10px;background:rgba(255,248,230,.45);margin:6px 0;box-shadow:inset 0 0 0 1px rgba(90,60,30,.3)}
-.grovecard.can{box-shadow:inset 0 0 0 2px #7a9a3a;cursor:pointer}
-.grovecard b{font-family:"IM Fell English",serif;font-weight:400;font-size:17px}
-.cost{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c2452c,#7d1d10 70%,#4a0f07);color:#f3d6b0;display:grid;place-items:center;font-family:"IM Fell English",serif;font-size:20px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.contract{padding:7px 9px;border-radius:10px;background:rgba(255,248,230,.45);margin:6px 0;font-size:14px;box-shadow:inset 0 0 0 1px rgba(90,60,30,.3)}
-.gem{display:inline-block;width:14px;height:14px;border-radius:3px;transform:rotate(45deg);margin:0 3px;vertical-align:-1px;box-shadow:inset 0 -2px 2px rgba(0,0,0,.35)}
-.tabs{display:flex;gap:6px;margin-bottom:8px}
-.tabs button{flex:1;min-height:40px;border-radius:8px;border:0;background:rgba(90,60,30,.18);font-family:"IM Fell English SC",serif}
-.tabs button.on{background:#6b4f33;color:#fbe9cc}
-.log{max-height:150px;overflow:auto;font-size:14px;color:var(--ink2);border-top:1px solid rgba(90,60,30,.3);margin-top:8px;padding-top:6px}
-.modal{position:fixed;inset:0;background:rgba(10,5,2,.7);display:grid;place-items:center;padding:16px;z-index:9}
-.modal .parch{max-width:560px;width:100%;padding:22px;max-height:90vh;overflow:auto}
-.modal h2{font-size:30px;margin-bottom:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.score td{padding:3px 8px}.score td:last-child{text-align:right;font-weight:600}
-</style>
-<section class="board parch" id="board"></section>
 <div id="modal"></div>
 
 <script>
 {
-const T={dec:{n:'Worm',c:'#b3531c'},hyp:{n:'Root',c:'#ece4cf'},enz:{n:'Beetle',c:'#2e8a45'},sym:{n:'Bee',c:'#2a6fae'},
- spo:{n:'Spore',c:'#e6b322'},eld:{n:'Owl',c:'#6b3aa0'},lic:{n:'Moss',c:'#c8507a'},mad:{n:'Madness',c:'#2a1d30'}};
-const NUT={cel:{n:'Leaf',c:'#8fb04a',v:1},nit:{n:'Acorn',c:'#a8743a',v:2},pho:{n:'Berry',c:'#c23a52',v:3},min:{n:'Amber',c:'#eba52a',v:4},alk:{n:'Truffle',c:'#4a3a5e',v:5}};
 const K='#2a170b';
+const H={worm:{n:'Worm',c:'#b3531c',job:'digs up food'},root:{n:'Root',c:'#ece4cf',job:'travels to trees'},bee:{n:'Bee',c:'#2a6fae',job:'connects trees'},owl:{n:'Owl',c:'#6b3aa0',job:'multiplies your score'},mad:{n:'Madness',c:'#2a1d30',job:'wild, but dangerous'}};
 const ICON={
- dec:`<path d="M-30 14C-22 -6-10 22 0 4 8-10 18 10 28-12" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M-22 6l2 8M-6 6l-3 8M8-2l4 7M20-2l-3 8" stroke="#f3e0c0" stroke-width="2" opacity=".55"/><circle cx="29" cy="-13" r="2.2" fill="#f3e0c0"/>`,
- hyp:`<path d="M0 32C2 14-2 4 0-4-6-16-16-22-26-30M0-4C8-14 18-20 28-28M0 12C-10 6-20 8-30 2M0 18C10 12 22 14 30 8M-14-18C-14-26-10-32-8-36M14-16C18-24 24-26 28-22" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
- enz:`<ellipse cy="6" rx="18" ry="24" fill="none" stroke="${K}" stroke-width="4"/><path d="M0-18V30M-18-2h36" stroke="${K}" stroke-width="2.6"/><circle cy="-24" r="8" fill="${K}"/><path d="M-6-30l-8-8M6-30l8-8M-18 0l-12-6M-18 12l-14 2M-16 24l-12 8M18 0l12-6M18 12l14 2M16 24l12 8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
- sym:`<ellipse cx="-14" cy="-16" rx="12" ry="16" fill="none" stroke="${K}" stroke-width="3" transform="rotate(-30 -14 -16)"/><ellipse cx="14" cy="-16" rx="12" ry="16" fill="none" stroke="${K}" stroke-width="3" transform="rotate(30 14 -16)"/><ellipse cy="8" rx="16" ry="22" fill="none" stroke="${K}" stroke-width="4"/><path d="M-15 2h30M-15 12h30M-12 22h24" stroke="${K}" stroke-width="5"/><path d="M0 30v8" stroke="${K}" stroke-width="3"/>`,
- spo:`<circle r="8" fill="${K}"/>`+[[0,-24],[21,-12],[21,12],[0,24],[-21,12],[-21,-12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${K}"/>`).join('')+[[11,-35],[36,2],[14,34],[-25,30],[-36,-6],[-13,-35]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`).join(''),
- eld:`<path d="M-24-30l8 12M24-30l-8 12M-26-18C-30 10-20 34 0 36 20 34 30 10 26-18 14-26-14-26-26-18Z" fill="none" stroke="${K}" stroke-width="3.6" stroke-linejoin="round"/><circle cx="-11" cy="-8" r="9" fill="none" stroke="${K}" stroke-width="3.2"/><circle cx="11" cy="-8" r="9" fill="none" stroke="${K}" stroke-width="3.2"/><circle cx="-11" cy="-8" r="3.6" fill="${K}"/><circle cx="11" cy="-8" r="3.6" fill="${K}"/><path d="M-4 4l4 7 4-7Z" fill="${K}"/><path d="M-12 20q4 4 8 0M4 20q4 4 8 0M-6 28q3 3 6 0" stroke="${K}" stroke-width="2" fill="none"/>`,
- lic:[[-14,-12,13],[12,-16,12],[19,8,12],[-2,20,12],[-21,10,11]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${K}" stroke-width="3.2"/>`).join('')+`<circle r="9" fill="${K}"/>`,
- mad:`<path d="M0 0m-3 0a3 3 0 1 1 6 0a8 8 0 1 1-16 0a13 13 0 1 1 26 0a18 18 0 1 1-36 0a23 23 0 1 1 46 0" fill="none" stroke="#e7c77c" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="-10" r="13" fill="#f6efdf"/><circle cx="15" cy="-7" r="6.5" fill="#1a0f14"/><circle cx="13" cy="-9" r="2.2" fill="#fff"/><path d="M-30-28l2.5-6 2.5 6 6 1-5 4 2 6-5.5-3.5-5.5 3.5 2-6-5-4Z" fill="#e7c77c"/>`
+ worm:`<path d="M-30 14C-22-6-10 22 0 4 8-10 18 10 28-12" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M-22 6l2 8M-6 6l-3 8M8-2l4 7M20-2l-3 8" stroke="#f3e0c0" stroke-width="2" opacity=".55"/><circle cx="29" cy="-13" r="2.2" fill="#f3e0c0"/>`,
+ root:`<path d="M0 32C2 14-2 4 0-4-6-16-16-22-26-30M0-4C8-14 18-20 28-28M0 12C-10 6-20 8-30 2M0 18C10 12 22 14 30 8M-14-18C-14-26-10-32-8-36M14-16C18-24 24-26 28-22" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+ bee:`<ellipse cx="-14" cy="-16" rx="12" ry="16" fill="none" stroke="${K}" stroke-width="3" transform="rotate(-30 -14 -16)"/><ellipse cx="14" cy="-16" rx="12" ry="16" fill="none" stroke="${K}" stroke-width="3" transform="rotate(30 14 -16)"/><ellipse cy="8" rx="16" ry="22" fill="none" stroke="${K}" stroke-width="4"/><path d="M-15 2h30M-15 12h30M-12 22h24" stroke="${K}" stroke-width="5"/>`,
+ owl:`<path d="M-24-30l8 12M24-30l-8 12M-26-18C-30 10-20 34 0 36 20 34 30 10 26-18 14-26-14-26-26-18Z" fill="none" stroke="${K}" stroke-width="3.6" stroke-linejoin="round"/><circle cx="-11" cy="-8" r="9" fill="none" stroke="${K}" stroke-width="3.2"/><circle cx="11" cy="-8" r="9" fill="none" stroke="${K}" stroke-width="3.2"/><circle cx="-11" cy="-8" r="3.6" fill="${K}"/><circle cx="11" cy="-8" r="3.6" fill="${K}"/><path d="M-4 4l4 7 4-7Z" fill="${K}"/>`,
+ mad:`<path d="M0 0m-3 0a3 3 0 1 1 6 0a8 8 0 1 1-16 0a13 13 0 1 1 26 0a18 18 0 1 1-36 0a23 23 0 1 1 46 0" fill="none" stroke="#e7c77c" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="-10" r="13" fill="#f6efdf"/><circle cx="15" cy="-7" r="6.5" fill="#1a0f14"/><circle cx="13" cy="-9" r="2.2" fill="#fff"/>`
 };
-const ico=t=>`<svg viewBox="-42 -42 84 84" aria-hidden="true">${ICON[t]}</svg>`;
-const tok=(t,extra='',attrs='')=>`<button class="tok ${extra}" style="--c:${T[t].c}" title="${T[t].n}" aria-label="${T[t].n}" ${attrs}>${ico(t)}</button>`;
-const gem=k=>`<span class="gem" style="background:${NUT[k].c}" title="${NUT[k].n}"></span>`;
+const tok=(t,cls='')=>`<span class="tok ${cls}" style="--c:${H[t].c}" title="${H[t].n}" role="img" aria-label="${H[t].n}"><svg viewBox="-42 -42 84 84">${ICON[t]}</svg></span>`;
+const anyTok=`<span class="tok sm" style="--c:#cbb88f" title="Any helper" role="img" aria-label="Any helper"><svg viewBox="-42 -42 84 84"><text y="14" text-anchor="middle" font-size="44" font-family="IM Fell English" fill="${K}">?</text></svg></span>`;
+const FOOD={leaf:{n:'Leaf',v:1,c:'#7fa23e'},berry:{n:'Berry',v:2,c:'#c23a52'},truffle:{n:'Truffle',v:3,c:'#4a3a5e'}};
+const fd=k=>`<span class="food" style="background:${FOOD[k].c}" title="${FOOD[k].n}, worth ${FOOD[k].v}"><span>${FOOD[k].v}</span></span>`;
 
-// ---------- MAP ----------
-const LOCS=[['Home Stump',500,330],['Great Oak',300,190],['Silver Birch',500,110],['Red Cedar',700,175],['Mossy Beech',840,305],['Weeping Willow',720,480],
+const TREES=[['Home Stump',500,330],['Great Oak',300,190],['Silver Birch',500,110],['Red Cedar',700,175],['Mossy Beech',840,305],['Weeping Willow',720,480],
  ['Old Elm',500,545],['Wild Cherry',290,470],['Sweet Maple',165,330],['Tall Pine',120,150],['Hollow Ash',320,60],['Black Walnut',880,90],
- ['Hazel',945,455],['Rowan',860,600],['Sycamore',650,615],['Yew',370,615],['White Spruce',115,560],['Moon Hemlock',670,330]];
-const EDGES=[[0,1,'s'],[0,2,'r'],[0,17,'s'],[0,6,'r'],[0,7,'s'],[0,8,'r'],[1,9,'s'],[1,10,'r'],[1,2,'s'],[1,8,'s'],[2,10,'s'],[2,3,'r'],
- [3,11,'s'],[3,17,'r'],[3,4,'s'],[4,11,'r'],[4,12,'s'],[4,17,'s'],[5,17,'r'],[5,12,'r'],[5,13,'s'],[5,14,'s'],[6,14,'s'],[6,15,'r'],
- [7,15,'s'],[7,16,'r'],[7,8,'s'],[8,9,'r'],[8,16,'s'],[13,12,'s'],[13,14,'r'],[15,16,'s'],[6,5,'r']];
-
-// ---------- SPECIES ----------
-const SPECIES={
- oyster:{n:'Oyster',lat:'Pleurotus ostreatus',cost:4,txt:'New action (Worm): hire any helper except an Owl or Moss.',act:{need:['dec'],fn:()=>chooseRecruit()}},
- lions:{n:"Lion's Mane",lat:'Hericium erinaceus',cost:6,txt:'Each Owl you recruit gives 1 extra Wisdom step.'},
- chant:{n:'Chanterelle',lat:'Cantharellus cibarius',cost:5,txt:'Gain 2 coins whenever you deliver a Order.'},
- morel:{n:'Morel',lat:'Morchella esculenta',cost:4,txt:'Gain 2 coins after every Frost or Drought.'},
- honey:{n:'Honey Fungus',lat:'Armillaria mellea',cost:6,txt:'Drift and Tunnel move 2 paths.'},
- turkey:{n:'Turkey Tail',lat:'Trametes versicolor',cost:5,txt:'New action (Spore): remove up to 2 Madness from your bag.',act:{need:['spo'],fn:()=>{let k=0;for(let i=0;i<2;i++){const j=S.bag.indexOf('mad');if(j>=0){S.bag.splice(j,1);k++}}log(`Turkey Tail clears ${k} Madness.`)}}},
- reishi:{n:'Reishi',lat:'Ganoderma lucidum',cost:7,txt:'Gain 3 coins at the start of every Spring.'},
- puff:{n:'Puffball',lat:'Lycoperdon perlatum',cost:5,txt:'New action (Spore, Root): connect a tree one path away.',act:{need:['spo','hyp'],fn:()=>setMode({k:'puff'})}},
- ghost:{n:'Ghost Fungus',lat:'Omphalotus nidiformis',cost:6,txt:'Draw 2 extra helpers each season, then put 2 back.'},
- fly:{n:'Fly Agaric',lat:'Amanita muscaria',cost:3,txt:'New action (any 1): gain a Truffle and add 1 Madness to your bag.',act:{need:['any'],fn:()=>{S.nut.alk++;S.bag.push('mad');log('Fly Agaric: +1 Truffle, and a Madness slips into the bag.')}}},
- jack:{n:"Jack-o'-Lantern",lat:'Omphalotus olearius',cost:4,txt:'End of game: 1 point per Madness you own.'},
- stink:{n:'Stinkhorn',lat:'Phallus impudicus',cost:5,txt:'Worth 4 points. When grown, take the best food on the map.'}
+ ['Hazel',945,455],['Rowan',860,600],['Sycamore',650,615],['Yew',370,615],['White Spruce',115,560]];
+const EDGES=[[0,1],[0,2],[0,3],[0,5],[0,6],[0,7],[0,8],[1,9],[1,10],[1,2],[1,8],[2,10],[2,3],[3,11],[3,4],[4,11],[4,12],[4,5],[5,12],[5,13],[5,14],[6,14],[6,15],[7,15],[7,16],[7,8],[8,9],[8,16],[13,12],[13,14],[15,16],[6,5]];
+const MUSH={
+ oyster:{n:'Oyster',cost:2,txt:'Dig finds a Berry instead of a Leaf.'},
+ honey:{n:'Honey Fungus',cost:3,txt:'After you travel, you may move one more tree for free.'},
+ chant:{n:'Chanterelle',cost:3,txt:'+2 points for every Order you deliver.'},
+ puff:{n:'Puffball',cost:4,txt:'Connect a Tree costs only a Bee.'},
+ reishi:{n:'Reishi',cost:4,txt:'Draw 1 extra helper every season.'},
+ turkey:{n:'Turkey Tail',cost:2,txt:'At the start of each season, 1 Madness leaves your bag.'},
+ morel:{n:'Morel',cost:3,txt:'Gain a Truffle now. Worth 3 extra points.'},
+ lion:{n:"Lion's Mane",cost:4,txt:'Counts as an Owl for your score.'}
 };
-const ACTS=[
- {id:'rot',n:'Hire a Worm',need:['hyp','enz'],txt:'Worms dig up food for you.',fn:()=>recruit('dec')},
- {id:'cord',n:'Hire a Root',need:['dec','enz'],txt:'Roots trade with trees: earn coins.',fn:()=>recruit('hyp')},
- {id:'enzw',n:'Hire a Beetle',need:['dec','hyp'],txt:'Beetles build a Tool that fills a slot for good.',fn:()=>recruit('enz')},
- {id:'exch',n:'Hire a Bee',need:['dec','hyp','enz'],txt:'Bees carry news: take a tree\'s Order.',fn:()=>recruit('sym')},
- {id:'burst',n:'Hire a Spore',need:['dec','hyp','sym'],txt:'Spores mean a bigger hand: draw 1 more each season.',fn:()=>recruit('spo')},
- {id:'egrove',n:'Hire an Owl',need:['hyp','enz','sym'],txt:'Owls earn the forest\'s trust: gain Wisdom.',fn:()=>recruit('eld')},
- {id:'crust',n:'Hire Moss',need:['eld','spo'],txt:'Moss fits any slot and calms Madness.',fn:()=>recruit('lic')},
- {id:'creep',n:'Drift',need:['dec','spo'],txt:'Float along a dashed trail and pick up its food.',fn:()=>setMode({k:'move',t:'s',left:S.built.includes('honey')?2:1})},
- {id:'flow',n:'Tunnel',need:['dec','hyp'],txt:'Grow along a white root path and pick up its food.',fn:()=>setMode({k:'move',t:'r',left:S.built.includes('honey')?2:1})},
- {id:'anchor',n:'Connect a Tree',need:['hyp','enz','sym'],txt:'Link the tree you stand at. Saved trees win the game.',fn:()=>buildNode(S.loc)},
- {id:'fruit',n:'Grow a Mushroom',need:['sym','enz','eld'],txt:'Pay coins for a mushroom card from the Market.',fn:()=>setMode({k:'fruit'})}
+const EVENTS=[['Rain','Bare paths sprout Leaves (up to 4).'],['Long Day','Draw 1 extra helper next season.'],['Drought','You lose your cheapest food.'],["Forager's Basket",'A forager takes your best food.'],
+ ['Frost','Draw 1 fewer helper next season.'],['Rot','A random helper leaves your bag (only if you have more than 6).'],['Fireflies','The fireflies bring you a Berry.'],['Snow','A quiet season. Nothing happens.']];
+const UNLOCK=[
+ {t:'Season 1: Save your first tree',b:`<p>You start at the <b>Home Stump</b>. The gray trees around you are sick.</p><div class="howto"><div><b class="n">1</b><span><b>Travel:</b> tap a glowing tree next to you. It costs 1 ${tok('root','sm')} Root.</span></div><div><b class="n">2</b><span><b>Connect a Tree:</b> pay 1 ${tok('bee','sm')} Bee and 1 ${tok('root','sm')} Root, and feed the tree 1 food. It turns green.</span></div><div><b class="n">3</b><span><b>Food:</b> you pick it up on the paths you travel (${fd('leaf')}${fd('berry')}${fd('truffle')}), or a ${tok('worm','sm')} Worm can <b>Dig</b> for a Leaf.</span></div><div><b class="n">4</b><span><b>Hire:</b> trade any 2 helpers for a new one in your bag, so you draw more of what you need later.</span></div></div><p>When you're out of helpers, press <b>End season</b>. Everything goes back in the bag and you draw again.</p>`},
+ {t:'New: food and Orders',b:`<p>Some trees ask for food. Their <b>Orders</b> are listed on the right and marked on the map.</p><p>Bigger food is worth more points here, so save your Berries and Truffles for Orders and feed trees with Leaves.</p><p>Stand at the tree and press <b>Deliver</b> for points. Leftover food is worth nothing at the end, so deliver it!</p>`},
+ {t:'New: Owls',b:`<p>${tok('owl','sm')} <b>Owls</b> carry the forest's wisdom. Each Owl you own <b>multiplies your saved trees</b> at the end: 1 Owl ×2, 2 Owls ×3, 3 Owls ×4.</p><p>Get one with <b>Hire</b>.</p>`},
+ {t:'New: Mushrooms',b:`<p>Your network can now fruit. <b>Grow a Mushroom</b> costs 1 ${tok('owl','sm')} Owl plus food, and gives you a power. Each mushroom is also worth 2 points.</p>`},
+ {t:'New: Madness and forest events',b:`<p>Short one helper for a 2-helper action? Once per season you can still do it: a ${tok('mad','sm')} <b>Madness</b> crawls into your bag instead.</p><p>Drawn later, Madness works as <b>any helper</b>. But <b>3 in one hand</b> spooks you (only 1 action that season), and each one costs 2 points at the end. Delivering an Order calms one away.</p><p>From now on each season also ends with a <b>forest event</b>, shown at the top.</p>`}
 ];
-const SUPPLY={dec:8,hyp:8,enz:8,sym:8,spo:6,eld:6,lic:4};
-const DEC_R=['cel','cel','nit','nit','pho','pho','min','alk'],HYP_R=[2,2,3,3,4,4,5,6];
-const SEASONS=['Spring','Summer','Autumn','Winter'];
-const EVENTS={
- Spring:[['Rain','Gain 1 coin per connected tree (up to 4).',1],['Spring Growth','Up to 3 empty paths sprout new food.',1]],
- Summer:[['Long Day','Next season, the sunlight bonus doubles.',1],['Drought','Pay 1 coin per 2 connected trees, or wither.',0],['Insect Swarm','3+ Madness: gain 1 more. Otherwise gain 2 coins.',0]],
- Autumn:[['Mushroom Bloom','Next season, mushroom cards cost 2 less.',1],["Forager's Basket",'A forager takes your best food.',0]],
- Winter:[['Snow Cover','A quiet season. Nothing happens.',1],['Frost','Your hand goes back in the bag; draw 1 fewer next season.',0],['Hungry Winter','Pay 1 coin per 3 helpers you own, or wither.',0],['Rot','A random helper in your bag may die (Madness survives).',0]]
-};
-const TRIPS=[['The trees are whispering','You drop your 2 best food.',()=>{for(let i=0;i<2;i++)loseBestNut()}],
- ['Which way was home?','You wander to a random nearby tree.',()=>{const n=nbrs(S.loc);const e=n[Math.floor(Math.random()*n.length)];if(e)S.loc=e.o}],
- ['A glittering idea','Gain a Truffle, and 1 more Madness.',()=>{S.nut.alk++;S.bag.push('mad')}],
- ['Generous to a fault','You give away 3 coins.',()=>pay(3)],
- ['Sudden clarity','1 Madness leaves your hand.',()=>{const j=S.staging.indexOf('mad');if(j>=0)S.staging.splice(j,1)}],
- ['Talking to the moss','Gain 2 coins. The moss had good advice.',()=>{S.sugar+=2}],
- ['Counting spores','Lose 1 Wisdom.',()=>{S.net=Math.max(0,S.net-1)}],
- ['Upside-down day','Gain a Berry.',()=>{S.nut.pho++}]];
-const RANKS=[[0,'Damp Seedling'],[60,'Curious Sprout'],[90,'Woodland Weaver'],[120,'Friend of the Forest'],[150,'Guardian of the Wood Wide Web']];
+const RANKS=[[0,'Damp Seedling'],[25,'Curious Sprout'],[45,'Woodland Weaver'],[65,'Friend of the Forest'],[85,'Guardian of the Wood Wide Web']];
 
-let S;
-function rand(a){return a[Math.floor(Math.random()*a.length)]}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function randNut(){const r=Math.random();return r<.32?'cel':r<.58?'nit':r<.78?'pho':r<.92?'min':'alk'}
-function newGame(tut){
- const seasons=[];
- seasons.push(rand(EVENTS.Spring),EVENTS.Summer[0],EVENTS.Autumn[0],EVENTS.Winter[0]);
- for(let y=1;y<4;y++)for(const s of SEASONS)seasons.push(rand(EVENTS[s]));
- const sp=shuffle(Object.keys(SPECIES));
- const contracts=[];
- for(let i=0;i<20;i++){const need={};const n=2+(Math.random()<.4);for(let j=0;j<n;j++){const k=randNut();need[k]=(need[k]||0)+1}
-  const val=Object.entries(need).reduce((a,[k,c])=>a+NUT[k].v*c,0);contracts.push({loc:1+Math.floor(Math.random()*17),need,sugar:Math.ceil(val/2)+1,vp:val})}
- S={round:-1,seasons,sugar:6,nut:{cel:0,nit:0,pho:0,min:0,alk:0},bag:['dec','dec','hyp','hyp','enz','sym'],staging:[],draw:5,
-  tracks:{dec:0,hyp:0,enz:0,sym:0,spo:0,eld:0,lic:0},net:0,nodes:[],loc:0,
-  edges:EDGES.map(([a,b,t])=>({a,b,t,n:randNut()})),kindred:0,kin:{},grove:sp.slice(0,6),built:[],
-  deck:contracts,open:contracts.splice(0,3),held:[],done:0,
-  commons:[{n:'Nurse Log',s:['dec','dec','hyp'],g:[2,2,3]},{n:'Mycorrhizal Web',s:['sym','hyp','sym'],g:[2,3,3]},{n:'Seed Bank',s:['spo','enz'],g:[3,3]},{n:'Clear Mind',s:['mad','mad','mad'],g:[1,1,2]},{n:'Leaf Litter',s:['dec','enz','spo'],g:[2,2,3]}].map(c=>({...c,f:c.s.map(()=>false)})),
-  slots:{},deep:null,used:0,limit:99,mode:null,sel:-1,log:[],tab:'grove',flush:false,longday:false,frost:false,over:false};
- ACTS.forEach(a=>S.slots[a.id]=a.need.map(()=>null));
- if(tut){S.staging=['dec','dec','hyp','hyp','enz'];S.bag=['sym'];S.edges.forEach(e=>{if(e.a===0||e.b===0)e.n=e.n||'nit'})}
- startRound();
- TUT.on=!!tut;TUT.i=0;render();
-}
-function log(m){S.log.unshift(m);if(S.log.length>60)S.log.pop()}
-function owned(){let n=S.bag.length+S.staging.length;for(const k in S.slots)n+=S.slots[k].filter(x=>x&&x!=='E').length;return n}
-function madOwned(){let n=S.bag.filter(x=>x==='mad').length+S.staging.filter(x=>x==='mad').length;for(const k in S.slots)n+=S.slots[k].filter(x=>x==='mad').length;if(S.deep==='mad')n++;return n}
-function nbrs(l,t){return S.edges.map((e,i)=>({...e,i})).filter(e=>(e.a===l||e.b===l)&&(!t||e.t===t)).map(e=>({...e,o:e.a===l?e.b:e.a}))}
-function mult(){return 1+Math.min(4,Math.floor(S.net/4))}
-function pay(n){let miss=0;if(S.sugar>=n)S.sugar-=n;else{miss=n-S.sugar;S.sugar=0}for(let i=0;i<miss;i++){if(!loseWorstNut()){S.net=Math.max(0,S.net-1)}}if(miss)log(`Short ${miss} coins: your network withers a little.`)}
-function loseWorstNut(){for(const k of ['cel','nit','pho','min','alk'])if(S.nut[k]>0){S.nut[k]--;return true}return false}
-function loseBestNut(){for(const k of ['alk','min','pho','nit','cel'])if(S.nut[k]>0){S.nut[k]--;return k}return null}
-function addNet(n){const before=S.net;S.net+=n;for(const [lv,b] of [[5,2],[10,3],[15,4]])if(before<lv&&S.net>=lv){S.sugar+=b;log(`Wisdom reaches ${lv}: +${b} coins.`)}}
-function kin(key,why){if(!S.kin[key]){S.kin[key]=1;S.kindred++;log(`Trophy earned: ${why}.`)}}
+let S,MO=[];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const randFood=()=>{const r=Math.random();return r<.5?'leaf':r<.82?'berry':'truffle'};
+const nbrs=l=>EDGES.map((e,i)=>({i,o:e[0]===l?e[1]:e[1]===l?e[0]:-1})).filter(x=>x.o>=0);
+const has=m=>S.mush.includes(m);
+const owlsOwned=()=>S.bag.concat(S.hand).filter(x=>x==='owl').length+(has('lion')?1:0);
+const madOwned=()=>S.bag.concat(S.hand).filter(x=>x==='mad').length;
+const mult=()=>1+Math.min(3,owlsOwned());
+const lvl=()=>S.season;
+function log(m){S.log.unshift(m);S.log.length=Math.min(S.log.length,40)}
 
-function startRound(){
- S.round++;if(S.round>=16){endGame();return}
- const sName=SEASONS[S.round%4];
- S.used=0;S.limit=99;
- const ld=S.longday?2:1;S.longday=false;
- if(S.tracks.dec>=2){const g=ld*(S.tracks.dec>=5?2:1);S.sugar+=g;log(`Sunlight bonus: your Worms soak up the light (+${g} coins).`)}
- if(sName==='Spring'&&S.built.includes('reishi')){S.sugar+=3;log('Reishi: +3 coins.')}
- let size=S.draw-(S.frost?1:0);S.frost=false;
- const extra=S.built.includes('ghost')?2:0;
- shuffle(S.bag);
- while(S.staging.length<size+extra&&S.bag.length)S.staging.push(S.bag.pop());
- const m=S.staging.filter(x=>x==='mad').length;
- log(`— Year ${Math.floor(S.round/4)+1}, ${sName}. You draw from your bag.`);
- if(m>=3){const tc=rand(TRIPS);tc[2]();S.limit=2;S.trip=tc;log(`Spooked! "${tc[0]}": ${tc[1]} Only 2 actions this season.`)}else S.trip=null;
- if(extra&&S.staging.length>size)setMode({k:'ret',left:Math.min(2,S.staging.length-size)});else S.mode=null;
- render();if(S.trip)showTrip();
+function newGame(){
+ S={season:-1,bag:['worm','worm','root','root','bee'],hand:[],spent:[],loc:0,conn:[],food:{leaf:0,berry:0,truffle:0},
+  paths:EDGES.map(()=>randFood()),orders:[],orderPts:0,mush:[],market:shuffle(Object.keys(MUSH)).slice(0,3),mushDeck:[],
+  events:Array(12).fill(null),extra:0,limit:99,used:0,free:false,log:[],over:false,bonus:0};
+ S.mushDeck=Object.keys(MUSH).filter(k=>!S.market.includes(k));
+ for(let i=4;i<12;i++)S.events[i]=rnd(EVENTS);
+ startSeason();
 }
-function endRound(){
- const ev=S.seasons[S.round];const nm=ev[0];S.flush=false;
- if(nm==='Rain'){const g=Math.min(4,S.nodes.length);S.sugar+=g;log(`Rain: +${g} coins.`)}
- if(nm==='Spring Growth'){let k=0;for(const e of shuffle([...S.edges]))if(!e.n&&k<3){e.n=randNut();k++}log(`Nutrient Pulse: ${k} paths sprout food.`)}
- if(nm==='Long Day'){S.longday=true;log('Long Day: Sunlight bonus doubles next season.')}
- if(nm==='Drought'){const c=Math.floor(S.nodes.length/2);pay(c);log(`Drought: pay ${c} coins.`)}
- if(nm==='Insect Swarm'){if(madOwned()>=3){S.bag.push('mad');log('Insect Swarm: the bugs bring another Madness.')}else{S.sugar+=2;log('Insect Swarm: +2 coins.')}}
- if(nm==='Mushroom Bloom'){S.flush=true;log('Mushroom Bloom: mushroom cards cost 2 less next season.')}
- if(nm==="Forager's Basket"){const k=loseBestNut();log(k?`Forager's Basket: a forager takes your ${NUT[k].n}.`:"Forager's Basket: nothing to take.")}
- if(nm==='Frost'){S.bag.push(...S.staging);S.staging=[];S.frost=true;log('Frost: staging returns to the bag; draw 1 fewer next season.')}
- if(nm==='Hungry Winter'){const c=Math.floor(owned()/3);pay(c);log(`Respiration: pay ${c} coins.`)}
- if(nm==='Rot'&&S.bag.length){const i=Math.floor(Math.random()*S.bag.length);const t=S.bag[i];const have=S.bag.filter(x=>x===t).length+S.staging.filter(x=>x===t).length;if(t==='mad')log('Rot: you pull Madness. It survives, grinning.');else if(owned()<=6||have<2)log(`Rot: a ${T[t].n} shrugs it off. Small networks are hardy.`);else{S.bag.splice(i,1);log(`Rot: a ${T[t].n} in your bag dies.`)}}
- if((nm==='Frost'||nm==='Drought')&&S.built.includes('morel')){S.sugar+=2;log('Morel: +2 coins.')}
- startRound();
+function newOrder(){const taken=S.orders.map(o=>o.tree);const free=[...Array(16).keys()].map(i=>i+1).filter(t=>!taken.includes(t)&&t!==S.loc);
+ const need={};const n=2+(Math.random()<.35);for(let i=0;i<n;i++){const k=randFood();need[k]=(need[k]||0)+1}
+ const pts=Object.entries(need).reduce((a,[k,c])=>a+FOOD[k].v*c,0)+2;S.orders.push({tree:rnd(free),need,pts})}
+function startSeason(){
+ S.season++;if(S.season>=12){endGame();return}
+ S.bag.push(...S.hand,...S.spent);S.hand=[];S.spent=[];S.used=0;S.rushed=false;S.limit=99;S.free=false;
+ if(S.season===1)while(S.orders.length<3)newOrder();
+ if(has('turkey')){const j=S.bag.indexOf('mad');if(j>=0){S.bag.splice(j,1);log('Turkey Tail clears 1 Madness from your bag.')}}
+ const size=(S.season<4?4:S.season<8?5:6)+(has('reishi')?1:0)+S.extra;S.extra=0;
+ shuffle(S.bag);while(S.hand.length<size&&S.bag.length)S.hand.push(S.bag.pop());
+ log(`Season ${S.season+1}: you draw ${S.hand.length} helpers.`);
+ if(S.hand.filter(x=>x==='mad').length>=3){S.limit=1;log('Three Madness in one hand! You are spooked: only 1 action this season.')}
+ render();
+ if(S.season<UNLOCK.length)openModal(UNLOCK[S.season].t,UNLOCK[S.season].b,[{l:S.season===0?"Let's go":'Got it'}]);
+ else if(S.limit===1)openModal('Spooked!',`<p>Three ${tok('mad','sm')} Madness showed up in your hand. Your network panics and can take only <b>1 action</b> this season.</p>`,[{l:'Oh dear'}]);
+}
+function endSeason(){
+ const ev=S.events[S.season];
+ if(ev){const n=ev[0];
+  if(n==='Rain'){let k=0;S.paths.forEach((p,i)=>{if(!p&&k<4){S.paths[i]='leaf';k++}});log(`Rain: ${k} paths sprout Leaves.`)}
+  if(n==='Long Day'){S.extra=1;log('Long Day: draw 1 extra next season.')}
+  if(n==='Frost'){S.extra=-1;log('Frost: draw 1 fewer next season.')}
+  if(n==='Drought'){const k=['leaf','berry','truffle'].find(k=>S.food[k]>0);if(k){S.food[k]--;log(`Drought: you lose a ${FOOD[k].n}.`)}else log('Drought: you had no food to lose.')}
+  if(n==="Forager's Basket"){const k=['truffle','berry','leaf'].find(k=>S.food[k]>0);if(k){S.food[k]--;log(`A forager takes your ${FOOD[k].n}.`)}else log('The forager finds nothing.')}
+  if(n==='Rot'){const all=S.bag.concat(S.hand).filter(x=>x!=='mad');if(all.length>6){const pool=S.hand.length?S.hand:S.bag;const t=rnd(all);const src=S.bag.includes(t)?S.bag:S.hand;src.splice(src.indexOf(t),1);log(`Rot: a ${H[t].n} leaves your network.`)}else log('Rot: your small network is too hardy to rot.')}
+  if(n==='Fireflies'){S.food.berry++;log('Fireflies bring you a Berry.')}
+ }
+ startSeason();
 }
 
-function recruit(t){
- if(S.tracks[t]>=SUPPLY[t]){log(`No ${T[t].n} left in the supply.`);return}
- const step=S.tracks[t]++;S.bag.push(t);let msg=`Hired a ${T[t].n}`;
- if(t==='dec'){const k=DEC_R[step];S.nut[k]++;msg+=`: +1 ${NUT[k].n}`}
- if(t==='hyp'){S.sugar+=HYP_R[step];msg+=`: +${HYP_R[step]} coins`}
- if(t==='spo'){if(S.draw<8){S.draw++;msg+=`: draw ${S.draw} each season`}}
- if(t==='eld'){const n=(step>=3?2:1)+(S.built.includes('lions')?1:0);addNet(n);msg+=`: +${n} Wisdom`}
- log(msg+'.');
- if(S.tracks[t]===SUPPLY[t])kin('top-'+t,`you took the last ${T[t].n}`);
- if(t==='enz')setMode({k:'enz'});
- if(t==='sym'){if(S.held.length<2&&S.open.length)setMode({k:'contract'});else{S.sugar+=2;log('No room for a Order: +2 coins instead.')}}
-}
-function chooseRecruit(){openModal('Hire any helper','',['dec','hyp','enz','sym','spo'].filter(t=>S.tracks[t]<SUPPLY[t]).map(t=>({l:T[t].n,f:()=>recruit(t)})))}
-function buildNode(l){
- if(l===0){log('The Home Stump is not a tree you can connect.');return}
- if(S.nodes.includes(l)){log('That tree is already connected.');return}
- if(S.nodes.length>=10){log('No connection markers left.');return}
- S.nodes.push(l);log(`${LOCS[l][0]} is connected to your network and starts to recover!`);
- if(S.nodes.length>=4)kin('n4','4 trees connected');if(S.nodes.length>=8)kin('n8','8 trees connected');
-}
-function cost(id){return Math.max(0,SPECIES[id].cost-(S.flush?2:0))}
-function fruitBuild(id){
- S.sugar-=cost(id);S.built.push(id);S.grove=S.grove.filter(x=>x!==id);log(`A ${SPECIES[id].n} mushroom bursts up from your network!`);
- const sp=SPECIES[id];if(sp.act){S.slots['sp_'+id]=sp.act.need.map(()=>null)}
- if(id==='stink'){let best=-1,bi=-1;S.edges.forEach((e,i)=>{if(e.n&&NUT[e.n].v>best){best=NUT[e.n].v;bi=i}});if(bi>=0){S.nut[S.edges[bi].n]++;log(`The Stinkhorn's smell lures in a ${NUT[S.edges[bi].n].n}.`);S.edges[bi].n=null}}
-}
-function canFill(slotType,t){if(slotType==='any')return true;if(slotType==='E')return false;if(t===slotType)return true;if(t==='lic')return true;if(t==='mad')return slotType!=='eld';return false}
-function allActs(){return ACTS.concat(S.built.filter(id=>SPECIES[id].act).map(id=>({id:'sp_'+id,n:SPECIES[id].n,need:SPECIES[id].act.need,txt:SPECIES[id].txt.replace(/^New action \([^)]*\): /,''),fn:SPECIES[id].act.fn,sp:1})))}
-function blocked(id){
- if(id==='anchor'){if(S.loc===0)return 'Move to a tree first';if(S.nodes.includes(S.loc))return 'This tree is already connected';if(S.nodes.length>=10)return 'No Nodes left'}
- if(id==='fruit'&&!S.grove.some(g=>S.sugar>=cost(g)))return 'Not enough coins for any mushroom';
- const rec={rot:'dec',cord:'hyp',enzw:'enz',exch:'sym',burst:'spo',egrove:'eld',crust:'lic'}[id];if(rec&&S.tracks[rec]>=SUPPLY[rec])return 'None left to recruit';
- if(id==='sp_puff'&&!nbrs(S.loc).some(e=>e.o&&!S.nodes.includes(e.o)))return 'No free neighbour';
- return '';
-}
-function activate(id){
- if(blocked(id))return;
- if(S.mode){return}
- if(S.used>=S.limit){log('You are Spooked: no more actions this season.');render();return}
- const a=allActs().find(x=>x.id===id);const sl=S.slots[id];
- sl.forEach((x,i)=>{if(x&&x!=='E'){S.bag.push(x);sl[i]=null}});
- S.used++;a.fn();render();
-}
-function plan(id){const a=allActs().find(x=>x.id===id);const sl=S.slots[id];const pool=S.staging.map((t,i)=>({t,i}));const used=new Set();const out=[];
- const empties=sl.map((x,i)=>x?null:i).filter(i=>i!==null);if(!empties.length)return null;
- for(const i of empties){const need=a.need[i];let pick=pool.find(p=>!used.has(p.i)&&(need==='any'?p.t!=='lic':p.t===need));
-  if(!pick)pick=pool.find(p=>!used.has(p.i)&&p.t==='mad'&&need!=='eld');
-  if(!pick)pick=pool.find(p=>!used.has(p.i)&&p.t==='lic');
-  if(!pick)return null;used.add(pick.i);out.push([i,pick.i])}
- return out}
-function fill(id){const pl=plan(id);if(!pl)return;const toks=pl.map(([si,ti])=>[si,S.staging[ti]]);
- const idx=pl.map(p=>p[1]).sort((a,b)=>b-a);idx.forEach(i=>S.staging.splice(i,1));toks.forEach(([si,t])=>S.slots[id][si]=t);S.sel=-1;
- if(toks.some(x=>x[1]==='lic')){const j=S.staging.indexOf('mad');if(j>=0){S.staging.splice(j,1);log('The Moss calms a Madness spore away.')}}}
-const INFO={rot:'Spend a Root and a Beetle. A new Worm joins your bag, and the Worm track gives you the food shown on it.',
- cord:'Spend a Worm and a Beetle. A new Root joins your bag, and the Root track pays you the coins shown on it.',
- enzw:'Spend a Worm and a Root. A new Beetle joins your bag, and it builds a free Tool: put it on any slot of your board and that slot stays filled forever.',
- exch:'Spend a Worm, Root and Beetle. A new Bee joins your bag and brings you an Order: a tree asking for certain food, worth coins and points when you deliver it.',
- burst:'Spend a Worm, Root and Bee. A new Spore joins your bag, and from now on you draw 1 more helper each season (up to 8).',
- egrove:'Spend a Root, Beetle and Bee. A new Owl joins your bag and you gain Wisdom. At the end, Wisdom multiplies your connected trees and trophies.',
- crust:'Spend an Owl and a Spore. A new Moss joins your bag. Moss is wild: it fits any slot, and when you use it, one Madness leaves your hand.',
- creep:'Spend a Worm and a Spore. Your mushroom floats along one dashed trail to the next tree and picks up the food on that trail.',
- flow:'Spend a Worm and a Root. Your mushroom grows along one white root path to the next tree and picks up the food on that path.',
- anchor:'Spend a Root, Beetle and Bee. Connect the tree your mushroom stands at (not the Home Stump). Connected trees are how you win.',
- fruit:'Spend a Bee, Beetle and Owl, then pay coins for one mushroom card from the Market. Each gives a power or a new action, and 2 points.'};
-function setMode(m){S.mode=m}
-function deliver(i){const c=S.held[i];for(const k in c.need)S.nut[k]-=c.need[k];S.held.splice(i,1);S.sugar+=c.sugar;S.done+=c.vp;S.done;log(`Order delivered at ${LOCS[c.loc][0]}: +${c.sugar} coins, +${c.vp} points.`);if(S.built.includes('chant')){S.sugar+=2;log('Chanterelle: +2 coins.')}render()}
-function canDeliver(c){if(S.loc!==c.loc)return false;for(const k in c.need)if(S.nut[k]<c.need[k])return false;return true}
+// ---- paying ----
+const ANY_ORDER=['mad','worm','root','bee','owl'];
+function plan(cost){const h=S.hand.slice();const take=[];let miss=0;
+ for(const c of cost.filter(c=>c!=='any')){let i=h.indexOf(c);if(i<0&&S.season>=4)i=h.indexOf('mad');if(i<0){miss++;continue}take.push(h[i]);h.splice(i,1)}
+ for(const c of cost.filter(c=>c==='any')){const t=ANY_ORDER.find(x=>h.includes(x));if(!t){miss++;continue}take.push(t);h.splice(h.indexOf(t),1)}
+ return {take,miss}}
+function afford(cost){if(S.used>=S.limit)return {ok:false,why:'Spooked: no more actions'};const p=plan(cost);if(p.miss===0)return {ok:true};if(p.miss===1&&cost.length>=2&&S.season>=4&&!S.rushed)return {ok:true,rush:true};return {ok:false,why:p.miss===1&&cost.length>=2&&S.season>=4?'Madness shortcut already used this season':'Not enough helpers'}}
+function pay(cost){const p=plan(cost);p.take.forEach(t=>{S.hand.splice(S.hand.indexOf(t),1);S.spent.push(t)});if(p.miss){S.bag.push('mad');S.rushed=true;log('Short a helper: a Madness crawls into your bag.')}S.used++;}
+function foodTotal(){return Object.entries(S.food).reduce((a,[k,c])=>a+FOOD[k].v*c,0)}
+function payFood(n){let paid=0;for(const k of ['leaf','berry','truffle']){while(S.food[k]>0&&paid<n){S.food[k]--;paid+=FOOD[k].v}}}
 
-function score(){
- const nut=Object.entries(S.nut).reduce((a,[k,c])=>a+c*NUT[k].v,0);
- const sp=(S.built.includes('stink')?4:0)+S.built.length*2;
- const jack=S.built.includes('jack')?madOwned():0;
- const rows=[['Coins',S.sugar],['Food',nut],[`(Trees ${S.nodes.length} + Trophies ${S.kindred}) × Wisdom ${mult()}`,(S.nodes.length+S.kindred)*mult()],['Mushroom cards (2 each, Stinkhorn +4)',sp],['Orders',S.done],['Madness',-madOwned()+jack]];
- return {rows,total:rows.reduce((a,r)=>a+r[1],0)};
-}
-function endGame(){S.over=true;S.round=15;render();const s=score();const rank=RANKS.filter(r=>s.total>=r[0]).pop()[1];
- openModal('The forest goes quiet',`<table class="score">${s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td>${s.total}</td></tr></table><p>Your network is remembered as <b>${rank}</b>.</p>`,[{l:'Play again',f:newGame}])}
+// ---- actions ----
+function travel(to){const e=nbrs(S.loc).find(x=>x.o===to);if(!e)return;
+ if(S.free){S.free=false}else{if(!afford(['root']).ok)return;pay(['root']);if(has('honey'))S.free=true}
+ S.loc=to;const f=S.paths[e.i];if(f){S.food[f]++;S.paths[e.i]=null;log(`You grow along the root path to ${TREES[to][0]} and pick up a ${FOOD[f].n}.`)}else log(`You grow along the root path to ${TREES[to][0]}.`);render()}
+const connectCost=()=>has('puff')?['bee']:['bee','root'];
+function canConnect(){return S.loc!==0&&!S.conn.includes(S.loc)}
+function connect(){if(!canConnect()||foodTotal()<1)return;pay(connectCost());payFood(1);S.conn.push(S.loc);log(`You feed ${TREES[S.loc][0]} and connect it. It starts to recover!`);render()}
+function dig(){pay(['worm']);const k=has('oyster')?'berry':'leaf';S.food[k]++;log(`Your Worm digs up a ${FOOD[k].n}.`);render()}
+function hire(){const types=['worm','root','bee'].concat(S.season>=2?['owl']:[]);
+ const p=plan(['any','any']);
+ openModal('Hire a helper',`<p class="small">You'll pay ${p.take.map(t=>tok(t,'sm')).join(' ')}${p.miss?` and add ${tok('mad','sm')} Madness`:''}. The new helper goes into your bag and you'll draw it in later seasons.</p><div class="pick">${types.map(t=>`<button data-hire="${t}">${tok(t)}<span><b>${H[t].n}</b><br><span class="small">${H[t].job}</span></span></button>`).join('')}</div>`,[{l:'Cancel',g:1}])}
+function doHire(t){pay(['any','any']);S.bag.push(t);log(`A ${H[t].n} joins your bag.`);closeModal();render()}
+function canDeliver(o){if(S.loc!==o.tree)return false;for(const k in o.need)if(S.food[k]<o.need[k])return false;return true}
+function deliver(i){const o=S.orders[i];for(const k in o.need)S.food[k]-=o.need[k];S.orders.splice(i,1);S.orderPts+=o.pts+(has('chant')?2:0);
+ const j=S.bag.indexOf('mad');if(j>=0)S.bag.splice(j,1);
+ log(`${TREES[o.tree][0]} thanks you: +${o.pts+(has('chant')?2:0)} points${j>=0?', and it calms 1 Madness':''}.`);newOrder();render()}
+function canGrow(m){return foodTotal()>=MUSH[m].cost}
+function grow(m){pay(['owl']);payFood(MUSH[m].cost);S.mush.push(m);S.market=S.market.filter(x=>x!==m);if(S.mushDeck.length)S.market.push(S.mushDeck.shift());
+ if(m==='morel'){S.food.truffle++;S.bonus+=3}log(`A ${MUSH[m].n} mushroom bursts up from your network!`);render()}
 
-// ---------- RENDER ----------
+function score(){const t=S.conn.length;const rows=[[`Trees saved: ${t} × ${mult()} (1 + Owls)`,t*mult()],['Orders delivered',S.orderPts],['Mushrooms (2 each)',S.mush.length*2+S.bonus],['Madness (−2 each)',-2*madOwned()]];return {rows,total:rows.reduce((a,r)=>a+r[1],0)}}
+function endGame(){S.over=true;S.season=11;render();const s=score();const r=(RANKS.filter(x=>s.total>=x[0]).pop()||RANKS[0])[1];
+ openModal('Midwinter',`<p>The forest gathers to name its Guardian.</p><table class="score">${s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td>${s.total}</td></tr></table><p>The forest remembers you as <b>${r}</b>.</p>`,[{l:'Play again',f:newGame}])}
+
+// ---- hint ----
+function hint(){
+ if(S.over)return 'The game is over.';
+ if(S.used>=S.limit)return 'You are spooked and out of actions. Press <b>End season</b>.';
+ const canMove=afford(['root']).ok||S.free;
+ if(S.season>=1){const i=S.orders.findIndex(canDeliver);if(i>=0)return `You have what <b>${TREES[S.orders[i].tree][0]}</b> asked for. Press <b>Deliver</b>!`}
+ if(canConnect()&&foodTotal()<1&&afford(connectCost()).ok)return `${TREES[S.loc][0]} is hungry. You need 1 food to feed it: <b>Dig</b> with a Worm, or travel a path with food.`;
+ if(canConnect()&&afford(connectCost()).ok)return `You're at <b>${TREES[S.loc][0]}</b>. Press <b>Connect a Tree</b> to save it!`;
+ if(S.free)return 'Honey Fungus: tap a glowing tree to move one more step for free.';
+ if(canConnect()&&canMove)return `To connect ${TREES[S.loc][0]} you need a Bee and a Root. Hire one, or move on.`;
+ if(canMove)return 'Tap a <b>glowing tree</b> on the map to travel there (1 Root).';
+ if(S.hand.length>=2)return 'No Roots to travel with. <b>Hire</b> a helper you need, or dig for food.';
+ return 'You are out of useful moves. Press <b>End season</b> to draw a new hand.';
+}
+
+// ---- render ----
 function render(){
- const r=Math.min(S.round,15),ev=S.seasons[r];
- document.getElementById('season').innerHTML=`<div class="card parch"><span class="small">Year ${Math.floor(r/4)+1} of 4</span><br><b>${SEASONS[r%4]}</b></div><div class="card parch" style="flex:1"><b>${ev[0]}</b> <span class="small">${ev[2]?'gentle':'harsh'} · at season's end</span><br>${ev[1]}</div>`;
- const sc=score().total;
- document.getElementById('stats').innerHTML=[['Trees saved',`${S.nodes.length}/17`],['Coins',S.sugar],['Trophies',S.kindred],['Wisdom',`×${mult()}`],['Madness',madOwned()],['Score',sc]].map(([a,b])=>`<span class="stat">${a} <b>${b}</b></span>`).join('');
- const bn=document.getElementById('banner');const m=S.mode;
- let msg,btns='';
- if(m?.k==='move'){msg=`Tap a glowing tree to travel there by ${m.t==='s'?'dashed trail':'root path'} (${m.left} left).`;btns=`<button class="btn ghost" data-skip>Stop here</button>`}
- else if(m?.k==='enz')msg='Tap an empty action slot (not an Owl slot) to set an Tool there for good.',btns=`<button class="btn ghost" data-skip>Skip</button>`;
- else if(m?.k==='fruit')msg='Choose a mushroom card in the Market to grow.',btns=`<button class="btn ghost" data-skip>Skip</button>`;
- else if(m?.k==='puff')msg='Tap a nearby tree to connect it.',btns=`<button class="btn ghost" data-skip>Skip</button>`;
- else if(m?.k==='contract')msg='Take one of the open Orders on the right.',btns=`<button class="btn ghost" data-skip>Take 2 coins instead</button>`;
- else if(m?.k==='ret')msg=`Ghost Fungus: tap ${m.left} helper${m.left>1?'s':''} in your hand to return to the bag.`;
- else if(S.over)msg='Game over.';
- else msg=S.sel>=0?`Now tap a glowing slot for the ${T[S.staging[S.sel]].n}.`:`Gold-rimmed actions can be done with what you drew: press <b>Fill</b>, then <b>Go</b>. When you're out of moves, press <b>End season</b>. ${S.limit<99?`<b>Spooked: ${S.limit-S.used} action(s) left.</b>`:''}`;
- bn.className='banner parch'+(m?' hot':'');
- bn.innerHTML=`<span style="flex:1">${msg}</span>${btns}${!m&&!S.over?`<button class="btn" id="endR">End season</button>`:''}`;
- renderLeft();renderMap();renderRight();renderBoard();tutTick();
-}
-function renderLeft(){
- const tr=Object.keys(SUPPLY).map(t=>`<div class="trk"><div class="tok" style="--c:${T[t].c};width:32px;height:32px">${ico(t)}</div><div><div class="small">${T[t].n} · ${SUPPLY[t]-S.tracks[t]} left</div><div class="pips">${Array.from({length:SUPPLY[t]},(_,i)=>`<span class="pip ${i<S.tracks[t]?'on':''}" style="--c:${T[t].c}">${t==='dec'?NUT[DEC_R[i]].v:t==='hyp'?HYP_R[i]:''}</span>`).join('')}</div></div></div>`).join('');
- const nut=Object.keys(NUT).map(k=>`<span style="white-space:nowrap;margin-right:8px">${gem(k)} ${S.nut[k]}</span>`).join(' ');
- document.getElementById('left').innerHTML=`<h2>Hiring Tracks</h2><p class="small" style="margin:0 0 4px">How many of each helper are left to hire, and what hiring pays.</p>${tr}<h3 style="margin-top:10px">Wisdom: ${S.net}</h3><div class="pips">${Array.from({length:20},(_,i)=>`<span class="pip ${i<S.net?'on':''}" style="--c:#d9a945">${[4,8,12,16].includes(i+1)?'×':''}</span>`).join('')}</div><p class="small" style="margin:4px 0 8px">Multiplier ×2 at 4, ×3 at 8, ×4 at 12, ×5 at 16.</p><h3>Food</h3><div>${nut}</div><div class="small" style="margin-top:4px">Worth 1 to 5 points each</div>`;
+ const sc=score().total,ev=S.events[S.season];
+ document.getElementById('stats').innerHTML=`<span class="stat goal">Trees saved <b>${S.conn.length}</b>/16</span><span class="stat">Season <b>${S.season+1}</b>/12</span>${S.season>=2?`<span class="stat">Owls <b>×${mult()}</b></span>`:''}<span class="stat">Score <b>${sc}</b></span>`;
+ document.getElementById('hint').innerHTML=`<span class="lead">${hint()}</span>${ev?`<span class="small">This season ends with <b>${ev[0]}</b>: ${ev[1]}</span>`:''}${S.over?'':`<button class="btn ghost" id="endB">End season</button>`}`;
+ renderMap();renderHand();renderOrders();renderMush();
 }
 function renderMap(){
- const m=S.mode;let tg=[];
- if(m?.k==='move')tg=nbrs(S.loc,m.t).map(e=>e.o);
- if(m?.k==='puff')tg=nbrs(S.loc).map(e=>e.o).filter(l=>l&&!S.nodes.includes(l));
- const ed=S.edges.map(e=>{const A=LOCS[e.a],B=LOCS[e.b];const mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2;const dx=B[1]-A[1],dy=B[2]-A[2];const cx=mx-dy*.12,cy=my+dx*.12;
-  const p=`M${A[1]} ${A[2]}Q${cx} ${cy} ${B[1]} ${B[2]}`;
-  const line=e.t==='r'?`<path d="${p}" stroke="#fff6dc" stroke-width="7" fill="none" opacity=".35" filter="url(#mg)"/><path d="${p}" stroke="#f3ead2" stroke-width="2.4" fill="none" stroke-dasharray="1 0"/>`:`<path d="${p}" stroke="#7a5330" stroke-width="9" fill="none" stroke-linecap="round" opacity=".5"/><path d="${p}" stroke="#c9a56c" stroke-width="3" fill="none" stroke-dasharray="8 7" stroke-linecap="round"/>`;
-  const qx=.25*A[1]+.5*cx+.25*B[1],qy=.25*A[2]+.5*cy+.25*B[2];
-  const n=e.n?`<g transform="translate(${qx} ${qy}) rotate(45)"><rect x="-10" y="-10" width="20" height="20" rx="3" fill="${NUT[e.n].c}" stroke="#2a170b" stroke-width="1.5"/></g><text x="${qx}" y="${qy+5}" text-anchor="middle" font-size="13" font-weight="600" fill="#1a0f06">${NUT[e.n].v}</text>`:'';
-  return line+n}).join('');
- const lc=LOCS.map((L,i)=>{const isT=tg.includes(i);const on=S.nodes.includes(i);const x=L[1],y=L[2];
+ const canMove=!S.over&&(afford(['root']).ok||S.free);const tg=canMove?nbrs(S.loc).map(x=>x.o):[];
+ const ed=EDGES.map((e,i)=>{const A=TREES[e[0]],B=TREES[e[1]];const mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2,dx=B[1]-A[1],dy=B[2]-A[2];const cx=mx-dy*.1,cy=my+dx*.1;
+  const p=`M${A[1]} ${A[2]}Q${cx} ${cy} ${B[1]} ${B[2]}`;const hot=S.conn.includes(e[0])&&S.conn.includes(e[1])||(e[0]===0&&S.conn.includes(e[1]))||(e[1]===0&&S.conn.includes(e[0]));
+  const qx=.25*A[1]+.5*cx+.25*B[1],qy=.25*A[2]+.5*cy+.25*B[2];const f=S.paths[i];
+  return `<path d="${p}" stroke="${hot?'#c9f09a':'#fff6dc'}" stroke-width="8" fill="none" opacity="${hot?.45:.18}" filter="url(#mg)"/><path d="${p}" stroke="${hot?'#b8e07a':'#efe4c8'}" stroke-width="${hot?3.4:2.2}" fill="none"/>`+
+   (f?`<g transform="translate(${qx} ${qy}) rotate(45)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="${FOOD[f].c}" stroke="#2a170b" stroke-width="1.5"/></g><text x="${qx}" y="${qy+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${FOOD[f].v}</text>`:'')}).join('');
+ const orderAt=t=>S.season>=1&&S.orders.some(o=>o.tree===t);
+ const lc=TREES.map((L,i)=>{const isT=tg.includes(i),on=S.conn.includes(i),x=L[1],y=L[2];
   const tree=i===0?`<circle r="34" cx="${x}" cy="${y}" fill="#6b4426" stroke="#2a170b" stroke-width="2.5"/><circle r="24" cx="${x}" cy="${y}" fill="none" stroke="#a37a4a" stroke-width="2"/><circle r="14" cx="${x}" cy="${y}" fill="none" stroke="#a37a4a" stroke-width="1.6"/>`
-   :`<ellipse cx="${x}" cy="${y+20}" rx="22" ry="6" fill="#000" opacity=".35"/><rect x="${x-4}" y="${y-2}" width="8" height="22" rx="2" fill="${on?'#6b4426':'#5a5246'}" stroke="#2a170b" stroke-width="1.5"/>
-    <g fill="${on?'#5f9a3a':'#77736a'}" stroke="#2a170b" stroke-width="1.5"><circle cx="${x-11}" cy="${y-6}" r="12"/><circle cx="${x+11}" cy="${y-6}" r="12"/><circle cx="${x}" cy="${y-18}" r="14"/></g>
-    ${on?`<g fill="#a6d36a"><circle cx="${x-5}" cy="${y-22}" r="4"/><circle cx="${x+8}" cy="${y-10}" r="3.5"/><circle cx="${x-12}" cy="${y-8}" r="3"/></g><circle cx="${x+18}" cy="${y-26}" r="7" fill="#d9a945" stroke="#2a170b"/><path d="M${x+15} ${y-26}l2 2 4-4" stroke="#2a170b" stroke-width="1.8" fill="none"/>`:''}`;
-  return `<g class="loc ${isT?'tgt':''}" data-loc="${i}" ${isT?'role="button" tabindex="0"':''}><circle class="ring" r="${i===0?40:30}" cx="${x}" cy="${y-6}" fill="transparent" stroke="${isT?'#ffd27a':'none'}"/>${tree}<text x="${x}" y="${y+(i===0?54:42)}" text-anchor="middle" font-family="IM Fell English" font-size="17" fill="#fbecc8" stroke="#1d1208" stroke-width="4" paint-order="stroke">${L[0]}</text></g>`}).join('');
- const P=LOCS[S.loc];
- const pawn=`<g transform="translate(${P[1]} ${P[2]-6})"><ellipse cy="22" rx="18" ry="5" fill="#000" opacity=".45"/><path d="M-6 20C-7 8-5 0-4-4H4C5 0 7 8 6 20Z" fill="#f3ead6" stroke="#2a170b" stroke-width="1.5"/><path d="M-22-2C-22-30 22-30 22-2C12-6-12-6-22-2Z" fill="#c8361f" stroke="#2a170b" stroke-width="2"/><circle cx="-9" cy="-16" r="3" fill="#fff4e0"/><circle cx="6" cy="-20" r="3.4" fill="#fff4e0"/><circle cx="13" cy="-9" r="2.4" fill="#fff4e0"/></g>`;
- const contractsAt=S.held.map(c=>{const L=LOCS[c.loc];return `<g transform="translate(${L[1]-26} ${L[2]-26})"><rect x="-9" y="-11" width="18" height="22" rx="2" fill="#f4e6c4" stroke="#6b4f33" transform="rotate(-8)"/><path d="M-5-5h10M-5 0h10M-5 5h6" stroke="#6b4f33" stroke-width="1.4" transform="rotate(-8)"/></g>`}).join('');
- document.getElementById('map').innerHTML=`<svg viewBox="0 0 1000 680" role="img" aria-label="Forest floor map">
+   :`<ellipse cx="${x}" cy="${y+20}" rx="22" ry="6" fill="#000" opacity=".35"/><rect x="${x-4}" y="${y-2}" width="8" height="22" rx="2" fill="${on?'#6b4426':'#5a5246'}" stroke="#2a170b" stroke-width="1.5"/><g fill="${on?'#5f9a3a':'#77736a'}" stroke="#2a170b" stroke-width="1.5"><circle cx="${x-11}" cy="${y-6}" r="12"/><circle cx="${x+11}" cy="${y-6}" r="12"/><circle cx="${x}" cy="${y-18}" r="14"/></g>${on?`<g fill="#a6d36a"><circle cx="${x-5}" cy="${y-22}" r="4"/><circle cx="${x+8}" cy="${y-10}" r="3.5"/></g><circle cx="${x+19}" cy="${y-27}" r="8" fill="#d9a945" stroke="#2a170b"/><path d="M${x+15} ${y-27}l3 3 5-5" stroke="#2a170b" stroke-width="2" fill="none"/>`:''}`;
+  const ord=orderAt(i)?`<g transform="translate(${x-26} ${y-30}) rotate(-8)"><rect x="-10" y="-12" width="20" height="24" rx="2" fill="#f4e6c4" stroke="#6b4f33" stroke-width="1.5"/><path d="M-5-5h10M-5 0h10M-5 5h6" stroke="#b8321c" stroke-width="1.6"/></g>`:'';
+  return `<g class="loc ${isT?'tgt':''}" data-tree="${i}" ${isT?`role="button" tabindex="0" aria-label="Travel to ${L[0]}"`:''}><circle class="ring" r="${i===0?42:32}" cx="${x}" cy="${y-6}" fill="rgba(0,0,0,0)" stroke="none"/>${tree}${ord}<text x="${x}" y="${y+(i===0?54:42)}" text-anchor="middle" font-family="IM Fell English" font-size="18" fill="#fbecc8" stroke="#1d1208" stroke-width="4" paint-order="stroke">${L[0]}</text></g>`}).join('');
+ const P=TREES[S.loc];
+ const pawn=`<g transform="translate(${P[1]+(S.loc?0:0)} ${P[2]-(S.loc?40:6)})" pointer-events="none"><ellipse cy="22" rx="16" ry="4" fill="#000" opacity=".4"/><path d="M-6 20C-7 8-5 0-4-4H4C5 0 7 8 6 20Z" fill="#f3ead6" stroke="#2a170b" stroke-width="1.5"/><path d="M-22-2C-22-30 22-30 22-2C12-6-12-6-22-2Z" fill="#c8361f" stroke="#2a170b" stroke-width="2"/><circle cx="-9" cy="-16" r="3" fill="#fff4e0"/><circle cx="6" cy="-20" r="3.4" fill="#fff4e0"/><circle cx="13" cy="-9" r="2.4" fill="#fff4e0"/></g>`;
+ document.getElementById('map').innerHTML=`<svg viewBox="0 0 1000 680" role="img" aria-label="Map of the forest">
  <defs><radialGradient id="mbg" cx="50%" cy="48%" r="65%"><stop offset="0" stop-color="#5b5a2c"/><stop offset=".6" stop-color="#3d3c1f"/><stop offset="1" stop-color="#201b0e"/></radialGradient>
  <filter id="mt"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .3 0 0 0 0 .1 0 0 0 .55 0"/></filter>
- <filter id="mt2"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0"/></filter>
- <filter id="mg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
- <filter id="sh"><feGaussianBlur stdDeviation="12"/></filter></defs>
- <rect width="1000" height="680" fill="url(#mbg)"/><rect width="1000" height="680" filter="url(#mt)"/><rect width="1000" height="680" filter="url(#mt2)"/>
- ${[[90,40,70],[930,620,90],[60,640,60],[960,200,50],[420,330,40]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#1a140a" opacity=".5" filter="url(#sh)"/>`).join('')}
- ${ed}${lc}${contractsAt}${pawn}
- <g transform="translate(24 28)" font-family="EB Garamond" font-size="15" fill="#f3e3c0"><path d="M0 0h30" stroke="#c9a56c" stroke-width="3" stroke-dasharray="8 7"/><text x="38" y="5">dashed trail (Drift)</text><path d="M190 0h30" stroke="#f3ead2" stroke-width="2.4"/><text x="228" y="5">root path (Tunnel)</text></g></svg><h3 style="margin:10px 6px 0">Field Notes</h3><div class="log" style="max-height:none;margin:4px 6px">${S.log.slice(0,14).map(l=>`<div>${l}</div>`).join('')}</div>`;
+ <filter id="mg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ <rect width="1000" height="680" fill="url(#mbg)"/><rect width="1000" height="680" filter="url(#mt)"/>${ed}${lc}${pawn}</svg>`;
 }
-function renderRight(){
- const tab=S.tab;const m=S.mode;
- let body='';
- if(tab==='grove'){
-  body=`<p class="small" style="margin:0">Use the <b>Grow a Mushroom</b> action to buy one.${S.flush?' <b>Mushroom Bloom: 2 cheaper!</b>':''}</p>`+S.grove.map(id=>{const sp=SPECIES[id];const can=m?.k==='fruit'&&S.sugar>=cost(id);return `<div class="grovecard ${can?'can':''}" ${can?`data-fruit="${id}" role="button" tabindex="0"`:''}><div class="cost">${cost(id)}</div><div><b>${sp.n}</b> <i class="small">${sp.lat}</i><div class="small">${sp.txt}</div></div></div>`}).join('')
-   +(S.built.length?`<h3 style="margin-top:8px">Your mushrooms</h3><div class="small">${S.built.map(id=>SPECIES[id].n).join(', ')}</div>`:'');
- }else if(tab==='contracts'){
-  const cRow=(c,btn)=>`<div class="contract"><b>${LOCS[c.loc][0]}</b>: ${Object.entries(c.need).map(([k,n])=>gem(k).repeat(n)).join('')} → ${c.sugar} coins + ${c.vp} points ${btn}</div>`;
-  body=`<h3>Held (max 2)</h3>${S.held.length?S.held.map((c,i)=>cRow(c,canDeliver(c)?`<button class="btn" data-deliver="${i}" style="min-height:36px;padding:4px 10px;font-size:15px">Deliver</button>`:'')).join(''):'<p class="small">None yet. Recruit a Bee to take one.</p>'}<h3>Open</h3>${S.open.map((c,i)=>cRow(c,m?.k==='contract'?`<button class="btn" data-take="${i}" style="min-height:36px;padding:4px 10px;font-size:15px">Take</button>`:'')).join('')}<p class="small">Travel to the place with the food shown, then Deliver.</p>`;
- }else{
-  body=`<p class="small" style="margin:0">Give an helper away for good to thin your bag and gain coins. Filling a project gives Kindred.</p>`+S.commons.map((c,ci)=>`<div class="contract"><b>${c.n}</b><div class="slots" style="margin-top:4px">${c.s.map((t,si)=>c.f[si]?`<span class="tok" style="--c:${T[t].c};width:36px;height:36px;opacity:.45">${ico(t)}</span>`:`<button class="slot ${S.sel>=0&&S.staging[S.sel]===t?'ok':''}" style="--c:${T[t].c}" data-com="${ci}-${si}" style="width:38px;height:38px" aria-label="${T[t].n} slot, +${c.g[si]} coins"><span class="need">${ico(t)}</span></button>`).join('')}<span class="small">+${c.g.join('/')} coins</span></div></div>`).join('')
-   +`<div class="contract" style="background:rgba(60,30,60,.18)"><b>The Deep Rot</b> <span class="small">(any 1 helper): +3 coins, +1 food of your choice, +1 Madness into your bag.</span><div class="slots" style="margin-top:6px">${S.deep?tok(S.deep,'','data-undeep'):`<button class="slot ${S.sel>=0?'ok':''}" data-deep aria-label="Deep Rot slot">?</button>`}${S.deep?`<button class="btn" data-deepgo style="min-height:38px;padding:4px 12px">Go</button>`:''}</div></div>`;
- }
- document.getElementById('right').innerHTML=`<div class="tabs">${[['grove','Market'],['contracts','Orders'],['commons','Projects']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>${body}`;
+function actRow(name,cost,eff,ok,why,data,isNew,rush){
+ return `<div class="act ${ok?'on':''}"><h3>${name}${isNew?' <span class="new">new</span>':''} <span class="cost">${cost}</span></h3><div class="eff">${eff}${!ok&&why?` <span class="why">(${why})</span>`:''}</div><button class="btn ${ok?'green':''}" ${data} ${ok?'':'disabled'}>${rush?'Do it*':'Do it'}</button></div>`}
+function costHtml(c){return c.map(t=>t==='any'?anyTok:tok(t,'sm')).join('')}
+function renderHand(){
+ const hand=S.hand.map(t=>tok(t)).join('')+S.spent.map(t=>tok(t,'spent')).join('')||'<span class="small">No helpers left this season.</span>';
+ const bagMad=S.bag.filter(x=>x==='mad').length;
+ let acts='';
+ const tr=afford(['root']);
+ acts+=`<div class="act ${tr.ok?'on':''}"><h3>Travel <span class="cost">${costHtml(['root'])}</span></h3><div class="eff">Tap a glowing tree next to you on the map. You pick up the food on the path.${!tr.ok?` <span class="why">(${tr.why})</span>`:''}</div></div>`;
+ const cc=connectCost(),ca=afford(cc);acts+=actRow('Connect a Tree',costHtml(cc)+' + '+fd('leaf').replace('>1<','>?<'),S.loc===0?'Move to a tree first.':S.conn.includes(S.loc)?'This tree is already saved.':`Feed ${TREES[S.loc][0]} 1 food and save it: it turns green.`,ca.ok&&canConnect()&&foodTotal()>=1,!canConnect()?'':foodTotal()<1?'Needs 1 food':ca.why,'data-a="connect"',false,ca.rush);
+ const ha=afford(['any','any']);acts+=actRow('Hire',costHtml(['any','any']),'Trade any 2 helpers for a new helper in your bag.',ha.ok,ha.why,'data-a="hire"',false,ha.rush);
+ {const da=afford(['worm']);acts+=actRow('Dig',costHtml(['worm']),`Find a ${has('oyster')?'Berry':'Leaf'}.`,da.ok,da.why,'data-a="dig"',false,da.rush)}
+ const rushNote=S.season>=4?`<p class="small" style="margin:6px 0 0">* Short one helper: a Madness goes into your bag (once per season).</p>`:'';
+ document.getElementById('handP').innerHTML=`<h2>Your hand</h2><div class="hand">${hand}</div><div class="small">Bag: ${S.bag.length} helper${S.bag.length===1?'':'s'}${bagMad?`, ${bagMad} Madness`:''}. Food: ${Object.keys(FOOD).map(k=>`${fd(k)}×${S.food[k]}`).join(' ')}</div>${acts}${rushNote}`;
 }
-function renderBoard(){
- const st=S.staging.map((t,i)=>tok(t,i===S.sel?'sel':'',`data-st="${i}"`)).join('')||'<span class="small">Your hand is empty.</span>';
- const madB=S.bag.filter(x=>x==='mad').length;
- const bag=`<div class="bag"><svg class="bagimg" viewBox="0 0 60 66"><path d="M14 18C4 30 4 60 30 62 56 60 56 30 46 18Z" fill="#7a5a36" stroke="#2a170b" stroke-width="2"/><path d="M14 18Q30 10 46 18" fill="none" stroke="#c9a56c" stroke-width="3"/><path d="M20 14l-4-8M40 14l4-8" stroke="#c9a56c" stroke-width="2"/><path d="M20 40q10 6 20 0" stroke="#5a3f26" stroke-width="1.5" fill="none"/></svg><div><b>Bag: ${S.bag.length}</b><div class="small">Madness odds per draw: ${S.bag.length?Math.round(100*madB/S.bag.length):0}%</div><button class="btn ghost" id="peek" style="min-height:36px;padding:2px 10px;font-size:14px;margin-top:4px">Look inside</button></div></div>`;
- const acts=allActs().map(a=>{const sl=S.slots[a.id];const full=sl.every(x=>x);const selT=S.sel>=0?S.staging[S.sel]:null;
-  const slots=sl.map((x,i)=>{const need=a.need[i];
-   if(x==='E')return `<span class="tok enzt" style="--c:#2e8a45" title="Tool">${ico('enz')}</span>`;
-   if(x)return tok(x,'',`data-un="${a.id}-${i}"`);
-   const ok=(selT&&canFill(need,selT))||(S.mode?.k==='enz'&&need!=='eld'&&need!=='any');
-   return `<button class="slot ${ok?'ok':''}" style="--c:${need==='any'?'#999':T[need].c}" data-slot="${a.id}-${i}" aria-label="${need==='any'?'Any':T[need].n} slot">${need==='any'?'<b>?</b>':`<span class="need">${ico(need)}</span>`}</button>`}).join('');
-  const can=!full&&!S.mode&&!S.over&&plan(a.id);
-  return `<div class="act ${full?'ready':''} ${a.sp?'sp':''} ${can?'can':''}" data-card="${a.id}"><h3><button data-info="${a.id}">${a.n}</button></h3><div class="txt">${a.txt}</div>${can?'<div class="badge">You can do this now</div>':''}<div class="slots">${slots}${can?`<button class="btn ghost fillb" data-fill="${a.id}">Fill</button>`:''}${full&&!S.mode&&!S.over?(blocked(a.id)?`<span class="small" style="margin-left:auto;text-align:right;line-height:1.2">${blocked(a.id)}</span>`:`<button class="btn" data-go="${a.id}" style="margin-left:auto;min-height:40px;padding:4px 12px">Go</button>`):''}</div></div>`}).join('');
- document.getElementById('board').innerHTML=`<div class="tray"><h2 style="font-size:24px">Your Hand</h2><div class="stage">${st}</div>${bag}</div><div class="acts">${acts}</div>`;
+function renderOrders(){
+ const el=document.getElementById('ordersP');if(S.season<1){el.style.display='none';return}el.style.display='';
+ el.innerHTML=`<h2>Trees asking for food ${S.season===1?'<span class="new">new</span>':''}</h2>`+S.orders.map((o,i)=>{const can=canDeliver(o)&&!S.over;const here=S.loc===o.tree;
+  return `<div class="order ${here?'here':''}"><b>${TREES[o.tree][0]}</b> wants ${Object.entries(o.need).map(([k,n])=>fd(k).repeat(n)).join('')} <span class="small">→ ${o.pts} points</span><span style="flex:1"></span>${can?`<button class="btn green" data-del="${i}">Deliver</button>`:`<span class="small">${here?'Need more food':'Travel there'}</span>`}</div>`}).join('');
 }
-function openModal(title,html,opts){document.getElementById('modal').innerHTML=`<div class="modal"><div class="parch"><h2>${title}</h2>${html}<div class="opts">${opts.map((o,i)=>`<button class="btn ${o.g?'ghost':''}" data-mo="${i}">${o.l}</button>`).join('')}</div></div></div>`;MO=opts}
-let MO=[];
+function renderMush(){
+ const el=document.getElementById('mushP');if(S.season<3){el.style.display='none';return}el.style.display='';
+ const oa=afford(['owl']);
+ el.innerHTML=`<h2>Grow a Mushroom ${S.season===3?'<span class="new">new</span>':''}</h2><p class="small" style="margin:2px 0 0">Pay 1 ${tok('owl','sm')} Owl plus food worth the price. You have food worth ${foodTotal()}.</p>`+
+  S.market.map(m=>{const ok=oa.ok&&canGrow(m)&&!S.over;return `<div class="mush"><span class="cost" title="price">${fd('leaf').replace('>1<','>'+MUSH[m].cost+'<')}</span><div><b>${MUSH[m].n}</b><div class="small">${MUSH[m].txt}</div></div><button class="btn ${ok?'green':''}" data-grow="${m}" ${ok?'':'disabled'}>Grow</button></div>`}).join('')+
+  (S.mush.length?`<p class="small">Yours: ${S.mush.map(m=>MUSH[m].n).join(', ')}</p>`:'')+`<div class="log">${S.log.slice(0,8).map(l=>`<div>${l}</div>`).join('')}</div>`;
+ if(S.season<3)return;
+}
+function openModal(t,html,opts){MO=opts;document.getElementById('modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="parch"><h2>${t}</h2>${html}<div class="opts">${opts.map((o,i)=>`<button class="btn ${o.g?'ghost':''}" data-mo="${i}">${o.l}</button>`).join('')}</div></div></div>`;const b=document.querySelector('[data-mo]');b&&b.focus()}
 function closeModal(){document.getElementById('modal').innerHTML=''}
-function showTrip(){openModal(`Spooked! ${S.trip[0]}`,`<p>Three or more Madness spores showed up in your hand. Your network panics.</p><p><i>${S.trip[1]}</i></p><p>You may take only <b>2 actions</b> this season.</p>`,[{l:'Oh dear'}])}
-function help(){openModal('How to play',`<p><b>Goal:</b> save the most trees in the sick forest by Midwinter (16 seasons).</p><div class="howto">
-<div><b class="n">1</b><span><b>Draw.</b> Each season you draw helpers from your bag into your hand (5 at first; hiring Spores raises it).</span></div>
-<div><b class="n">2</b><span><b>Fill actions.</b> Press <b>Fill</b> on a gold-rimmed action, or tap a helper then a matching slot. Tap an action's name to see what it does.</span></div>
-<div><b class="n">3</b><span><b>Go.</b> When every slot is full, press Go. Spent helpers return to your bag, and hiring adds new ones, so your team grows.</span></div>
-<div><b class="n">4</b><span><b>Travel and connect.</b> Drift or Tunnel to a tree, then Connect it. Connected trees turn green.</span></div>
-<div><b class="n">5</b><span><b>End season.</b> The forest event happens and you draw again.</span></div></div>
-<p><b>Score:</b> (trees + trophies) × Wisdom, plus coins, food (1 to 5 each), mushroom cards (2 each) and Orders, minus 1 per Madness. Solo: 90 is good, 120 is great.</p>
-<p><b>Madness</b> fits any slot except an Owl's, but 3 in one hand spooks you (only 2 actions that season). <b>Moss</b> fits any slot and calms Madness away. The Clear Mind project removes it for good.</p>`,[{l:'Show me again',f:()=>{newGame(true)}},{l:'Close',g:1}])}
-
-// ---------- TUTORIAL ----------
-const TUT={on:false,i:0,last:-1};
-const TS=[
- {sel:'#board .stage',t:'This is <b>your hand</b>: forest helpers drawn at random from your bag. Each colour is a different helper (Worm, Root, Beetle, Bee...). You spend them to take actions.',next:1},
- {sel:'[data-card=cord]',t:'Each action needs certain helpers. <b>Hire a Root</b> needs an orange <b>Worm</b> and a green <b>Beetle</b>. Tap an orange Worm in your hand.',w:()=>(S.sel>=0&&S.staging[S.sel]==='dec')||S.slots.cord.some(x=>x)||S.tracks.hyp>0},
- {sel:'[data-card=cord]',t:'Now tap the glowing orange slot on <b>Hire a Root</b>.',w:()=>S.slots.cord[0]||S.tracks.hyp>0},
- {sel:'[data-card=cord]',t:'One slot left. Try the shortcut: press <b>Fill</b> and the game places the right helper for you.',w:()=>S.slots.cord.every(x=>x)||S.tracks.hyp>0},
- {sel:'[data-card=cord]',t:'All slots are full. Press <b>Go</b> to take the action.',w:()=>S.tracks.hyp>0},
- {sel:'#stats',t:'A new <b>Root</b> joined your bag, so you\'ll draw it in later seasons, and it paid you <b>2 coins</b>. Helpers you spend go back in the bag too. Hiring is how your team grows.',next:1},
- {sel:'[data-card=flow]',t:'Now let\'s reach a tree. <b>Tunnel</b> grows your red mushroom along a white root path. Press <b>Fill</b>, then <b>Go</b>.',w:()=>S.mode?.k==='move'||S.loc!==0},
- {sel:'#map',t:'Tap a <b>glowing tree</b>. You pick up the food gem on the path you take. Food is worth 1 to 5 points, and trees ask for it in Orders.',w:()=>!S.mode&&S.loc!==0},
- {sel:'[data-card=anchor]',t:'You\'re standing at a tree. Next season, use <b>Connect a Tree</b> here: it turns green on the map. <b>Saved trees are how you win.</b>',next:1},
- {sel:'#right',t:'Extra ways to grow: the <b>Market</b> sells mushroom cards with powers, <b>Orders</b> are trees asking for food, and <b>Projects</b> let you give helpers away for coins.',next:1},
- {sel:'#season',t:'Every season ends with a forest <b>event</b>, shown here ahead of time. And beware <b>Madness</b>: a wild helper that fits almost any slot, but 3 in one hand spooks your network.',next:1},
- {sel:'#endR',t:'No more useful moves? Leftover helpers wait for next season. Press <b>End season</b>.',w:()=>S.round>=1},
- {sel:null,t:'<b>You\'re on your way!</b> Actions you can afford get a gold rim and a <b>Fill</b> button. Tap any action\'s name to see what it does. Save as many trees as you can before Midwinter.',next:1,end:1}
-];
-function tutTick(){
- const c=document.getElementById('coach');document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));
- if(!TUT.on){c&&c.remove();return}
- while(TS[TUT.i]&&TS[TUT.i].w&&TS[TUT.i].w())TUT.i++;
- const st=TS[TUT.i];if(!st){TUT.on=false;c&&c.remove();return}
- let box=c;if(!box){box=document.createElement('div');box.id='coach';box.className='parch';document.body.appendChild(box)}
- box.innerHTML=`<div class="step">Tutorial · ${TUT.i+1} of ${TS.length}</div><div>${st.t}</div><div class="row"><button class="btn ghost" data-tut="skip">${st.end?'Close':'Skip tutorial'}</button>${st.next&&!st.end?'<button class="btn" data-tut="next">Next</button>':''}</div>`;
- const tg=st.sel&&document.querySelector(st.sel);
- if(tg){tg.classList.add('tut-hl');if(TUT.last!==TUT.i)tg.scrollIntoView({block:'center',behavior:'smooth'})}
- TUT.last=TUT.i;placeCoach();setTimeout(placeCoach,450);setTimeout(placeCoach,1000);
-}
-function placeCoach(){const box=document.getElementById('coach');if(!box)return;const st=TS[TUT.i];const tg=st&&st.sel&&document.querySelector(st.sel);
- const W=innerWidth,H=innerHeight,bw=box.offsetWidth,bh=box.offsetHeight;let top,left;
- if(!tg){top=(H-bh)/2;left=(W-bw)/2}else{const r=tg.getBoundingClientRect();
-  if(r.bottom+bh+16<H)top=r.bottom+14;else if(r.top-bh-16>0)top=r.top-bh-14;else top=H-bh-12;
-  left=Math.min(Math.max(12,r.left+r.width/2-bw/2),W-bw-12)}
- box.style.top=Math.max(12,Math.min(top,H-bh-12))+'px';box.style.left=left+'px'}
-addEventListener('scroll',placeCoach,{passive:true});addEventListener('resize',placeCoach);
-function tutBtn(k){if(k==='next'){if(TS[TUT.i].end)TUT.on=false;else TUT.i++}else TUT.on=false;try{localStorage.setItem('mom-seen','1')}catch(e){}render()}
-function intro(){openModal('The Wood Wide Web',`<p><b>The old forest is sick.</b> Its trees are cut off from each other and starving. You are a young fungus living underground. Spread out, connect the trees, and feed them. At Midwinter, the forest names the network that saved the most trees its Guardian.</p>
-<svg viewBox="0 0 520 170" style="width:100%;height:auto;margin:6px 0" role="img" aria-label="Game loop: draw helpers, spend them on actions, actions bring rewards, rewards save trees">
+function intro(){openModal('The Wood Wide Web',`<p><b>The old forest is sick.</b> Its trees are cut off from each other and starving. You are a young fungus living underground. <b>Connect the trees and feed them.</b> At Midwinter, the forest names the network that saved the most trees its Guardian.</p>
+<svg viewBox="0 0 520 160" style="width:100%;height:auto" role="img" aria-label="Draw helpers, use them to travel and connect trees, hire more helpers, save trees">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8e2414"/></marker></defs>
-${[['1','Draw','helpers from','your bag',70],['2','Spend','them on','actions',200],['3','Earn','coins, food,','new helpers',330],['4','Save','trees to','win',460]].map(([n,a,b,c,x])=>`<g><circle cx="${x}" cy="58" r="44" fill="#f6ecd2" stroke="#6b4f33" stroke-width="2"/><circle cx="${x-30}" cy="24" r="13" fill="#b8321c"/><text x="${x-30}" y="29" text-anchor="middle" font-family="IM Fell English" font-size="16" fill="#fbe9cc">${n}</text><text x="${x}" y="54" text-anchor="middle" font-family="IM Fell English" font-size="21" fill="#2a1a0e">${a}</text><text x="${x}" y="73" text-anchor="middle" font-size="13" fill="#6b4f33">${b}</text><text x="${x}" y="88" text-anchor="middle" font-size="13" fill="#6b4f33">${c}</text></g>`).join('')}
-${[115,245,375].map(x=>`<path d="M${x} 58h20" stroke="#8e2414" stroke-width="3" marker-end="url(#ar)"/>`).join('')}
-<path d="M330 104C330 150 70 150 70 104" fill="none" stroke="#8e2414" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
-<text x="200" y="158" text-anchor="middle" font-size="13" fill="#6b4f33" font-style="italic">new helpers go into your bag, so each season you can do more</text></svg>
-<p style="margin:4px 0"><b>Score</b> comes mostly from <b>trees you connect</b>, multiplied by your <b>Wisdom</b> (earned by hiring Owls). Coins, food, mushroom cards and delivered Orders add more.</p>
-<p style="margin:4px 0"><b>Watch out for Madness:</b> it's a tempting wild helper, but too much in your hand spooks your network.</p>
-<p class="small">16 seasons (4 years), about 30 to 45 minutes. Solo prototype.</p>`,[{l:'Show me how (3 min)',f:()=>newGame(true)},{l:'I know how to play',g:1,f:()=>{try{localStorage.setItem('mom-seen','1')}catch(e){}}}])}
+${[['1','Draw','helpers from','your bag',70],['2','Travel','to a tree','with a Root',200],['3','Feed','and connect','the tree',330],['4','Save','the most','trees',460]].map(([n,a,b,c,x])=>`<g><circle cx="${x}" cy="58" r="44" fill="#f6ecd2" stroke="#6b4f33" stroke-width="2"/><circle cx="${x-30}" cy="24" r="13" fill="#b8321c"/><text x="${x-30}" y="29" text-anchor="middle" font-family="IM Fell English" font-size="16" fill="#fbe9cc">${n}</text><text x="${x}" y="54" text-anchor="middle" font-family="IM Fell English" font-size="21" fill="#2a1a0e">${a}</text><text x="${x}" y="73" text-anchor="middle" font-size="13" fill="#6b4f33">${b}</text><text x="${x}" y="88" text-anchor="middle" font-size="13" fill="#6b4f33">${c}</text></g>`).join('')}
+${[115,245,375].map(x=>`<path d="M${x} 58h20" stroke="#8e2414" stroke-width="3" marker-end="url(#ar)"/>`).join('')}</svg>
+<p style="margin:4px 0">Your helpers: ${['root','bee','worm'].map(t=>`${tok(t,'sm')} <b>${H[t].n}</b> ${H[t].job}`).join(', ')}. More ideas appear as you play, one at a time.</p>
+<p class="small">12 seasons, about 20 minutes. Solo prototype.</p>`,[{l:'Start playing',f:newGame}])}
+function help(){openModal('How to play',`<p><b>Goal:</b> save the most trees by Midwinter (12 seasons).</p><div class="howto">
+<div><b class="n">1</b><span><b>Draw</b> helpers from your bag (4 at first, more in later years).</span></div>
+<div><b class="n">2</b><span><b>Travel</b> by tapping a glowing tree next to you (1 Root). You pick up the food on the path.</span></div>
+<div><b class="n">3</b><span><b>Connect a Tree</b> where you stand (1 Bee + 1 Root, and feed it 1 food). It turns green.</span></div>
+<div><b class="n">4</b><span><b>Hire</b> to trade any 2 helpers for a new one in your bag. <b>Dig</b> with a Worm for food.</span></div>
+<div><b class="n">5</b><span><b>Deliver</b> food to trees that ask for it. <b>Grow a Mushroom</b> with an Owl and food for a power.</span></div>
+<div><b class="n">6</b><span><b>End season</b> when you're out of moves. Everything goes back in the bag.</span></div></div>
+<p><b>Score:</b> trees saved × (1 + Owls, up to ×4), plus Orders and mushrooms, minus 2 per Madness.</p>
+<p><b>Madness:</b> if you're one helper short, you can still act, but a Madness goes into your bag. It works as any helper later, but 3 in one hand spooks you.</p>`,[{l:'Start over',g:1,f:newGame},{l:'Close'}])}
 
-// ---------- EVENTS ----------
 document.addEventListener('click',ev=>{
- const el=ev.target.closest('[data-fill],[data-info],[data-tut],[data-st],[data-slot],[data-un],[data-go],[data-tab],[data-fruit],[data-loc],[data-skip],[data-take],[data-deliver],[data-com],[data-deep],[data-undeep],[data-deepgo],[data-mo],#endR,#peek,#helpBtn');
- if(!el)return;const d=el.dataset;
- if(d.tut!==undefined){tutBtn(d.tut);return}
- if(d.mo!==undefined){const o=MO[+d.mo];closeModal();o.f&&o.f();render();return}
+ const el=ev.target.closest('[data-mo],[data-tree],[data-a],[data-hire],[data-del],[data-grow],#endB,#helpBtn');if(!el)return;const d=el.dataset;
+ if(d.mo!==undefined){const o=MO[+d.mo];closeModal();o.f&&o.f();if(!o.f)render();return}
  if(el.id==='helpBtn'){help();return}
- if(el.id==='peek'){const c={};S.bag.forEach(t=>c[t]=(c[t]||0)+1);openModal('Inside your bag',`<div class="opts">${Object.entries(c).map(([t,n])=>`<span style="display:flex;align-items:center;gap:6px">${tok(t)} ×${n}</span>`).join('')||'Empty'}</div>`,[{l:'Close'}]);return}
- if(S.over&&!d.mo)return;
- if(el.id==='endR'){if(S.mode)return;S.sel=-1;endRound();return}
- if(d.tab){S.tab=d.tab;render();return}
- if(d.st!==undefined){const i=+d.st;if(S.mode?.k==='ret'){S.bag.push(S.staging.splice(i,1)[0]);if(--S.mode.left<=0)S.mode=null;render();return}S.sel=S.sel===i?-1:i;render();return}
- if(d.skip!==undefined){if(S.mode?.k==='contract'){S.sugar+=2}S.mode=null;render();return}
- if(d.slot){const [id,i]=d.slot.split('-');const a=allActs().find(x=>x.id===id);const need=a.need[+i];
-  if(S.mode?.k==='enz'){if(need==='eld'||need==='any')return;S.slots[id][+i]='E';log(`Tool set on ${a.n}.`);S.mode=null;render();return}
-  if(S.mode)return;if(S.sel<0)return;const t=S.staging[S.sel];if(!canFill(need,t))return;
-  S.slots[id][+i]=t;S.staging.splice(S.sel,1);S.sel=-1;
-  if(t==='lic'){const j=S.staging.indexOf('mad');if(j>=0){S.staging.splice(j,1);log('The Moss calms a Madness spore away.')}}
-  render();return}
- if(d.un){const [id,i]=d.un.split('-');if(S.mode)return;S.staging.push(S.slots[id][+i]);S.slots[id][+i]=null;render();return}
- if(d.fill){if(S.mode)return;fill(d.fill);render();return}
- if(d.info){const a=allActs().find(x=>x.id===d.info);openModal(a.n,`<p>${INFO[a.id]||SPECIES[a.id.slice(3)]?.txt||a.txt}</p><p class="small">Needs: ${a.need.map(t=>t==='any'?'any helper':T[t].n).join(', ')}. Moss fits any slot; Madness fits any slot except an Owl slot.</p>`,[{l:'Close'}]);return}
- if(d.go){activate(d.go);return}
- if(d.fruit&&S.mode?.k==='fruit'){S.mode=null;fruitBuild(d.fruit);render();return}
- if(d.take!==undefined&&S.mode?.k==='contract'){S.held.push(S.open.splice(+d.take,1)[0]);if(S.deck.length)S.open.push(S.deck.shift());S.mode=null;log('You take a Order.');render();return}
- if(d.deliver!==undefined){deliver(+d.deliver);return}
- if(d.com){if(S.mode||S.sel<0)return;const [ci,si]=d.com.split('-').map(Number);const c=S.commons[ci];const t=S.staging[S.sel];if(t!==c.s[si])return;
-  S.staging.splice(S.sel,1);S.sel=-1;c.f[si]=true;S.sugar+=c.g[si];log(`${T[t].n} given to ${c.n}: +${c.g[si]} coins.`);if(c.f.every(x=>x))kin('c'+ci,`completed ${c.n}`);render();return}
- if(d.deep!==undefined){if(S.mode||S.sel<0)return;S.deep=S.staging.splice(S.sel,1)[0];S.sel=-1;render();return}
- if(d.undeep!==undefined){S.staging.push(S.deep);S.deep=null;render();return}
- if(d.deepgo!==undefined){if(S.mode)return;if(S.used>=S.limit){log('You are Spooked: no more actions.');render();return}S.used++;S.bag.push(S.deep,'mad');S.deep=null;S.sugar+=3;
-  openModal('The Deep Rot','<p>+3 coins, and a Madness spore crawls into your bag. Choose a food:</p>',Object.keys(NUT).map(k=>({l:NUT[k].n,f:()=>{S.nut[k]++;log(`The Deep Rot: +3 coins, +1 ${NUT[k].n}, +1 Madness.`)}})));render();return}
- if(d.loc!==undefined&&el.classList.contains('tgt')){const l=+d.loc;
-  if(S.mode?.k==='move'){const e=nbrs(S.loc,S.mode.t).find(x=>x.o===l);S.loc=l;if(e&&S.edges[e.i].n){const k=S.edges[e.i].n;S.nut[k]++;S.edges[e.i].n=null;log(`Traveled to ${LOCS[l][0]}, gathering ${NUT[k].n}.`)}else log(`Traveled to ${LOCS[l][0]}.`);
-   if(--S.mode.left<=0)S.mode=null;render();return}
-  if(S.mode?.k==='puff'){buildNode(l);S.mode=null;render();return}}
+ if(S.over)return;
+ if(el.id==='endB'){endSeason();return}
+ if(d.tree!==undefined&&el.classList.contains('tgt')){travel(+d.tree);return}
+ if(d.a==='connect'){connect();return}
+ if(d.a==='hire'){hire();return}
+ if(d.a==='dig'){dig();return}
+ if(d.hire){doHire(d.hire);return}
+ if(d.del!==undefined){deliver(+d.del);return}
+ if(d.grow){grow(d.grow);return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-let seen=false;try{seen=localStorage.getItem('mom-seen')}catch(e){}newGame();if(!seen)intro();
+S={season:0,bag:[],hand:[],spent:[],loc:0,conn:[],food:{leaf:0,berry:0,truffle:0},paths:EDGES.map(()=>randFood()),orders:[],orderPts:0,mush:[],market:[],events:[],log:[],over:false,limit:99,used:0,bonus:0};
+render();intro();
 }
 </script>
 </body></html>
