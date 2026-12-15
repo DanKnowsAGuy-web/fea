@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dan Gutierrez | Dan Knows a Guy</title>
+<meta name="description" content="Save Dan Gutierrez's contact, text him, or see what he's building.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e9">
+<meta property="og:title" content="Dan Gutierrez | Dan Knows a Guy">
+<meta property="og:description" content="Save my contact in one tap, or text me.">
+<meta property="og:image" content="https://danknowsaguy.org/assets/og.jpg">
+<meta property="og:url" content="https://danknowsaguy.org/card/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/dkag-icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--paper:#f6f1e9;--card:#fffdf9;--ink:#211b16;--muted:#6b6058;--line:#e6dccf;--clay:#b5622b;--clay-dk:#8f4a1e;--clay-lt:#f3e3d6;--navy:#23324d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "Source Sans 3",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:460px;margin:0 auto;padding:22px 20px 36px}
+.head{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px}
+.logo{display:block;width:100%;max-width:190px;height:auto}
+.head .photo{justify-self:end}
+.id{text-align:left;margin-top:18px}
+.photo{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:5px solid var(--card);box-shadow:0 16px 34px -16px rgba(60,35,15,.6)}
+h1{font:650 30px/1.1 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.role{color:#3d342d;font-size:19px;line-height:1.45;margin:0;max-width:24em}
+.perf{display:inline-block;margin-top:12px;background:var(--clay-lt);color:var(--clay-dk);font:600 16px/1.3 Sora,sans-serif;padding:9px 14px;border-radius:12px}
+.primary{display:grid;gap:10px;margin:24px 0 10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:16px;text-decoration:none;font:600 18px/1.2 Sora,sans-serif;border:0;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.985)}
+.btn svg{flex:none}
+.save{background:var(--clay);color:#fff;box-shadow:0 12px 26px -14px rgba(143,74,30,.85)}
+.save:hover{background:var(--clay-dk)}
+.text{background:var(--navy);color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;font:600 16px/1 Sora,sans-serif;color:var(--ink)}
+.mini svg{color:var(--clay)}
+.note{color:var(--muted);font-size:17px;text-align:center;margin:8px 0 0}
+section{margin-top:30px}
+h2{font:600 15px/1 Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box p{margin:0 0 12px;font-size:18px}
+label{display:block;font-weight:600;font-size:17px;margin:10px 0 5px}
+.tx{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.tx:focus{outline:none;border-color:var(--clay)}
+.send{margin-top:14px;min-height:54px;background:var(--clay-lt);color:var(--clay-dk);font-size:17px}
+.links{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lk:hover{border-color:#d8cab9}
+.lk .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--clay-lt);color:var(--clay-dk);display:grid;place-items:center}
+.lk b{display:block;font:650 18px/1.25 Sora,sans-serif;color:var(--navy)}
+.lk span{display:block;color:var(--muted);font-size:17px;line-height:1.35}
+.lk .go{margin-left:auto;color:var(--muted);flex:none}
+.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:16px;min-height:54px}
+footer{text-align:center;color:var(--muted);font-size:16.5px;margin-top:30px}
+.modal{position:fixed;inset:0;background:rgba(33,27,22,.55);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:22px;padding:24px;text-align:center;max-width:340px;width:100%}
+.sheet svg{width:100%;height:auto;display:block;background:#fff;border-radius:12px;padding:6px}
+.sheet p{color:var(--muted);font-size:17px;margin:12px 0 16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:17px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <img class="logo" src="/assets/brand/dkag-logo-light.svg" alt="Dan Knows a Guy">
+    <img class="photo" src="/assets/dan.jpg" width="132" height="132" alt="Dan Gutierrez">
+  </div>
+
+  <div class="id">
+    <h1>Dan Gutierrez</h1>
+    <p class="role">Tell me your biggest bottleneck. I'll connect you with someone who has already solved it.</p>
+    <p class="perf">Performance based: we only profit when you do.</p>
+  </div>
+
+  <div class="primary">
+    <a class="btn save" href="/card/dan-gutierrez.vcf" id="save">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 21a7.5 7.5 0 0 1 15 0"/><path d="M19.5 8v6M16.5 11h6"/></svg>
+      Save my contact
+    </a>
+    <a class="btn text" href="sms:+18647770688" id="textme">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></svg>
+      Text me
+    </a>
+    <div class="duo">
+      <a class="mini" href="tel:+18647770688"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+      <button class="mini" type="button" id="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy number</button>
+    </div>
+    <p class="note" id="savehint">Opens your phone's contacts with my info filled in. Tap Save.</p>
+  </div>
+
+  <section>
+    <h2>Swap info with me</h2>
+    <div class="box">
+      <p>Send me your details so I have them too. It opens a text, ready to send.</p>
+      <label for="nm">Your name</label>
+      <input class="tx" id="nm" autocomplete="name" placeholder="First and last name">
+      <label for="co">Company or what you do</label>
+      <input class="tx" id="co" autocomplete="organization" placeholder="Optional">
+      <label for="em">Email</label>
+      <input class="tx" id="em" type="email" autocomplete="email" placeholder="Optional">
+      <a class="btn send" id="swap" href="sms:+18647770688">Text my info to Dan</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I'm working on</h2>
+    <div class="links">
+      <a class="lk" href="/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg></span><div><b>Dan Knows a Guy</b><span>Find the right person for your bottleneck</span></div><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="lk" href="https://slashyourenergycost.com"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Energy Plus</b><span>Lower energy bills for commercial buildings</span></div><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="lk" data-body="Hi Dan, I'd like to learn about Build Plus. " href="sms:+18647770688"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20 9 6h6l4 14M8 13h8"/></svg></span><div><b>Build Plus</b><span>Soil stabilization and fiberglass rebar for roads</span></div><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="lk" href="/fea/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><b>Fitness Experts Alliance</b><span>Plain-language health and GLP-1 guides</span></div><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pass it on</h2>
+    <div class="duo">
+      <button class="btn ghost" type="button" id="share">Share this card</button>
+      <button class="btn ghost" type="button" id="qrbtn">Show QR code</button>
+    </div>
+  </section>
+
+  <footer>Dan Gutierrez · Dan Knows a Guy · <span style="white-space:nowrap">Text 864-777-0688</span></footer>
+</main>
+
+<div class="modal" id="qr" role="dialog" aria-label="QR code for this card">
+  <div class="sheet">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#211b16" d="M2 2.5h7m2 0h3m2 0h3m5 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m1 0h2m3 0h3m-20 1h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-26 1h2m1 0h1m2 0h5m1 0h6m1 0h1m1 0h5m-26 1h1m3 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h1m-26 1h2m10 0h1m3 0h2m1 0h1m5 0h1m2 0h1m-26 1h6m5 0h2m3 0h4m4 0h1m-28 1h1m2 0h1m1 0h1m6 0h5m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h2m2 0h1m1 0h1m2 0h2m5 0h1m2 0h1m1 0h3m1 0h1m2 0h1m-29 1h4m3 0h1m3 0h3m4 0h1m5 0h5m-27 1h1m3 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-28 1h3m1 0h2m2 0h2m4 0h1m3 0h3m3 0h2m-26 1h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m-29 1h5m2 0h2m1 0h1m1 0h5m1 0h1m2 0h3m2 0h1m1 0h1m-29 1h8m3 0h1m2 0h1m2 0h1m2 0h5m1 0h1m-19 1h4m3 0h1m1 0h2m1 0h1m3 0h3m-27 1h7m2 0h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m3 0h10m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h2m4 0h1m1 0h1m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m3 0h4m2 0h2m1 0h2m2 0h2m-29 1h1m5 0h1m1 0h4m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m-29 1h7m3 0h1m2 0h1m1 0h2m3 0h1m1 0h3"/></svg>
+
+    <p>Let someone scan this to get my card.</p>
+    <button class="btn ghost" type="button" id="qrclose">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var NUM='+18647770688', LINK='https://danknowsaguy.org/card/';
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // iOS reads sms:NUM&body=, Android reads sms:NUM?body=
+  function sms(body){return 'sms:'+NUM+(ios?'&':'?')+'body='+encodeURIComponent(body)}
+  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2200)}
+
+  document.getElementById('textme').href=sms("Hi Dan, it's ");
+  document.querySelectorAll('[data-body]').forEach(function(a){a.href=sms(a.getAttribute('data-body'))});
+  if(!ios && /Android/.test(ua)) document.getElementById('savehint').textContent='Downloads my contact card. Tap it to open in Contacts, then Save.';
+
+  var swap=document.getElementById('swap');
+  function val(id){return document.getElementById(id).value.trim()}
+  function build(){
+    var n=val('nm'),c=val('co'),e=val('em');
+    swap.href=sms("Hi Dan, we just met. Here's my info:\n"+(n||'')+(c?'\n'+c:'')+(e?'\n'+e:''));
+  }
+  ['nm','co','em'].forEach(function(id){document.getElementById(id).addEventListener('input',build)}); build();
+  swap.addEventListener('click',function(ev){if(!val('nm')){ev.preventDefault();document.getElementById('nm').focus();toast('Add your name first')}});
+
+  document.getElementById('copy').addEventListener('click',function(){
+    var t='864-777-0688';
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Number copied')},function(){prompt('Copy my number:',t)});
+  });
+
+  document.getElementById('share').addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:'Dan Gutierrez',text:'Dan Gutierrez | Dan Knows a Guy',url:LINK}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(LINK).then(function(){toast('Link copied')})}
+  });
+
+  var q=document.getElementById('qr');
+  document.getElementById('qrbtn').addEventListener('click',function(){q.classList.add('on')});
+  document.getElementById('qrclose').addEventListener('click',function(){q.classList.remove('on')});
+  q.addEventListener('click',function(e){if(e.target===q)q.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
